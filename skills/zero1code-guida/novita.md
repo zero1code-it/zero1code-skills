@@ -6,6 +6,15 @@
 
 # Novità di zero1code
 
+## 1.5.0
+
+- **Cerca nei file**: nella scheda File del pannello laterale la nuova casella «Cerca file» trova file e cartelle del progetto. Puoi scegliere cosa escludere dalla ricerca (di base si rispettano anche i file di esclusione come `.gitignore`).
+- **Continua a generare**: se una risposta si ferma per un errore del modello, compare il pulsante «Continua a generare» e non serve riscrivere la richiesta.
+- **Terminali dell'agente**: i terminali aperti dall'agente sono segnati «Agente» e, quando serve, «Sandbox». Se scrivi in uno di essi ne prendi il controllo; l'agente potrà solo leggerlo.
+- **Risposte dopo la compressione**: in Impostazioni → Generali scegli se, quando i dettagli del lavoro sono compressi, restano visibili «Tutte le risposte» o «Solo la risposta finale».
+- **Aggiornamenti**: in Impostazioni → Generali c'è il «Canale di aggiornamento» (Stabile o Sviluppo) e l'app spiega meglio perché un aggiornamento non riesce (per esempio spazio su disco insufficiente).
+- **Correzioni e miglioramenti**: conversazioni lunghe più fluide, messaggi più chiari e diverse rifiniture a menu e pannelli.
+
 ## 1.4.9
 
 - **Code review**: la nuova skill `zero1-code-review`, già installata, rivede le modifiche del progetto confrontandole con le regole del repository e con ciò che era stato chiesto. Chiedi all'agente «fai una code review delle modifiche».

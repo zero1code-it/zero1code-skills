@@ -1,5 +1,5 @@
 ---
-runtime: 0.2.2-rc.1
+runtime: 0.2.2-rc.5
 aggiornata: 2026-11-08
 ---
 
@@ -42,6 +42,7 @@ Le novità di ogni versione sono nel riquadro «Novità» del pannello «Guida»
 - Descrivi il risultato che vuoi come lo chiederesti a un collega: contesto, file coinvolti, cosa vuol dire «finito». Per lavori lunghi procedi a passi e controlla ogni passo.
 - Digita **/** per i comandi, le skill e i subagenti; digita **@** per citare file e cartelle, altre sessioni o subagenti.
 - Allegati: trascina file, cartelle o immagini nella casella («Trascina qui file o immagini per aggiungerli») oppure usa il pulsante «Aggiungi file o esegui comandi». Immagini PNG, JPG, WebP e GIF, fino a 20 per messaggio e 50 MB l'una.
+- Se una risposta si ferma per un errore del modello, il pulsante «Continua a generare» la riprende senza che tu debba riscrivere la richiesta.
 - Mentre l'agente lavora puoi scrivere ancora: **Accoda messaggio** lo manda quando ha finito, **Indirizza messaggio** (Ctrl+Invio) lo corregge subito; «Interrompi la generazione» lo ferma. Il comportamento predefinito si sceglie in Impostazioni → Generali, «Comportamento dell'invio durante l'esecuzione».
 
 ### Modalità e permessi
@@ -55,6 +56,8 @@ Le novità di ogni versione sono nel riquadro «Novità» del pannello «Guida»
 ### Pannello a destra
 
 - Il pulsante in alto a destra apre il pannello laterale con le schede **File**, **Terminale** e **Browser** («Nuova scheda» per aggiungerne). Mostra l'anteprima di PDF, documenti Office, fogli Excel, HTML e Markdown.
+- La scheda **File** ha la casella «Cerca file»: con l'icona «Impostazioni di ricerca» scegli quali file e cartelle escludere (di base si rispettano `.gitignore` e simili; «Mostra le voci nascoste» le include). Se non trova nulla, un'icona spiega quali esclusioni sono attive. Se i risultati sono troppi vengono mostrati solo i primi: restringi la ricerca.
+- Nella scheda **Terminale** i terminali aperti dall'agente hanno l'etichetta «Agente» (se scrivi qui ne prendi il controllo, l'agente potrà solo leggerlo) e «Sandbox» quando i comandi girano nella sandbox. C'è un limite ai terminali aperti: se compare l'avviso, chiudi quelli inutilizzati.
 - «Rivedi le modifiche di questo turno» mostra cosa ha cambiato l'agente; «Apri in…» apre file e cartelle nel tuo editor.
 
 ### Comandi principali
@@ -128,12 +131,12 @@ Come scegliere i modelli dei subagenti:
 
 - Si aprono da **Impostazioni** in fondo alla barra laterale.
 - Tre sezioni: **Generali**, **Modelli** (solo consultazione: li gestisce il gateway) e **Preset di agente**.
-- In Generali: «Permessi» predefiniti, «Lingua» (italiano o inglese), «Aspetto» (Chiaro, Scuro, Sistema), «Dimensione del carattere», «Dettagli del lavoro», compressione dei dettagli, «Mostra la vista di programmazione» (traiettoria e differenze del codice), «Scorciatoie da tastiera» («Modifica le scorciatoie»), «Apri i link della chat in», «Comportamento dell'invio durante l'esecuzione», «Prestazioni e utilizzo» e «Versione attuale».
+- In Generali: «Permessi» predefiniti, «Lingua» (italiano o inglese), «Aspetto» (Chiaro, Scuro, Sistema), «Dimensione del carattere», «Dettagli del lavoro», compressione dei dettagli e «Risposte dopo la compressione» («Tutte le risposte» oppure «Solo la risposta finale»), «Mostra la vista di programmazione» (traiettoria e differenze del codice), «Scorciatoie da tastiera» («Modifica le scorciatoie»), «Apri i link della chat in», «Comportamento dell'invio durante l'esecuzione», «Canale di aggiornamento» (Stabile o Sviluppo), «Prestazioni e utilizzo» e «Versione attuale» (si può copiare).
 - Scorciatoie utili: Ctrl+, apre le Impostazioni, Ctrl+O aggiunge un'area di lavoro.
 
 ## Aggiornamenti
 
-- Quando c'è una versione nuova l'app la scarica e mostra **Aggiorna**; poi **Installa e riavvia**.
+- Quando c'è una versione nuova l'app la scarica e mostra **Aggiorna**; poi **Installa e riavvia**. Se il download non riesce, l'app dice il motivo (spazio su disco, permessi, file in uso).
 - Dopo un aggiornamento, al primo avvio, compare «Novità di zero1code» con i cambiamenti principali; la stessa lista è nel riquadro «Novità» del pannello «Guida».
 
 ## Disinstallazione
