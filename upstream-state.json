@@ -1,6 +1,10 @@
 {
   "JuliusBrussee/caveman": [
     {
+      "sha": "41d4d9afb04a62a4ced3285326998b44895493b1",
+      "seen": "2026-11-30T18:39:58.886Z"
+    },
+    {
       "sha": "b89752f6bca5a26bfde8b019813554241800ca99",
       "seen": "2026-11-23T17:37:36.777Z"
     },
@@ -27,11 +31,19 @@
   ],
   "emilkowalski/skills": [
     {
+      "sha": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+      "seen": "2026-11-30T18:39:58.886Z"
+    },
+    {
       "sha": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
       "seen": "2026-11-22T01:19:50.450Z"
     }
   ],
   "google-labs-code/stitch-skills": [
+    {
+      "sha": "39e9ba2941c68c8ec50c00543680137ff5bf2bea",
+      "seen": "2026-11-30T18:39:58.886Z"
+    },
     {
       "sha": "62fdcd679747aca0792e5dd6591b10ddfad56825",
       "seen": "2026-11-22T01:19:50.450Z"
@@ -39,17 +51,29 @@
   ],
   "mattpocock/skills": [
     {
+      "sha": "adadb05629fd2a12717e1db6b4aa698116b6c3c9",
+      "seen": "2026-11-30T18:39:58.886Z"
+    },
+    {
       "sha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
       "seen": "2026-11-22T01:19:50.450Z"
     }
   ],
   "pbakaus/impeccable": [
     {
+      "sha": "89dd7ea1627fa5a68fc528212293fa9e46ee8972",
+      "seen": "2026-11-30T18:39:58.886Z"
+    },
+    {
       "sha": "b49177d32788f2dc585c42831d845dacf1ebed2c",
       "seen": "2026-11-22T01:19:50.450Z"
     }
   ],
   "Graphify-Labs/graphify": [
+    {
+      "sha": "d249de367088771edfe9acbc9613583899cafc89",
+      "seen": "2026-11-30T18:39:58.886Z"
+    },
     {
       "sha": "5ce8fceff41d1b636f872b6206b917ec2af7ac54",
       "seen": "2026-11-23T17:37:36.777Z"
@@ -67,6 +91,10 @@
   ],
   "vercel-labs/agent-browser": [
     {
+      "sha": "f70fe8d918b364ad735d5535c853893d15d32cdb",
+      "seen": "2026-11-30T18:39:58.886Z"
+    },
+    {
       "sha": "c091f702a731499070f32f2f3136c5bcb8b0e60f",
       "seen": "2026-11-23T17:37:36.777Z"
     },
@@ -77,6 +105,10 @@
   ],
   "vercel-labs/agent-desktop": [
     {
+      "sha": "e3d65c25fd9a5271b6cbc0c98b7761a4815377c0",
+      "seen": "2026-11-30T18:39:58.886Z"
+    },
+    {
       "sha": "8f4b69003d586afb69e3a2b91666f84e2c720c30",
       "seen": "2026-11-23T17:37:36.777Z"
     },
@@ -86,6 +118,10 @@
     }
   ],
   "vercel-labs/skills": [
+    {
+      "sha": "281623211e5a315d8c60dc08bf5cd911c1d8fd46",
+      "seen": "2026-11-30T18:39:58.886Z"
+    },
     {
       "sha": "57217cf86ba38148a57af9e90d14a4c049558330",
       "seen": "2026-11-22T01:19:50.450Z"
