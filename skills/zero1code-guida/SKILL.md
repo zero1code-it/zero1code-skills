@@ -4,7 +4,9 @@ description: Guida all'uso dell'app zero1code. Usala quando l'utente chiede come
 license: MIT
 metadata:
   category: zero1code
-  author: zero1code
+  author: "zero1code"
+  summary: "Risponde alle domande su come si usa zero1code: funzioni dell'app, comandi, skill, impostazioni e novità dell'ultima versione."
+  groups: ["Agenti e produttività"]
 ---
 
 # Guida a zero1code

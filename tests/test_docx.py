@@ -13,7 +13,7 @@ from docx.oxml.ns import qn
 from docx.shared import Mm
 from PIL import Image
 
-SCRIPTS = Path(__file__).resolve().parents[1] / "skills" / "zero1-docx" / "scripts"
+SCRIPTS = Path(__file__).resolve().parents[1] / "skills" / "zero1code-docx" / "scripts"
 # each skill has its own helpers.py: load by path under a unique name so the three test modules do not clash
 _spec = importlib.util.spec_from_file_location("zero1_docx_helpers", SCRIPTS / "helpers.py")
 h = importlib.util.module_from_spec(_spec)

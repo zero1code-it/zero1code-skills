@@ -12,7 +12,7 @@ from openpyxl.formatting.rule import CellIsRule
 from openpyxl.styles import PatternFill
 from openpyxl.worksheet.datavalidation import DataValidation
 
-SCRIPTS = Path(__file__).resolve().parents[1] / "skills" / "zero1-xlsx" / "scripts"
+SCRIPTS = Path(__file__).resolve().parents[1] / "skills" / "zero1code-xlsx" / "scripts"
 # each skill has its own helpers.py: load by path under a unique name so the three test modules do not clash
 _spec = importlib.util.spec_from_file_location("zero1_xlsx_helpers", SCRIPTS / "helpers.py")
 h = importlib.util.module_from_spec(_spec)

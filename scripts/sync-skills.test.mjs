@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { copyErrors } from './build-index.mjs'
-import { applyUpdates, diffFolder, gate, materialize, observe, planUpdates, report, safePath } from './sync-skills.mjs'
+import { applyUpdates, diffFolder, gate, materialize, observe, planUpdates, readOwn, report, safePath } from './sync-skills.mjs'
 
 const B = (s) => Buffer.from(s)
 const m = (o) => new Map(Object.entries(o).map(([k, v]) => [k, B(v)]))
@@ -15,9 +15,9 @@ const REF = 'a'.repeat(40)
 test('materialize: exclude, extraFiles, edits in order and {ref7}', () => {
   const files = m({ 'p/SKILL.md': 'name: x\nbody\n', 'p/agents/o.yaml': 'y', 'p/refs/a.md': 'a', LICENSE: 'MIT' })
   const out = materialize({ path: 'p', ref: REF, exclude: ['agents/o.yaml'], extraFiles: { LICENSE: 'LICENSE' },
-    edits: [{ file: 'SKILL.md', from: 'name: x', to: 'name: zero1-x' }, { file: 'SKILL.md', from: 'body', to: 'at {ref7}' }] }, files)
+    edits: [{ file: 'SKILL.md', from: 'name: x', to: 'name: zero1code-x' }, { file: 'SKILL.md', from: 'body', to: 'at {ref7}' }] }, files)
   assert.deepEqual([...out.keys()].sort(), ['LICENSE', 'SKILL.md', 'refs/a.md'])
-  assert.equal(out.get('SKILL.md').toString(), 'name: zero1-x\nat aaaaaaa\n')
+  assert.equal(out.get('SKILL.md').toString(), 'name: zero1code-x\nat aaaaaaa\n')
   assert.equal(out.get('LICENSE').toString(), 'MIT')
 })
 
@@ -348,4 +348,67 @@ test('allowScriptChanges is rejected on hosted copies', () => {
   const copy = { repo: 'a/b', ref: REF, path: 'p', license: 'MIT' }
   assert.deepEqual(copyErrors({ x: copy }), [])
   assert.match(copyErrors({ x: { ...copy, allowScriptChanges: true } })[0], /allowScriptChanges is not allowed/)
+})
+
+// ownFiles: files of ours in a copy, kept under own/<name>/ and never compared with the author's side
+const ownRoot = (files) => {
+  const root = mkdtempSync(join(tmpdir(), 'own-'))
+  for (const [p, body] of Object.entries(files)) { mkdirSync(join(root, p, '..'), { recursive: true }); writeFileSync(join(root, p), body) }
+  return root
+}
+
+test('materialize adds our files after the author\'s and refuses a clash', () => {
+  const files = m({ 'p/SKILL.md': 'a', 'p/refs/x.md': 'x' })
+  const out = materialize({ path: 'p' }, files, m({ 'refs/ours.md': 'o' }))
+  assert.deepEqual([...out.keys()].sort(), ['SKILL.md', 'refs/ours.md', 'refs/x.md'])
+  assert.throws(() => materialize({ path: 'p' }, files, m({ 'refs/x.md': 'o' })), /c'è già nell'originale/)
+})
+
+test('readOwn reads under own/ only and refuses unsafe paths', () => {
+  const root = ownRoot({ 'own/z-a/g.md': 'guide' })
+  assert.equal(readOwn(root, { ownFiles: { 'l/g.md': 'own/z-a/g.md' } }).get('l/g.md').toString(), 'guide')
+  assert.equal(readOwn(root, {}).size, 0)
+  for (const ownFiles of [{ 'l/g.md': 'skills/z-a/g.md' }, { 'l/g.md': 'own/../catalog.json' }, { '../g.md': 'own/z-a/g.md' }]) {
+    assert.throws(() => readOwn(root, { ownFiles }), /non sicuro/)
+  }
+})
+
+test('applyUpdates writes our files next to the author\'s; diffFolder then matches materialize with readOwn', () => {
+  const root = ownRoot({ 'own/z-a/languages/go.md': 'go' })
+  const copy = { ref: REF, ownFiles: { 'languages/go.md': 'own/z-a/languages/go.md' } }
+  const catalog = { hostedCopies: { 'z-a': copy } }
+  const files = m({ 'SKILL.md': 'new' })
+  applyUpdates(root, catalog, { apply: [{ kind: 'copy', name: 'z-a', to: NEW, files }] })
+  assert.equal(readFileSync(join(root, 'skills/z-a/languages/go.md'), 'utf8'), 'go')
+  assert.deepEqual(diffFolder(join(root, 'skills/z-a'), materialize({ path: 'p' }, m({ 'p/SKILL.md': 'new' }), readOwn(root, copy))), [])
+  assert.deepEqual(diffFolder(join(root, 'skills/z-a'), files), ['languages/go.md: in più nella cartella'])
+  assert.throws(() => applyUpdates(root, catalog, { apply: [{ kind: 'copy', name: 'z-a', to: NEW, files: m({ 'languages/go.md': 'theirs' }) }] }), /c'è già/)
+})
+
+test('planUpdates: our files stay out of the comparison with the original', async () => {
+  const copy = { repo: 'o/r', ref: REF, path: 'skills/a', license: 'MIT', ownFiles: { 'extra.md': 'own/z-a/extra.md' } }
+  let w = world({ [REF]: commit('v1', 'b'), [NEW]: commit('v2', 'b') })
+  const plan = await planUpdates({ hostedCopies: { 'z-a': copy } }, w.api, w.fetchFile, SEEN)
+  assert.equal(plan.blocked.length, 0)
+  assert.deepEqual([...plan.apply[0].files.keys()], ['SKILL.md'])
+  w = world({ [REF]: commit('v1', 'b'), [NEW]: commit('v1', 'other') })
+  assert.deepEqual(await planUpdates({ hostedCopies: { 'z-a': copy } }, w.api, w.fetchFile, SEEN), { ...EMPTY, state: SEEN.state })
+})
+
+test('copyErrors validates ownFiles', () => {
+  const root = ownRoot({ 'own/z-a/g.md': 'g' })
+  const base = { repo: 'o/r', ref: REF, path: 'p', license: 'MIT' }
+  assert.deepEqual(copyErrors({ 'z-a': { ...base, ownFiles: { 'g.md': 'own/z-a/g.md' } } }, root), [])
+  const errs = (c) => copyErrors({ 'z-a': { ...base, ...c } }, root).join('\n')
+  assert.match(errs({ ownFiles: ['own/z-a/g.md'] }), /ownFiles must map/)
+  assert.match(errs({ ownFiles: { 'g.md': 'own/other/g.md' } }), /under own\/z-a\//)
+  assert.match(errs({ ownFiles: { '../g.md': 'own/z-a/g.md' } }), /safe relative paths/)
+  assert.match(errs({ ownFiles: { 'm.md': 'own/z-a/missing.md' } }), /not found/)
+  assert.match(errs({ ownFiles: { 'g.md': 'own/z-a/g.md' }, edits: [{ file: 'g.md', from: 'a', to: 'b' }] }), /edits cannot target ownFiles/)
+})
+
+test('--rebuild refuses an unknown copy before any network call', () => {
+  const r = spawnSync(process.execPath, [join(import.meta.dirname, 'sync-skills.mjs'), '--rebuild', 'nope'], { encoding: 'utf8', env: { ...process.env, GITHUB_TOKEN: '' } })
+  assert.equal(r.status, 2)
+  assert.match(r.stderr, /copie sconosciute: nope/)
 })

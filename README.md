@@ -7,13 +7,24 @@ Pubblico in lettura. Solo i collaboratori dell'organizzazione scrivono su `main`
 ## Due tipi di voce
 
 - **Ospitate** (`skills/<nome>/`): skill scritte da noi, nel repository. Fanno eccezione le copie modificate di skill di
-  terzi che servono come predefinite (una predefinita deve essere ospitata): `zero1-code-review` (da
-  `mattpocock/skills`, MIT) e `zero1-security-review` (da `getsentry/skills`, Apache-2.0, con riferimenti OWASP
+  terzi che servono come predefinite (una predefinita deve essere ospitata): `zero1code-code-review` (da
+  `mattpocock/skills`, MIT) e `zero1code-security-review` (da `getsentry/skills`, Apache-2.0, con riferimenti OWASP
   CC BY-SA 4.0). Tengono la licenza degli autori nella loro cartella e, in testa a `SKILL.md`, la sorgente, il commit
   di partenza e le modifiche. Le modifiche sono descritte come dati in `catalog.json` (`hostedCopies`: repo, `ref`,
-  cartella, file esclusi, file extra dalla radice, `edits` testo→testo) e `scripts/sync-skills.mjs` le riapplica a ogni
+  cartella, file esclusi, file extra dalla radice, `edits` testo→testo, `ownFiles` = file nostri) e `scripts/sync-skills.mjs` le riapplica a ogni
   aggiornamento; `node scripts/sync-skills.mjs --verify` controlla che la cartella coincida byte per byte con l'originale
-  al `ref` più le modifiche. Non ricevono il gruppo `zero1code skill` (non sono nostre).
+  al `ref` più le modifiche e i file nostri. Non ricevono il gruppo `zero1code skill` (non sono nostre).
+  - **File nostri** (`ownFiles`, `{destinazione nella copia: own/<nome>/...}`): file che aggiungiamo noi (es. le guide
+    Java, C#, Go, PHP, ABAP, Terraform e Kubernetes di `zero1code-security-review`). La sorgente sta in `own/<nome>/`,
+    mai dentro la copia: l'aggiornamento del lunedì ricrea la cartella da zero e li riscrive da lì. Si aggiungono dopo i
+    file dell'autore (un file con lo stesso percorso nell'originale è un errore), non entrano nel confronto con
+    l'originale (cancelli, «nessuna modifica») e `build-index.mjs` rifiuta percorsi non sicuri, sorgenti fuori da
+    `own/<nome>/` o mancanti e `edits` su un file nostro (si modifica direttamente in `own/`). Ogni file nostro dichiara in
+    testa che è un'aggiunta di zero1code e la sua licenza.
+  - **Rigenerare una copia** dopo aver cambiato `edits` o un file in `own/`:
+    `GITHUB_TOKEN=$(gh auth token) node scripts/sync-skills.mjs --rebuild [nome ...]` riscrive la cartella al `ref` attuale
+    (`--apply` la salta se l'autore non ha nuovi commit), poi `--verify` e `node scripts/build-index.mjs`. Mai modificare
+    a mano i file di una copia: il lunedì verrebbero sovrascritti.
 - **Riferimenti** (`catalog.json`): skill di terzi. **Qui non c'è nessuna copia del loro lavoro.** L'indice riporta, per ogni
   skill, il repository dell'autore, un commit fissato e l'hash di ogni file. L'app scarica da `raw.githubusercontent.com` a quel
   commit, verifica dimensione e sha256 e mette accanto alla skill i file di licenza del repository originale (`LICENSE`,
@@ -21,14 +32,11 @@ Pubblico in lettura. Solo i collaboratori dell'organizzazione scrivono su `main`
 
 ## Skill nostre (MIT, copyright zero1code)
 
-`zero1-skill-creator` guida l'agente (e l'utente) a creare, correggere e controllare una skill (`skill_tool.py`, solo libreria standard). `zero1-docx`, `zero1-xlsx`, `zero1-pptx`: Word, Excel e PowerPoint con `python-docx`, `openpyxl` e `python-pptx`, scritte
+`zero1code-skill-creator` guida l'agente (e l'utente) a creare, correggere e controllare una skill (`skill_tool.py`, solo libreria standard). `zero1code-docx`, `zero1code-xlsx`, `zero1code-pptx`: Word, Excel e PowerPoint con `python-docx`, `openpyxl` e `python-pptx`; `zero1code-pdf`: PDF con `pypdf`, `pdfplumber` e `reportlab` (lettura, pagine, moduli, creazione, confronto, casi italiani come PAdES e `.p7m`), scritte
 da zero dalla documentazione pubblica delle librerie (non derivano da altre skill). Ognuna ha script di controllo
 (`describe.py --check`), aiuti per ciò che le librerie non fanno (`helpers.py`) e, dove serve, modifiche tracciate
 (`track.py`), ricalcolo delle formule (`recalc.py`), compilazione di modelli (`replace_text.py`) e anteprima
 (`render.py`, richiede LibreOffice). I test Python sono in `tests/` (`python -m unittest discover -s tests`).
-`zero1-sap-isu`: conoscenza di SAP IS-U standard (ECC 6.0 e S/4HANA Utilities) per Master data, Meter reading, Billing
-e Credit/FI-CA, con stato verificato/incerto di ogni transazione e tabella e procedure di analisi; solo `references/`,
-nessuno script.
 
 ## Aggiungere una skill nostra
 
@@ -42,9 +50,15 @@ nessuno script.
    license: MIT
    metadata:
      category: sviluppo
-     author: zero1
+     author: zero1code
+     summary: "Una riga per l'utente, al massimo 200 caratteri"
+     groups: ["Agenti e produttività"]
    ---
    ```
+
+   `description` serve all'agente (quando usare la skill, con le frasi che la attivano: tenerla breve, viaggia con ogni
+   richiesta); `metadata.summary` è la riga che l'app mostra alla persona nel pannello Skill; `metadata.groups` (al
+   massimo 5, uguali a quelli di `hostedGroups`) serve all'app per le skill già installate.
 
 3. `node scripts/build-index.mjs` rigenera `index.json`; committalo con la skill.
 
@@ -108,9 +122,9 @@ Aggiungere o togliere una predefinita richiede un rilascio dell'app.
 
 - `zero1code-guida`: `guida.md` e `novita.md` sono anche la guida che l'app mostra nel pannello «Guida» (dalla copia
   inclusa nell'installer). Aggiorna `novita.md` per una versione solo quando quella versione è pubblicata.
-- `zero1-code-review`: revisione delle modifiche da un punto fisso su due assi, regole del repository e aderenza alla
+- `zero1code-code-review`: revisione delle modifiche da un punto fisso su due assi, regole del repository e aderenza alla
   specifica, con due sottoagenti (o in sequenza se non ci sono).
-- `zero1-security-review`: revisione di sicurezza del codice, segnala solo ciò che è confermato; non lancia scanner né
+- `zero1code-security-review`: revisione di sicurezza del codice, segnala solo ciò che è confermato; non lancia scanner né
   comandi di rete se l'utente non lo chiede.
 
 ## Controlli

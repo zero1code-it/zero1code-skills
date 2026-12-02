@@ -8,6 +8,7 @@
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, relative, resolve, sep } from 'node:path'
+import { safePath } from './sync-skills.mjs'
 
 const NAME = /^[a-z0-9][a-z0-9._-]*$/ // same rule the app applies before it writes to disk
 const SHA = /^[0-9a-f]{40}$/
@@ -51,7 +52,7 @@ function walk(dir) {
 const str = (v) => typeof v === 'string' && v !== ''
 
 /** Shape errors of catalog.json `hostedCopies` (see scripts/sync-skills.mjs). */
-export function copyErrors(copies) {
+export function copyErrors(copies, root) {
   const errors = []
   for (const [name, c] of Object.entries(copies)) {
     const bad = (msg) => errors.push(`hostedCopies ${name}: ${msg}`)
@@ -63,6 +64,14 @@ export function copyErrors(copies) {
     if (c.exclude !== undefined && !(Array.isArray(c.exclude) && c.exclude.every(str))) bad('exclude must be a list of paths')
     if (c.extraFiles !== undefined && !(typeof c.extraFiles === 'object' && Object.values(c.extraFiles).every(str))) bad('extraFiles must map dest to repo path')
     if (c.edits !== undefined && !(Array.isArray(c.edits) && c.edits.every((e) => str(e?.file) && str(e?.from) && typeof e?.to === 'string'))) bad('edits must be [{file, from, to}] strings')
+    if (c.ownFiles !== undefined) { // our files: dest in the copy -> own/<name>/... in this repo
+      if (!c.ownFiles || typeof c.ownFiles !== 'object' || Array.isArray(c.ownFiles)) { bad(`ownFiles must map dest to a path under own/${name}/`); continue }
+      for (const [dest, from] of Object.entries(c.ownFiles)) {
+        if (!safePath(dest) || !safePath(from) || !from.startsWith(`own/${name}/`)) bad(`ownFiles ${dest}: dest and source must be safe relative paths, source under own/${name}/`)
+        else if (root && !existsSync(join(root, from))) bad(`ownFiles ${dest}: ${from} not found`)
+      }
+      if (Array.isArray(c.edits) && c.edits.some((e) => Object.hasOwn(c.ownFiles, e?.file))) bad(`edits cannot target ownFiles: edit the file under own/${name}/`)
+    }
   }
   return errors
 }
@@ -80,7 +89,7 @@ const MAX_GROUPS = 4
  */
 export function hosted(root, hostedGroups = {}, defaultSkills = [], hostedCopies = {}) {
   const skillsDir = join(root, 'skills')
-  const errors = copyErrors(hostedCopies)
+  const errors = copyErrors(hostedCopies, root)
   const skills = []
   const names = existsSync(skillsDir)
     ? readdirSync(skillsDir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort()

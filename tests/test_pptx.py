@@ -10,7 +10,7 @@ from PIL import Image
 from pptx import Presentation
 from pptx.util import Inches, Pt
 
-SCRIPTS = Path(__file__).resolve().parents[1] / "skills" / "zero1-pptx" / "scripts"
+SCRIPTS = Path(__file__).resolve().parents[1] / "skills" / "zero1code-pptx" / "scripts"
 # each skill has its own helpers.py: load by path under a unique name so the three test modules do not clash
 _spec = importlib.util.spec_from_file_location("zero1_pptx_helpers", SCRIPTS / "helpers.py")
 h = importlib.util.module_from_spec(_spec)

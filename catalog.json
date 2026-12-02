@@ -337,38 +337,38 @@
   ],
   "defaultSkills": [
     "zero1code-guida",
-    "zero1-code-review",
-    "zero1-security-review"
+    "zero1code-code-review",
+    "zero1code-security-review"
   ],
   "hostedGroups": {
     "zero1code-guida": [
       "Agenti e produttività"
     ],
-    "zero1-docx": [
+    "zero1code-docx": [
       "Office e documenti"
     ],
-    "zero1-xlsx": [
+    "zero1code-xlsx": [
       "Office e documenti"
     ],
-    "zero1-pptx": [
+    "zero1code-pptx": [
       "Office e documenti"
     ],
-    "zero1-skill-creator": [
+    "zero1code-pdf": [
+      "Office e documenti"
+    ],
+    "zero1code-skill-creator": [
       "Agenti e produttività"
     ],
-    "zero1-sap-isu": [
-      "SAP"
-    ],
-    "zero1-code-review": [
+    "zero1code-code-review": [
       "Agenti e produttività",
       "Sviluppo web"
     ],
-    "zero1-security-review": [
+    "zero1code-security-review": [
       "Sviluppo web"
     ]
   },
   "hostedCopies": {
-    "zero1-code-review": {
+    "zero1code-code-review": {
       "repo": "mattpocock/skills",
       "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
       "path": "skills/engineering/code-review",
@@ -383,17 +383,17 @@
         {
           "file": "SKILL.md",
           "from": "name: code-review\n",
-          "to": "name: zero1-code-review\n"
+          "to": "name: zero1code-code-review\n"
         },
         {
           "file": "SKILL.md",
           "from": "or asks to \\\"review since X\\\".\"\n",
-          "to": "or asks to 'review since X'.\"\nlicense: MIT\nmetadata:\n  category: sviluppo\n  author: Matt Pocock\n"
+          "to": "or asks to 'review since X'. Also in Italian, e.g. «revisiona le modifiche», «fai una code review», «controlla il codice prima del merge», «review del branch», «review della PR».\"\nlicense: MIT\nmetadata:\n  category: sviluppo\n  author: \"Matt Pocock, adattata da zero1code\"\n  summary: \"Revisiona le modifiche di un branch o di una PR su due fronti: regole del repository e aderenza alla specifica richiesta.\"\n  groups: [\"Agenti e produttività\", \"Sviluppo web\"]\n"
         },
         {
           "file": "SKILL.md",
           "from": "Two-axis review of the diff",
-          "to": "<!-- Based on code-review by Matt Pocock, github.com/mattpocock/skills @ {ref7} (MIT, see LICENSE). Modified by zero1code: name, issue-tracker setup removed, sub-agent fallback, AGENTS.md as a standards source. -->\n\nTwo-axis review of the diff"
+          "to": "<!-- Based on code-review by Matt Pocock, github.com/mattpocock/skills @ {ref7} (MIT, see LICENSE). Modified by zero1code: name, issue-tracker setup removed, sub-agent fallback, AGENTS.md as a standards source, Italian trigger phrases in the description. -->\n\nTwo-axis review of the diff"
         },
         {
           "file": "SKILL.md",
@@ -417,7 +417,7 @@
         }
       ]
     },
-    "zero1-security-review": {
+    "zero1code-security-review": {
       "repo": "getsentry/skills",
       "ref": "a582c51ee29d0f35e6ac321340796f77d43da733",
       "path": "skills/security-review",
@@ -428,21 +428,35 @@
       "extraFiles": {
         "LICENSE-APACHE-2.0": "LICENSE"
       },
+      "ownFiles": {
+        "languages/java.md": "own/zero1code-security-review/languages/java.md",
+        "languages/csharp.md": "own/zero1code-security-review/languages/csharp.md",
+        "languages/go.md": "own/zero1code-security-review/languages/go.md",
+        "languages/php.md": "own/zero1code-security-review/languages/php.md",
+        "languages/abap.md": "own/zero1code-security-review/languages/abap.md",
+        "infrastructure/terraform.md": "own/zero1code-security-review/infrastructure/terraform.md",
+        "infrastructure/kubernetes.md": "own/zero1code-security-review/infrastructure/kubernetes.md"
+      },
       "edits": [
         {
           "file": "SKILL.md",
           "from": "name: security-review\n",
-          "to": "name: zero1-security-review\n"
+          "to": "name: zero1code-security-review\n"
         },
         {
           "file": "SKILL.md",
           "from": "allowed-tools: Read Grep Glob Bash Task\nlicense: LICENSE\n",
-          "to": "license: Apache-2.0 AND CC-BY-SA-4.0\nmetadata:\n  category: sviluppo\n  author: Sentry\n"
+          "to": "license: Apache-2.0 AND CC-BY-SA-4.0\nmetadata:\n  category: sviluppo\n  author: \"Sentry, adattata da zero1code\"\n  summary: \"Revisione di sicurezza del codice: cerca vulnerabilità sfruttabili e segnala solo quelle confermate, con la correzione.\"\n  groups: [\"Sviluppo web\"]\n"
+        },
+        {
+          "file": "SKILL.md",
+          "from": "confidence-based reporting.\n",
+          "to": "confidence-based reporting. Also in Italian, e.g. «controlla la sicurezza», «revisione di sicurezza», «cerca vulnerabilità», «audit di sicurezza del codice».\n"
         },
         {
           "file": "SKILL.md",
           "from": "-->\n\n# Security Review Skill",
-          "to": "-->\n<!-- Based on github.com/getsentry/skills @ {ref7}, skills/security-review (Apache-2.0, Copyright 2025 Functional Software, Inc. dba Sentry, see LICENSE-APACHE-2.0; reference material CC BY-SA 4.0 from OWASP, see LICENSE). Modified by zero1code: name, frontmatter, one line reworded, command-safety note; SPEC.md omitted. -->\n\n# Security Review Skill"
+          "to": "-->\n<!-- Based on github.com/getsentry/skills @ {ref7}, skills/security-review (Apache-2.0, Copyright 2025 Functional Software, Inc. dba Sentry, see LICENSE-APACHE-2.0; reference material CC BY-SA 4.0 from OWASP, see LICENSE). Modified by zero1code: name, frontmatter, one line reworded, command-safety note, Italian trigger phrases in the description, OWASP Top 10 link in references/misconfiguration.md moved to the 2025 edition; SPEC.md omitted. Added by zero1code (CC BY-SA 4.0, see the header of each file): languages/java.md, csharp.md, go.md, php.md, abap.md, infrastructure/terraform.md, kubernetes.md. -->\n\n# Security Review Skill"
         },
         {
           "file": "SKILL.md",
@@ -453,6 +467,31 @@
           "file": "SKILL.md",
           "from": "**Is there validation upstream?**",
           "to": "**Is there validation earlier in the data flow?**"
+        },
+        {
+          "file": "references/misconfiguration.md",
+          "from": "- [OWASP Security Misconfiguration](https://owasp.org/Top10/A05_2021-Security_Misconfiguration/)",
+          "to": "- [OWASP Top 10:2025 A02 Security Misconfiguration](https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/)"
+        },
+        {
+          "file": "SKILL.md",
+          "from": "| `.js`, `.ts`, `express`, `react`, `vue`, `next` | `languages/javascript.md` |\n",
+          "to": "| `.js`, `.ts`, `express`, `react`, `vue`, `next` | `languages/javascript.md` |\n| `.java`, `pom.xml`, `build.gradle`, `spring`, `jakarta` | `languages/java.md` |\n| `.cs`, `.cshtml`, `.razor`, `.csproj`, `asp.net` | `languages/csharp.md` |\n| `.go`, `go.mod`, `net/http`, `gin`, `echo`, `fiber` | `languages/go.md` |\n| `.php`, `composer.json`, `laravel`, `symfony`, `wordpress` | `languages/php.md` |\n| `.abap`, ABAP reports, classes, function modules, BSP | `languages/abap.md` |\n"
+        },
+        {
+          "file": "SKILL.md",
+          "from": "| `Dockerfile`, `.dockerignore` | `infrastructure/docker.md` |\n",
+          "to": "| `Dockerfile`, `.dockerignore` | `infrastructure/docker.md` |\n| `.tf`, `.tfvars`, Terraform/OpenTofu modules | `infrastructure/terraform.md` |\n| Kubernetes manifests (`apiVersion:` + `kind:`), Helm charts, Kustomize | `infrastructure/kubernetes.md` |\n"
+        },
+        {
+          "file": "SKILL.md",
+          "from": "- `javascript.md` - Node, Express, React, Vue, Next.js\n",
+          "to": "- `javascript.md` - Node, Express, React, Vue, Next.js\n- `java.md` - Spring, Jakarta EE, JPA/Hibernate (added by zero1code)\n- `csharp.md` - ASP.NET Core, Razor, EF Core (added by zero1code)\n- `go.md` - net/http, Gin, Echo, database/sql (added by zero1code)\n- `php.md` - Laravel, Symfony, WordPress, PDO (added by zero1code)\n- `abap.md` - ABAP SQL, authorization checks, dynamic calls, files, BSP (added by zero1code)\n"
+        },
+        {
+          "file": "SKILL.md",
+          "from": "- `docker.md` - Container security\n",
+          "to": "- `docker.md` - Container security\n- `terraform.md` - Terraform/IaC on AWS, Azure, GCP (added by zero1code)\n- `kubernetes.md` - Pods, RBAC, Secrets, network policies (added by zero1code)\n"
         }
       ]
     }

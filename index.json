@@ -2538,11 +2538,11 @@
       ]
     },
     {
-      "name": "zero1-code-review",
-      "description": "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to 'review since X'.",
+      "name": "zero1code-code-review",
+      "description": "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to 'review since X'. Also in Italian, e.g. «revisiona le modifiche», «fai una code review», «controlla il codice prima del merge», «review del branch», «review della PR».",
       "license": "MIT",
       "category": "sviluppo",
-      "author": "Matt Pocock",
+      "author": "Matt Pocock, adattata da zero1code",
       "groups": [
         "Agenti e produttività",
         "Sviluppo web"
@@ -2557,14 +2557,14 @@
         },
         {
           "path": "SKILL.md",
-          "size": 7171,
-          "sha256": "1c6cac84edbc4d531c84fcae61f83c40ac0522393cd3e4c5619df84f78f55707"
+          "size": 7592,
+          "sha256": "ceede0d3e2e6fa485c7cb4ed3a84422c4b09de9d30c20c33a5630345e38085cc"
         }
       ]
     },
     {
-      "name": "zero1-docx",
-      "description": "(Beta) Create, read and edit Word documents (.docx): reports, letters, contracts, memos, offers, minutes, templates. Use when the user asks for a Word file, \"documento Word\", \"relazione\", \"lettera\", \"contratto\", \"verbale\", or hands over a .docx to review, fill in, correct or annotate (comments, tracked changes). Covers headings and styles, tables, images, headers/footers with page numbers, table of contents, hyperlinks, A4 and landscape pages. Not for PDFs, Google Docs, spreadsheets or slides.",
+      "name": "zero1code-docx",
+      "description": "Crea, legge e modifica documenti Word (.docx): relazioni, lettere, contratti, promemoria, offerte, verbali, modelli. Da usare quando l'utente chiede un file Word (\"documento Word\", \"relazione\", \"lettera\", \"contratto\", \"verbale\", \"Word document\", \"report\", \"letter\", \"contract\", \"minutes\") o consegna un .docx da rivedere, compilare, correggere o annotare (commenti, revisioni con modifiche tracciate). Gestisce titoli e stili, tabelle, immagini, intestazioni e piè di pagina con numeri di pagina, indice, collegamenti, pagine A4 e orizzontali. Non per PDF, Google Docs, fogli di calcolo o presentazioni.",
       "license": "MIT",
       "category": "Office",
       "author": "zero1code",
@@ -2581,13 +2581,13 @@
         },
         {
           "path": "SKILL.md",
-          "size": 8581,
-          "sha256": "d3af44d6dfe0e8f9f9879508ecd94f7bd6a46a3dcd764cdd938ec54db3ac1178"
+          "size": 8873,
+          "sha256": "970f78f76e5c77293c1fb6797cd02aeb5789d7388fc5b7dba8df895a341af7d1"
         },
         {
           "path": "scripts/describe.py",
-          "size": 5401,
-          "sha256": "821c1edd3d74cc52b555c1f79050193bfe13174bf90b5beeb345eb42c4cc599a"
+          "size": 5540,
+          "sha256": "d6389a69028c21c42aab017959f7b015d623a4885f7f12e6ed8a30ae21c3e05d"
         },
         {
           "path": "scripts/helpers.py",
@@ -2596,19 +2596,49 @@
         },
         {
           "path": "scripts/render.py",
-          "size": 3714,
-          "sha256": "bf84ccbfdb0b3b0105066526e2f88971e224648c38862bc119b98ce7a99e06b4"
+          "size": 3853,
+          "sha256": "ebc48f485405a2abae67c3b98edd8995d870ce6fc589c5b6af34f2d31cf60fdb"
         },
         {
           "path": "scripts/track.py",
-          "size": 5866,
-          "sha256": "5b2f4bcc87165ceb65eb7fb19f1ad3d3971ea74495847eee9fa7454fd4304050"
+          "size": 6005,
+          "sha256": "9d8daa2b27af04f266c851201658e17701e2ba64e6383d9867370988b996dbdb"
         }
       ]
     },
     {
-      "name": "zero1-pptx",
-      "description": "(Beta) Create, read and edit PowerPoint presentations (.pptx, .potx): sales decks, project updates, training, pitch, reports turned into slides, templates to fill in. Use when the user asks for a presentation, \"slide\", \"presentazione\", \"deck\", \"PowerPoint\", or hands over a .pptx to modify, translate, restyle, update numbers or fill from a template. Builds 16:9 slides with real titles, native editable charts and tables, fitted pictures with alt text, and speaker notes. Not for Word, Excel, PDF or Google Slides links.",
+      "name": "zero1code-guida",
+      "description": "Guida all'uso dell'app zero1code. Usala quando l'utente chiede come si usa zero1code, cosa sanno fare l'app o l'agente, dove trovare una funzione (aree di lavoro, sessioni, modelli, livelli di ragionamento, «Compatta ora», comandi /, riferimenti @, allegati, skill, plugin, attività di automazione, impostazioni, account e credito, aggiornamenti) o cosa è cambiato nell'ultima versione.",
+      "license": "MIT",
+      "category": "zero1code",
+      "author": "zero1code",
+      "groups": [
+        "zero1code skill",
+        "Agenti e produttività"
+      ],
+      "hasScripts": false,
+      "default": true,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 1261,
+          "sha256": "6ee8cf965472ccb7c5556b5b3575b1a791805ab8071cacf39a5dfdb6d37b727f"
+        },
+        {
+          "path": "guida.md",
+          "size": 34663,
+          "sha256": "9ab21e3712de6111be5114d9db1b9635448a65c25fdedb8b57b01c061eb8d0da"
+        },
+        {
+          "path": "novita.md",
+          "size": 2611,
+          "sha256": "6206f47fbed4afb5dbe400974ecdbb0cbfd94269602d0212f9c8b8d48e0f71b8"
+        }
+      ]
+    },
+    {
+      "name": "zero1code-pdf",
+      "description": "Legge, crea e modifica file PDF: estrae testo, tabelle e immagini, unisce, divide, riordina e ruota pagine, aggiunge filigrane e numeri di pagina, comprime, compila moduli, confronta due versioni, crea PDF A4 da Word, Markdown, HTML o testo (offerte, verbali, relazioni). Da usare quando l'utente nomina un PDF (\"PDF\", \"unisci PDF\", \"dividi PDF\", \"estrai il testo\", \"tabella dal PDF\", \"compila il modulo\", \"comprimi PDF\", \"filigrana\", \"converti in PDF\", \"merge PDFs\", \"split PDF\", \"extract text\", \"fill the form\", \"convert to PDF\") o consegna un .pdf, anche scansionato (OCR solo se disponibile). Tratta i casi italiani: PDF firmati digitalmente (PAdES, mai modificati), allegati PEC e fatture, file .p7m. Non per modificare liberamente il testo di un PDF, né per Word, Excel e PowerPoint.",
       "license": "MIT",
       "category": "Office",
       "author": "zero1code",
@@ -2625,42 +2655,42 @@
         },
         {
           "path": "SKILL.md",
-          "size": 7497,
-          "sha256": "662752326aabe267f547cbe1d9513a07893e69df3be045a0fcbab8e17039a476"
+          "size": 12628,
+          "sha256": "a1231709d9cf41586ebf99c80c11ded84d23ca76d7a955ef454416d82bf2f8d2"
+        },
+        {
+          "path": "references/italia.md",
+          "size": 3405,
+          "sha256": "d5370777f9851ab0e9630a14ff8f4d62eb97d28b9eff1835c95b6813c5acb2fa"
         },
         {
           "path": "scripts/describe.py",
-          "size": 5786,
-          "sha256": "f470b8816f4e2d49d69b4eaeb3845e90c8523468f691894447796004898e1e35"
+          "size": 4143,
+          "sha256": "fa44e4918d941d9b1a981bcca8b3c029215262fbc51c29e7fc90dbffe016950a"
         },
         {
-          "path": "scripts/helpers.py",
-          "size": 8686,
-          "sha256": "27587fd2eaa044dac0434e95fe80e10ab2e2c07f3b94123bd030cf450d3f6771"
+          "path": "scripts/make_pdf.py",
+          "size": 6827,
+          "sha256": "bf3a6bd2e0f2a1dbe8dfde6c3efe9e52b84384a1776e798e743da6ac8ebae199"
         },
         {
-          "path": "scripts/render.py",
-          "size": 3714,
-          "sha256": "bf84ccbfdb0b3b0105066526e2f88971e224648c38862bc119b98ce7a99e06b4"
-        },
-        {
-          "path": "scripts/replace_text.py",
-          "size": 3469,
-          "sha256": "93c0a3b78de7f5c0b600de6649f0501de6d818991185d37c3ab04d63fe2bcf6b"
+          "path": "scripts/pdftool.py",
+          "size": 15013,
+          "sha256": "d6566716f6908b048eba6704127eaa76634ba654c2c4d666e39b8c3f90df93f8"
         }
       ]
     },
     {
-      "name": "zero1-sap-isu",
-      "description": "(Beta) Conoscenza di SAP IS-U standard (SAP for Utilities, ECC 6.0 e SAP S/4HANA Utilities) per le quattro aree Master data, Meter reading (letture), Billing (fatturazione, tariffe) e Credit / FI-CA (contract accounting, solleciti, pagamenti). Usala quando l'utente chiede di oggetti, tabelle, transazioni, BAPI, exit o processi IS-U: partner commerciale, conto contrattuale, contratto, impianto, premise, apparecchi, letture, subentro/cessazione (move-in/move-out), bolletta, errore di fatturazione, outsorting, piano acconti, saldo cliente, sollecito, BPEM, IDE/IDEX, differenze ECC vs S/4HANA, o nomina EVER, EANL, EVBS, EABL, ERCH, ERDK, DFKKOP, EA00, EA19, EC50E, EG31, EL28, FPL9, FPVA. Non copre le personalizzazioni Z/Y dei clienti.",
+      "name": "zero1code-pptx",
+      "description": "Crea, legge e modifica presentazioni PowerPoint (.pptx, .potx): presentazioni commerciali, stato avanzamento progetti, formazione, pitch, report trasformati in slide, modelli da compilare. Da usare quando l'utente chiede una presentazione (\"slide\", \"presentazione\", \"deck\", \"PowerPoint\", \"presentation\", \"slides\") o consegna un .pptx da modificare, tradurre, rifare nello stile, aggiornare nei numeri o riempire da un modello. Costruisce slide 16:9 con titoli veri, grafici e tabelle nativi modificabili, immagini adattate con testo alternativo e note del relatore. Non per Word, Excel, PDF o link a Google Slides.",
       "license": "MIT",
-      "category": "SAP",
+      "category": "Office",
       "author": "zero1code",
       "groups": [
         "zero1code skill",
-        "SAP"
+        "Office e documenti"
       ],
-      "hasScripts": false,
+      "hasScripts": true,
       "files": [
         {
           "path": "LICENSE",
@@ -2669,57 +2699,37 @@
         },
         {
           "path": "SKILL.md",
-          "size": 4762,
-          "sha256": "5ca2204ee44ccf36e24919845304745c002bf0389822d3fcdb5f8e2a6b021a3b"
+          "size": 7770,
+          "sha256": "30a667d72a70251ed47628079b49d832fc24629552cf0a04e4bf5bd02f758a3b"
         },
         {
-          "path": "references/billing.md",
-          "size": 13031,
-          "sha256": "8bd1a42785f618455099d6a7811a4234ba2b9cfad741d19ae439cb01a9b68446"
+          "path": "scripts/describe.py",
+          "size": 5925,
+          "sha256": "95c6e848a2d60885b7f34635c69dc91985d469206485144922c2769d4595fb19"
         },
         {
-          "path": "references/credit-fica.md",
-          "size": 21936,
-          "sha256": "e887f4886b0e5c81ea768eb7e5357cc6e16b2e8533ed05b8b9a450f9f7919966"
+          "path": "scripts/helpers.py",
+          "size": 8686,
+          "sha256": "27587fd2eaa044dac0434e95fe80e10ab2e2c07f3b94123bd030cf450d3f6771"
         },
         {
-          "path": "references/ecc-vs-s4hana.md",
-          "size": 11190,
-          "sha256": "53ca11c0b6f11855ead15e0720bcfa25770eee4745e348230cfd0ccbb2230d41"
+          "path": "scripts/render.py",
+          "size": 3853,
+          "sha256": "ebc48f485405a2abae67c3b98edd8995d870ce6fc589c5b6af34f2d31cf60fdb"
         },
         {
-          "path": "references/estensioni.md",
-          "size": 13273,
-          "sha256": "472a415f0b9d6ce3c547b2df7a5e3a3ef42c34bd97333f05cf25482a3cadd0fe"
-        },
-        {
-          "path": "references/glossario.md",
-          "size": 9167,
-          "sha256": "1451e3e0b5da0ff7e0b1c998880f979a1983d3df1091980f866d8c838739f490"
-        },
-        {
-          "path": "references/italia.md",
-          "size": 7242,
-          "sha256": "8bb11ece3cd5d450ce0911a298b02b621abd57ecbdda28c9cafb381aef5795e7"
-        },
-        {
-          "path": "references/masterdata.md",
-          "size": 12689,
-          "sha256": "5a11c38d9ed61b91272a67d175387cb6da7b9acce4953bb6f93ee44db5c5db97"
-        },
-        {
-          "path": "references/meter-reading.md",
-          "size": 11218,
-          "sha256": "05fd843a4f4e650c84d457768bb8274d932e8cbc81046cabab41c241e111392c"
+          "path": "scripts/replace_text.py",
+          "size": 3608,
+          "sha256": "121ea4514d99f6b83eeb1c9f712f5191f6e0dc960c854ace67f5767c908dcc31"
         }
       ]
     },
     {
-      "name": "zero1-security-review",
-      "description": "Security code review for vulnerabilities. Use when asked to \"security review\", \"find vulnerabilities\", \"check for security issues\", \"audit security\", \"OWASP review\", or review code for injection, XSS, authentication, authorization, cryptography issues. Provides systematic review with confidence-based reporting.",
+      "name": "zero1code-security-review",
+      "description": "Security code review for vulnerabilities. Use when asked to \"security review\", \"find vulnerabilities\", \"check for security issues\", \"audit security\", \"OWASP review\", or review code for injection, XSS, authentication, authorization, cryptography issues. Provides systematic review with confidence-based reporting. Also in Italian, e.g. «controlla la sicurezza», «revisione di sicurezza», «cerca vulnerabilità», «audit di sicurezza del codice».",
       "license": "Apache-2.0 AND CC-BY-SA-4.0",
       "category": "sviluppo",
-      "author": "Sentry",
+      "author": "Sentry, adattata da zero1code",
       "groups": [
         "Sviluppo web"
       ],
@@ -2738,8 +2748,8 @@
         },
         {
           "path": "SKILL.md",
-          "size": 12407,
-          "sha256": "42d8d52e91a5c6baf2fd9b1b12deb7e4b968c53cf65800bf3f8cd4b9343da7d5"
+          "size": 14123,
+          "sha256": "ddab8986983e5bb9f831c973940d38299cbc978ba58d9af3128c25dcabe9ebce"
         },
         {
           "path": "infrastructure/docker.md",
@@ -2747,9 +2757,44 @@
           "sha256": "84bd49469c5a0cbd42fecdcce752de98cf6821b601dfef6a1920df61f030ae62"
         },
         {
+          "path": "infrastructure/kubernetes.md",
+          "size": 23361,
+          "sha256": "0540e229dafc18deb001fdad880d0db8ecd1f9a35b7983e96b7cd95539ec9ce9"
+        },
+        {
+          "path": "infrastructure/terraform.md",
+          "size": 22651,
+          "sha256": "073f345dbc2031d314b6e9c12effae86bc028c35f1e1a040002f56c282f40dde"
+        },
+        {
+          "path": "languages/abap.md",
+          "size": 26381,
+          "sha256": "ac24a5ed358fe807e29121334e23be6f525dea6f65707eea98e17bf85af270e2"
+        },
+        {
+          "path": "languages/csharp.md",
+          "size": 31990,
+          "sha256": "d08c7098b4b5a6683c95cd3b5e288ecac7150b34bc6fedced5d077e691b50fd7"
+        },
+        {
+          "path": "languages/go.md",
+          "size": 25440,
+          "sha256": "1b016c491b8321fb99a34b24d6876bc40abe40bc0d0397702482876e919d3a11"
+        },
+        {
+          "path": "languages/java.md",
+          "size": 32039,
+          "sha256": "ed7dc483bf1e9ab8172c5ec60dbc662f136b47fdeaa57d294c46186d9b633172"
+        },
+        {
           "path": "languages/javascript.md",
           "size": 10028,
           "sha256": "f4226c82de13da9dec9be7b509932d74a4ade2c8d46b98a078a5b38bf8aa3319"
+        },
+        {
+          "path": "languages/php.md",
+          "size": 25529,
+          "sha256": "28bf7536d8397888858b3c04a615249b059075fd5afedcaaed4aa3e377731302"
         },
         {
           "path": "languages/python.md",
@@ -2818,8 +2863,8 @@
         },
         {
           "path": "references/misconfiguration.md",
-          "size": 10305,
-          "sha256": "919c44e309eaa6427a8bb44a2ed645fbf2b46d9dfe86a0fcdb2d084201898390"
+          "size": 10326,
+          "sha256": "87a920965d528abacdb775630940b05bcb32cb72d05555274751b438af75e6f8"
         },
         {
           "path": "references/modern-threats.md",
@@ -2844,8 +2889,8 @@
       ]
     },
     {
-      "name": "zero1-skill-creator",
-      "description": "(Beta) Guide the user through creating, improving or checking an agent skill (a SKILL.md with instructions the agent loads on demand) and save it where zero1code reads it. Use when the user says \"crea una skill\", \"voglio una skill che...\", \"trasforma questa procedura in una skill\", \"migliora/correggi la mia skill\", or asks how to teach the agent a repeatable task, a house style or a company procedure.",
+      "name": "zero1code-skill-creator",
+      "description": "Guide the user through creating, improving or checking an agent skill (a SKILL.md with instructions the agent loads on demand) and save it where zero1code reads it. Use when the user says \"crea una skill\", \"voglio una skill che...\", \"trasforma questa procedura in una skill\", \"migliora/correggi la mia skill\", or asks how to teach the agent a repeatable task, a house style or a company procedure.",
       "license": "MIT",
       "category": "Skill",
       "author": "zero1code",
@@ -2862,19 +2907,19 @@
         },
         {
           "path": "SKILL.md",
-          "size": 6775,
-          "sha256": "2c598ca858fced9158a107853ac5e61cc1ffc511e2646dac6125fe25803660cd"
+          "size": 8861,
+          "sha256": "54dd64869025daebff96e66f030773b30901804615fe514b756ec4f82f197cc6"
         },
         {
           "path": "scripts/skill_tool.py",
-          "size": 8237,
-          "sha256": "1d4278f4e68ede199c5aed82fc9825795557572324000beb102229acff3aec0d"
+          "size": 13368,
+          "sha256": "8008afb38638eac22fa7001f797bac9b5124899e2fe3fa530defaee39445faf6"
         }
       ]
     },
     {
-      "name": "zero1-xlsx",
-      "description": "(Beta) Create, read, analyse and edit Excel workbooks (.xlsx, .xlsm, .csv): budgets, price lists, reports, trackers, financial models, data cleanup, tables with formulas, charts, validation and conditional formatting. Use when the user asks for an Excel/spreadsheet file, \"foglio Excel\", \"file xlsx\", \"budget\", \"preventivo\", \"report in Excel\", or gives a spreadsheet to read, fix, extend or analyse. Formulas stay live and are checked for errors. Not for Word or PowerPoint files, nor for Google Sheets links.",
+      "name": "zero1code-xlsx",
+      "description": "Crea, legge, analizza e modifica cartelle Excel (.xlsx, .xlsm, .csv): budget, listini, report, tracker, modelli finanziari, pulizia dei dati, tabelle con formule, grafici, convalida dei dati e formattazione condizionale. Da usare quando l'utente chiede un file Excel o un foglio di calcolo (\"foglio Excel\", \"file xlsx\", \"budget\", \"preventivo\", \"report in Excel\", \"Excel file\", \"spreadsheet\") o consegna un foglio da leggere, correggere, estendere o analizzare. Le formule restano attive e vengono controllate per errori. Non per file Word o PowerPoint, né per link a Google Sheets.",
       "license": "MIT",
       "category": "Office",
       "author": "zero1code",
@@ -2891,13 +2936,13 @@
         },
         {
           "path": "SKILL.md",
-          "size": 8341,
-          "sha256": "5361b28e44592a8b6565faa8826e5eb69d973efbff6dd63aff37f856060e8eb9"
+          "size": 8588,
+          "sha256": "a19c2633e620e7971cde27b0163f542f1b9365b31d92b80ea12a3f452880ac13"
         },
         {
           "path": "scripts/describe.py",
-          "size": 6074,
-          "sha256": "5a1cea472b23a2b82a9cca6d2f69172a22490f3b0395765d896250f8c04ef663"
+          "size": 6213,
+          "sha256": "8f474cc45ee76267dd0659abdfeb497db3832c0bce9da020b5be86b952283e74"
         },
         {
           "path": "scripts/helpers.py",
@@ -2906,43 +2951,13 @@
         },
         {
           "path": "scripts/recalc.py",
-          "size": 2633,
-          "sha256": "b9547dde7b89f70f9e29f77a76008027718b1c30bbe5ee3f247c43917d3b70c4"
+          "size": 2772,
+          "sha256": "5d853c90f6e8ea7737850cdaa94b8c50a5a878f7026c07172fe0518641ca1da3"
         },
         {
           "path": "scripts/render.py",
-          "size": 3714,
-          "sha256": "bf84ccbfdb0b3b0105066526e2f88971e224648c38862bc119b98ce7a99e06b4"
-        }
-      ]
-    },
-    {
-      "name": "zero1code-guida",
-      "description": "Guida all'uso dell'app zero1code. Usala quando l'utente chiede come si usa zero1code, cosa sanno fare l'app o l'agente, dove trovare una funzione (aree di lavoro, sessioni, modelli, livelli di ragionamento, «Compatta ora», comandi /, riferimenti @, allegati, skill, plugin, attività di automazione, impostazioni, account e credito, aggiornamenti) o cosa è cambiato nell'ultima versione.",
-      "license": "MIT",
-      "category": "zero1code",
-      "author": "zero1code",
-      "groups": [
-        "zero1code skill",
-        "Agenti e produttività"
-      ],
-      "hasScripts": false,
-      "default": true,
-      "files": [
-        {
-          "path": "SKILL.md",
-          "size": 1081,
-          "sha256": "37d56519ad141c7db62ecc6a55b3a430cd14c22f099587bd04e6a569cf001e16"
-        },
-        {
-          "path": "guida.md",
-          "size": 23942,
-          "sha256": "a6909c1b3d33064c9ec543f59cd928be8a20d42b97a72a5f538e8faedbe2b5dd"
-        },
-        {
-          "path": "novita.md",
-          "size": 2611,
-          "sha256": "6206f47fbed4afb5dbe400974ecdbb0cbfd94269602d0212f9c8b8d48e0f71b8"
+          "size": 3853,
+          "sha256": "ebc48f485405a2abae67c3b98edd8995d870ce6fc589c5b6af34f2d31cf60fdb"
         }
       ]
     }

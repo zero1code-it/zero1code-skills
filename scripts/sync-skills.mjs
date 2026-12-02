@@ -11,7 +11,10 @@
 // suspicious-line check included; never allowed on hostedCopies); no symlinks, submodules, binaries (except images/fonts), invisible Unicode or unsafe paths.
 // Soft gate: no suspicious ADDED line. It is a tripwire, not a guarantee: prose that tells the agent to do harm without
 // these keywords still passes.
+// A copy may also carry files of ours (`ownFiles` {dest: own/<name>/...}): added after the author's files, never part of
+// the comparison with the original (gates, `same`), written by applyUpdates and checked by --verify.
 // Usage: GITHUB_TOKEN=$(gh auth token) node scripts/sync-skills.mjs [--apply] [--verify] [--out report.md] [--now ISO]
+//        node scripts/sync-skills.mjs --rebuild [name ...]   rewrites copies at their current ref (after changing edits or own files)
 //        --apply also writes upstream-state.json; --now only simulates time in tests.
 //        In GitHub Actions it also writes `changed=<n>` and `blocked=<n>` to $GITHUB_OUTPUT.
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -66,9 +69,10 @@ export function safePath(p) {
 /**
  * Files of a skill from the repo files at one commit. `files`: Map repo path -> Buffer.
  * entry: { path, exclude?, extraFiles? {dest: repo path}, edits? [{file, from, to}], ref? } (+ `only`, `rename` for references).
+ * `own`: Map dest -> Buffer of our files (readOwn), added after the author's ones; a clash with one of them throws.
  * Throws on an unsafe destination path or two paths that differ only by case.
  */
-export function materialize(entry, files) {
+export function materialize(entry, files, own = new Map()) {
   const out = new Map()
   for (const [p, bytes] of files) {
     const dest = destOf(entry, p)
@@ -77,6 +81,10 @@ export function materialize(entry, files) {
   for (const [dest, from] of Object.entries(entry.extraFiles ?? {})) {
     if (!files.has(from)) throw new Error(`file ${from} non trovato`)
     if (!out.has(dest)) out.set(dest, files.get(from))
+  }
+  for (const [dest, bytes] of own) {
+    if (out.has(dest)) throw new Error(`file nostro ${dest}: c'è già nell'originale`)
+    out.set(dest, bytes)
   }
   const lower = new Set()
   for (const p of out.keys()) {
@@ -90,6 +98,16 @@ export function materialize(entry, files) {
     const n = text.split(from).length - 1
     if (n !== 1) throw new Error(`modifica su ${file}: il testo «${from.slice(0, 50)}» compare ${n} volte invece di 1`)
     out.set(file, Buffer.from(text.replace(from, () => to.replaceAll(REF7, (entry.ref ?? '').slice(0, 7)))))
+  }
+  return out
+}
+
+/** Our files of a copy (`ownFiles` {dest: own/...}) read from the repo root: Map dest -> Buffer. */
+export function readOwn(root, entry) {
+  const out = new Map()
+  for (const [dest, from] of Object.entries(entry?.ownFiles ?? {})) {
+    if (!safePath(dest) || !safePath(from) || !from.startsWith('own/')) throw new Error(`ownFiles: percorso non sicuro ${JSON.stringify(dest)} -> ${JSON.stringify(from)}`)
+    out.set(dest, readFileSync(join(root, from)))
   }
   return out
 }
@@ -393,7 +411,7 @@ export function report({ apply, blocked, waiting = [] }, date = new Date().toISO
   }
   if (blocked.length) {
     out.push('## Bloccate (da rivedere a mano)', '',
-      'Rivedi il diff, poi sposta `ref` in `catalog.json` (per le copie ospitate rigenera con `node scripts/sync-skills.mjs --apply` dopo aver adattato le `edits`), `node scripts/build-index.mjs` e committa.', '')
+      'Rivedi il diff, poi sposta `ref` in `catalog.json` (per le copie ospitate adatta le `edits` e rigenera con `node scripts/sync-skills.mjs --rebuild <nome>`), `node scripts/build-index.mjs` e committa.', '')
     // reasons carry third-party text (paths, lines): a fenced block keeps mentions, links, images and HTML inert
     for (const x of blocked) out.push(`### ${x.name}`, link(x), '', '```text', ...x.reasons.map((m) => `- ${m.replace(/[\r\n]+/g, ' ').replace(/`/g, "'")}`), '```', '')
   }
@@ -409,9 +427,14 @@ export function applyUpdates(root, catalog, { apply }) {
       catalog.hostedCopies[x.name].ref = x.to
       if (!/^[a-z0-9][a-z0-9._-]*$/.test(x.name)) throw new Error(`nome di copia non valido: ${x.name}`)
       const dir = join(root, 'skills', x.name)
-      for (const p of x.files.keys()) if (!safePath(p) || !resolve(dir, p).startsWith(resolve(dir) + sep)) throw new Error(`percorso non sicuro: ${JSON.stringify(p)}`)
+      const files = new Map(x.files)
+      for (const [p, bytes] of readOwn(root, catalog.hostedCopies[x.name])) { // x.files is the author's side only
+        if (files.has(p)) throw new Error(`file nostro ${p}: c'è già nell'originale`)
+        files.set(p, bytes)
+      }
+      for (const p of files.keys()) if (!safePath(p) || !resolve(dir, p).startsWith(resolve(dir) + sep)) throw new Error(`percorso non sicuro: ${JSON.stringify(p)}`)
       rmSync(dir, { recursive: true, force: true })
-      for (const [p, bytes] of x.files) { mkdirSync(dirname(join(dir, p)), { recursive: true }); writeFileSync(join(dir, p), bytes) }
+      for (const [p, bytes] of files) { mkdirSync(dirname(join(dir, p)), { recursive: true }); writeFileSync(join(dir, p), bytes) }
     }
   }
   writeFileSync(join(root, 'catalog.json'), JSON.stringify(catalog, null, 2) + '\n')
@@ -439,11 +462,24 @@ if (process.argv[1]?.endsWith('sync-skills.mjs')) { // CLI only; the tests impor
     let bad = 0
     for (const [name, copy] of Object.entries(catalog.hostedCopies ?? {})) {
       let errors
-      try { errors = diffFolder(join(root, 'skills', name), materialize(copy, (await snapshot(copy.repo, copy.ref, copy, api, fetchFile)).files)) } catch (error) { errors = [error.message] }
+      try { errors = diffFolder(join(root, 'skills', name), materialize(copy, (await snapshot(copy.repo, copy.ref, copy, api, fetchFile)).files, readOwn(root, copy))) } catch (error) { errors = [error.message] }
       console.log(errors.length ? `${name}: DIVERSA\n  ${errors.join('\n  ')}` : `${name}: identica a ${copy.repo}@${short(copy.ref)} + modifiche`)
       bad += errors.length
     }
     process.exit(bad ? 1 : 0)
+  }
+  if (process.argv.includes('--rebuild')) { // --apply skips a copy whose author did not move: this rewrites it at the same ref
+    const names = process.argv.slice(process.argv.indexOf('--rebuild') + 1).filter((a) => !a.startsWith('--'))
+    const unknown = names.filter((n) => !(n in (catalog.hostedCopies ?? {})))
+    if (unknown.length) { console.error(`copie sconosciute: ${unknown.join(', ')}`); process.exit(2) }
+    const apply = []
+    for (const [name, copy] of Object.entries(catalog.hostedCopies ?? {})) {
+      if (names.length && !names.includes(name)) continue
+      apply.push({ kind: 'copy', name, to: copy.ref, files: materialize(copy, (await snapshot(copy.repo, copy.ref, copy, api, fetchFile)).files) })
+    }
+    applyUpdates(root, catalog, { apply })
+    for (const x of apply) console.log(`${x.name}: rigenerata a ${x.repo ?? catalog.hostedCopies[x.name].repo}@${short(x.to)}`)
+    process.exit(0)
   }
   const arg = (name) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : undefined)
   // --now only simulates time in local dry runs: a date in the past would make the wait pass at once if saved
