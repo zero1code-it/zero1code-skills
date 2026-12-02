@@ -58,7 +58,7 @@ Le novità di ogni versione sono nel riquadro «Novità» del pannello «Guida»
 ### Modalità e permessi
 
 - Accanto all'area di lavoro, sopra la casella, scegli la **modalità**: «Modalità Standard» per lavorare sul codice, «Guida» per le domande su come si usa zero1code, «Modalità Creator» per creare plugin. Con «Mostra la vista di programmazione» (Impostazioni → Generali) compaiono anche le modalità più tecniche.
-- Nella casella di testo scegli la **modalità di accesso**: «Sola lettura», «Scrittura nell'area di lavoro» o «Accesso completo»; «Revisione automatica» (sperimentale) lascia valutare le richieste a un revisore automatico. Il predefinito per le nuove sessioni è in Impostazioni → Generali, «Permessi».
+- Nella casella di testo scegli la **modalità di accesso**: «Sola lettura», «Scrittura nell'area di lavoro» o «Accesso completo». Il predefinito per le nuove sessioni è in Impostazioni → Generali, «Permessi».
 - Quando l'agente chiede un permesso rispondi con **Rifiuta**, **Consenti una volta**, **Consenti** o **Consenti sempre**.
 - Se l'agente ti fa una domanda compare una scheda con le opzioni (quella «Consigliata» è evidenziata), **Salta** e **Avanti**. In modalità piano (il chip «Piano» sopra la casella la segnala: un clic la disattiva) il piano proposto si può aprire nella barra laterale («Apri il piano nella barra laterale») e si **Approva**, si **Rifiuta** o si chiede di cambiarlo con **Richiedi modifiche**.
 - Con un obiettivo attivo (`/goal`) la barra «Obiettivo» permette di metterlo in pausa, riprenderlo, modificarlo o cancellarlo.
@@ -106,7 +106,7 @@ Ogni passaggio dell'agente usa il modello e consuma credito: contano la lunghezz
 - **Tieni d'occhio il contesto.** L'indicatore «NN% di contesto utilizzato» nella casella di testo dice quanto è pieno. Quando sale, usa **Compatta ora** (o `/compact`), che riassume la parte più vecchia: l'app compatta comunque da sola vicino al limite, ma farlo tu al momento giusto, per esempio a fine di un blocco di lavoro, evita di trascinare dettagli che non servono più. Vedi «Conversazioni lunghe e «Compatta ora»».
 - **Sfrutta la cache.** L'app indica al gateway a quale sessione appartiene ogni richiesta, così la parte già inviata della stessa conversazione può essere riusata a costo ridotto invece di essere rielaborata da capo. Vicino alla casella di testo compare «Hit della cache NN%»: più è alto, più la richiesta è stata servita dalla cache. In Impostazioni → Generali, «Prestazioni e utilizzo» («Dettagliato» è il valore predefinito) aggiunge fra le azioni di ogni risposta il pulsante «Utilizzo …» con «Hit della cache», «Input non in cache», «Input in cache», «Scrittura in cache» e «Output» di quel turno; con «Compatto» resta solo l'hit della cache. Per non perdere il vantaggio: continua la stessa sessione invece di ripartire da zero e non spegnere il lavoro di squadra a metà conversazione (l'app stessa avvisa che può compromettere il riutilizzo della cache). La prima richiesta dopo la ripresa di una sessione può non trovare la cache e costare di più: è normale.
 - **Lavoro di squadra e subagenti solo per compiti complessi.** «Attiva il lavoro di squadra degli agenti» (menu del modello) e i subagenti fanno lavorare più agenti insieme e consumano più token: tienili per lavori con parti davvero indipendenti, su un compito piccolo l'agente principale fa prima da solo. Il lavoro dei subagenti consuma credito come quello dell'agente principale. In «Plugin» → «Impostazioni dei plugin integrati» puoi abbassare «Profondità massima di ricorsione» (0 li disattiva) e «Limite di parallelismo dei subagenti», e far scegliere ai subagenti modelli economici: vedi «Subagenti».
-- **Accendi solo i plugin che servono.** Alcuni plugin fanno lavorare il modello in più (revisione automatica, consigli personalizzati, titoli, cicli Ralph): spegnili se non li usi. Vedi «Plugin disponibili».
+- **Accendi solo i plugin che servono.** I plugin che fanno lavorare il modello in più consumano credito: spegni quelli che non usi. I subagenti sono un caso a parte: vedi «Subagenti».
 - **Dai all'agente i file giusti.** Cita con **@** i file e le cartelle che servono, o trascinali nella casella, invece di lasciare che esplori tutto il progetto: legge meno e arriva prima al punto. Indica anche il risultato atteso e come verificarlo, così non servono giri di correzione.
 - **Pianifica prima di cambiare molto.** Per una modifica grande usa `/plan`: l'agente propone un piano e tu lo **Approva**, lo **Rifiuta** o chiedi **Richiedi modifiche** prima che tocchi i file. Di solito correggere un piano costa meno che rifare il lavoro.
 - **Occhio ai risultati lunghi.** I risultati degli strumenti (output di comandi, file letti, pagine web) entrano nella conversazione e vengono rinviati a ogni passaggio. Nelle impostazioni dei plugin, «Limite di output per flusso (byte)» più alto fa leggere all'agente più testo e consuma più credito.
@@ -159,16 +159,15 @@ Ogni passaggio dell'agente usa il modello e consuma credito: contano la lunghezz
 - Un plugin è un'estensione che aggiunge funzioni a zero1code: nuovi pannelli, modalità, strumenti per l'agente, collegamenti a servizi esterni.
 - **Differenza dalla skill**: una skill sono istruzioni e conoscenza che l'agente carica quando servono; un plugin è codice che gira dentro l'app, con i permessi dell'app.
 - **Sicurezza**: un plugin di terze parti viene eseguito con i tuoi permessi, nel processo dell'app e fuori dalla sandbox dell'area di lavoro, e può danneggiare zero1code o far trapelare i tuoi dati. Installa solo plugin di cui ti fidi.
-- **Credito**: i plugin che fanno lavorare il modello consumano credito (consigli personalizzati, titoli, revisione automatica, cicli Ralph, subagenti). La scheda di ciascuno in «Plugin disponibili» dice quando succede.
+- **Credito**: i plugin che fanno lavorare il modello consumano credito (per esempio i subagenti). La scheda del plugin dice quando succede.
 
 ### Usare i plugin
 
-- Il pannello **Plugin** è nella barra laterale («Installa, attiva e configura i plugin»). «Aggiorna» rilegge l'elenco e controlla se ci sono versioni nuove.
-- La pagina ha tre gruppi:
+- Il pannello **Plugin** è nella barra laterale («Installa, attiva e configura i plugin»). «Aggiorna» rilegge l'elenco e controlla se ci sono versioni nuove. La pagina Plugin mostra i plugin pubblicati da zero1code; ogni plugin ha la sua scheda in questa guida.
+- La pagina ha due gruppi:
   - **Impostazioni dei plugin integrati**: subagenti, ciclo dell'agente e shell (vedi sotto).
-  - **Plugin sperimentali**: i plugin ufficiali che puoi accendere, con l'etichetta «Sperimentale». **Altri** accanto al titolo apre l'elenco completo.
   - **Plugin installati**: quelli di terze parti che hai aggiunto tu.
-- **Attivare o disattivare** un plugin integrato: interruttore sulla sua scheda («Attiva …»). Un clic sulla scheda apre la pagina del plugin, con descrizione e componenti. Se il plugin non è ancora sul PC, accenderlo lo scarica e mostra l'avanzamento; spegnerlo non lo cancella.
+- **Attivare o disattivare** un plugin: interruttore sulla sua scheda («Attiva …»). Un clic sulla scheda apre la pagina del plugin, con descrizione e componenti. Se il plugin non è ancora sul PC, accenderlo lo scarica e mostra l'avanzamento; spegnerlo non lo cancella.
 - Se compare «Riavvia zero1code per applicare la modifica», riavvia l'app: finché non lo fai la modifica non ha effetto.
 - Un plugin con opzioni le mostra sulla sua pagina («Configura …»). Se un plugin non è disponibile sul tuo sistema operativo la scheda lo dice e l'interruttore resta spento.
 - **Aggiungere un plugin di terze parti**: **Aggiungi plugin** → «Installa un plugin di terze parti». Inserisci il nome del pacchetto npm, l'indirizzo di un repository Git o il percorso di una cartella locale, poi **Installa** e «Attiva ora». «Guida all'installazione ed esempi» mostra un esempio; «Registro» sceglie il registro npm da cui scaricare. Se un pacchetto ha script di installazione compare «Gli script di installazione richiedono un permesso»: consenti solo pacchetti di cui ti fidi.
@@ -200,22 +199,6 @@ Come scegliere i modelli dei subagenti:
 
 - **Timeout dei comandi (ms)** (predefinito 120000, cioè 2 minuti): dopo quanto un comando lanciato dall'agente viene terminato. Alzalo se build, installazioni o test lunghi vengono interrotti.
 - **Limite di output per flusso (byte)** (predefinito 64000): quanto output di un comando l'agente riceve direttamente. Quello in più non si perde: finisce in un file temporaneo che l'agente può leggere se serve. Un limite più alto fa leggere all'agente più testo e consuma più credito.
-
-### Plugin disponibili
-
-Tutti spenti all'inizio e sperimentali: accendi solo quelli che ti servono. Compaiono in **Plugin sperimentali**; i primi tre direttamente, gli altri sotto **Altri**.
-
-- **Revisione automatica delle autorizzazioni**: aggiunge la modalità di accesso «Revisione automatica». Prima di ogni chiamata a uno strumento un modello la confronta con ciò che hai chiesto: esegue subito quelle consentite e trattiene le altre in attesa della tua approvazione. Può autorizzare azioni rischiose o rifiutare lavoro utile, e ogni controllo è una richiesta in più al modello: consuma credito.
-- **Richieste di modifica e worktree**: tiene accanto alla conversazione le pull request GitHub collegate (controlli, revisioni, diff, feedback all'agente), mostra le modifiche locali e permette di lavorare in un worktree separato per isolare ogni attività. Le funzioni GitHub richiedono la CLI `gh` installata e con accesso effettuato sul PC.
-- **Indici di plugin personalizzati**: aggiunge la scheda **Scopri** ai Plugin, dove sfogli e installi i plugin degli indici che aggiungi tu (nessuno è preimpostato). Gli indici sono di terze parti: aggiungi solo origini di cui ti fidi.
-- **Consigli personalizzati**: sotto la risposta compaiono schede di consigli. Se ti serve una pagina o un piccolo strumento da conservare, propone una nuova pagina personalizzata, creata in background dopo il clic su **Crea**; se chiedi come fare qualcosa o ti manca una funzione, consiglia il plugin integrato che la offre, attivato con **Attiva**. Non viene creato né acceso nulla senza il tuo clic; la creazione di una pagina usa il modello e consuma credito.
-- **Strumenti per sviluppatori**: per la diagnosi dei problemi. Mostra il registro di ciò che zero1code ha registrato in una sessione, la scheda «Statistiche» con i dati per turno e per passaggio e il debug del backend in Chrome DevTools. Non serve nel lavoro di tutti i giorni.
-- **Uso del computer**: l'agente può usare il computer (schermo e controlli). Oggi funziona solo su macOS (per Windows è in sviluppo) e quindi su Windows non è disponibile.
-- **Traduzione automatica del ragionamento**: traduce nella lingua scelta le righe di ragionamento espanse mentre l'agente le scrive; «Vedi l'originale» torna al testo di partenza. Il testo del ragionamento, che può contenere codice e dettagli della conversazione, viene inviato a un servizio di traduzione online (Bing, oppure Google se lo scegli nelle opzioni del plugin).
-- **Ricerca nelle sessioni**: chiedi del lavoro precedente («Come abbiamo risolto…?») e l'agente cerca nelle tue sessioni precedenti della stessa area di lavoro per risponderti. Di norma non compare nell'elenco dei plugin.
-- **Titoli che seguono la conversazione**: scrive il titolo di una sessione da tutti i tuoi messaggi e lo aggiorna quando cambia l'attività principale, invece di basarsi solo sul primo. I titoli che hai fissato tu restano. Chiede il titolo al modello.
-- **Cicli Ralph**: chiedi un ciclo Ralph con un obiettivo e l'agente avvia un nuovo agente su di esso, round dopo round, finché l'obiettivo è raggiunto, viene segnalato un blocco o si arriva al limite di round. Può consumare molto credito. Di norma non compare nell'elenco dei plugin.
-- **Subagente Codex**: delega a Codex una singola attività, con la sua autenticazione e le sue impostazioni native. Richiede Codex installato sul PC e autenticato; il lavoro di Codex ha un contesto e un consumo suoi.
 
 ## Attività di automazione
 
