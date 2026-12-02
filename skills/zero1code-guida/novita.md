@@ -6,7 +6,7 @@
 
 # Novità di zero1code
 
-## 1.5.7
+## 1.5.8
 
 - **Skill aziendali**: le skill assegnate dalla tua azienda arrivano da sole sul PC, sono in sola lettura e, se non ti servono, le puoi spegnere.
 - **Pannello Skill più chiaro**: ogni skill ha una riga di sintesi e l'autore, i gruppi si possono annidare e «Dettagli per l'agente» mostra la descrizione completa che l'agente legge.
