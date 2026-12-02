@@ -1,0 +1,26 @@
+# Keeps the SHA-pinned actions and the hash-pinned CI Python packages current.
+# Only these two manifests: third-party skill content under skills/ is updated by upstream.yml, never by Dependabot.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7 # same wait as upstream.yml: a release must be a week old before it is proposed
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci
+  - package-ecosystem: pip
+    directory: /.github
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      ci-python:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci
