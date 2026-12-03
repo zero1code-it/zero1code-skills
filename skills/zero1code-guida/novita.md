@@ -6,11 +6,11 @@
 
 # Novità di zero1code
 
-## 1.5.10
+## 1.5.11
 
-- **Aggiornamento più visibile**: quando c'è una nuova versione, il pulsante «Aggiornamento disponibile» compare sopra la tua utenza e non copre più «Impostazioni».
-- **Modello gratuito spiegato**: la guida dice come funziona «01:free model (auto)», cosa può fare e quali dati non inserire.
-- **Più sicurezza**: aggiornati i componenti interni dell'app e dell'agente con le ultime correzioni di sicurezza.
+- **Modello gratuito spiegato**: la guida spiega come funziona «01:free model (auto)» e quali dati non inserire.
+- **Sicurezza**: aggiornati i componenti dell'app e dell'agente.
+- **Fix e interventi di performance**.
 
 ## 1.5.9
 
