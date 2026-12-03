@@ -6,16 +6,15 @@
 
 # Novità di zero1code
 
-## 1.5.8
+## 1.5.9
 
-- **Skill aziendali**: le skill assegnate dalla tua azienda arrivano da sole sul PC, sono in sola lettura e, se non ti servono, le puoi spegnere.
-- **Pannello Skill più chiaro**: ogni skill ha una riga di sintesi e l'autore, i gruppi si possono annidare e «Dettagli per l'agente» mostra la descrizione completa che l'agente legge.
+- **Pannello Skill più chiaro**: ogni skill ha una riga di sintesi e l'autore, e i gruppi si possono annidare.
 - **Una sola finestra «Novità»**: skill nuove e novità dell'app compaiono insieme, con i pulsanti per aprirle subito.
-- **Skill per i documenti**: le skill per Word, Excel e PowerPoint ora si chiamano `zero1code-docx`, `zero1code-xlsx` e `zero1code-pptx` (l'app le sostituisce da sola) e si aggiornano da sole. Nuova skill `zero1code-pdf` per i PDF: estrae testo e tabelle, unisce e divide file, compila moduli, crea PDF e legge i file firmati e i `.p7m`.
-- **Skill ritirate**: quelle tolte dal catalogo vengono rimosse da sole.
-- **Code review e revisione di sicurezza**: capiscono anche le richieste in italiano. La revisione di sicurezza copre più linguaggi (Java, C#, Go, PHP, ABAP, Terraform, Kubernetes).
-- **Pagina Plugin in italiano**: mostra solo i plugin pubblicati da zero1code; i plugin sperimentali non compaiono più.
-- **Più italiano**: messaggi della shell e comandi con la barra (`/`) in italiano. In Impostazioni → Generali trovi «Licenze di terze parti».
+- **Skill aziendali**: se la tua azienda ti assegna delle skill, arrivano da sole; se non ti servono puoi spegnerle.
+- **Nuove skill SAP**: per le aziende che le attivano, skill su SAP IS-U (dati anagrafici e apparecchi, letture, fatturazione, FI-CA, migrazione), BRIM, BRF+ e ABAP, con la mappa delle tabelle IS-U e le transazioni da usare.
+- **Skill per i documenti**: Word, Excel e PowerPoint con le skill `zero1code-docx`, `zero1code-xlsx` e `zero1code-pptx`, e la nuova `zero1code-pdf` per i PDF: estrae testo e tabelle, unisce e divide file, compila moduli, crea PDF e legge i file firmati e i `.p7m`.
+- **Revisioni del codice aggiornate**: `zero1code-code-review` e `zero1code-security-review` capiscono anche le richieste in italiano; la revisione di sicurezza copre più linguaggi (Java, C#, Go, PHP, ABAP, Terraform, Kubernetes e altri).
+- **Pagina Plugin**: mostra solo i plugin verificati e pubblicati da zero1code.
 
 ## 1.5.0
 
