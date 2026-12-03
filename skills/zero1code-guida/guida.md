@@ -87,6 +87,14 @@ Le novità di ogni versione sono nel riquadro «Novità» del pannello «Guida»
 - Con «Attiva il lavoro di squadra degli agenti», nello stesso menu del modello, più agenti si coordinano con una bacheca di attività condivisa. Di base è spento nelle nuove sessioni e consuma più token: vedi «Risparmiare crediti». Se lo spegni durante una conversazione l'app avvisa che può compromettere il riutilizzo della cache e far salire i costi. Con la squadra attiva, la «Bacheca attività» mostra le «Attività condivise» con stato («In attesa», «In corso», «Completata»), responsabile e dipendenze.
 - Modelli, limiti e livelli li decide il gateway aziendale. Se un modello abilitato non è configurato del tutto, l'app non lo propone e all'accesso mostra l'elenco: segnalalo al supporto.
 
+### Modello gratuito «01:free model (auto)»
+
+- C'è un solo modello gratuito, «01:free model (auto)». Il gateway zero1code sceglie di volta in volta un modello gratuito da una lista, quindi la risposta può arrivare da modelli diversi anche nella stessa conversazione.
+- Non consuma il credito.
+- Può essere più lento o rispondere «riprova tra qualche secondo».
+- Funziona con gli strumenti dell'agente, ma non legge le immagini.
+- **Attenzione:** non inserire dati personali, riservati, password o codice che non si può divulgare; per il lavoro sui dati dei clienti usa un altro modello.
+
 ## Conversazioni lunghe e «Compatta ora»
 
 - Ogni modello ha una finestra di contesto limitata. Nella casella di testo c'è un indicatore di quanto è pieno il contesto: cliccandolo trovi **Compatta ora**.
