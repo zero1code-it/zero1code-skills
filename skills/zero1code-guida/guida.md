@@ -85,11 +85,14 @@ Le novità di ogni versione sono nel riquadro «Novità» del pannello «Guida»
 - «Attiva il lavoro di squadra degli agenti» (stesso menu): più agenti si coordinano con una bacheca di attività condivisa; spento di base nelle nuove sessioni, consuma più token. Spegnerlo a metà conversazione può compromettere il riutilizzo della cache e far salire i costi (l'app avvisa). Con la squadra attiva, la «Bacheca attività» mostra le «Attività condivise» con stato («In attesa», «In corso», «Completata»), responsabile e dipendenze.
 - Modelli, limiti e livelli li decide il gateway aziendale. Un modello abilitato ma non configurato del tutto non viene proposto e all'accesso compare l'elenco: segnalalo al supporto.
 
-### Modello gratuito «01:free model (auto)»
+### Modelli automatici «auto-code» e «auto-free»
 
-- È l'unico modello gratuito: il gateway sceglie di volta in volta un modello da una lista, quindi le risposte possono venire da modelli diversi anche nella stessa conversazione.
-- Non consuma credito; può essere più lento o rispondere «riprova tra qualche secondo». Funziona con gli strumenti dell'agente ma non legge le immagini.
-- **Attenzione:** non inserire dati personali, riservati, password o codice che non si può divulgare; per i dati dei clienti usa un altro modello.
+Queste due voci del selettore non sono un modello fisso: scelgono da sole quale modello usare.
+
+- **«auto-code (adapts model by task complexity)»**: pensato per programmare. Sceglie il modello in base alla difficoltà del compito e a come procede il lavoro (modifiche, test, errori); se serve passa a un modello più capace, anche nella stessa conversazione. Consuma credito come il modello che risponde di volta in volta.
+- **«auto-free (auto-selects available free models)»**: usa uno dei modelli gratuiti disponibili in quel momento. Non consuma credito; può essere più lento o rispondere «riprova tra qualche secondo».
+- Con queste due voci non si sceglie il livello di ragionamento, e le risposte possono venire da modelli diversi anche nella stessa conversazione.
+- Sono disponibili solo in alcuni piani: se non le vedi nel selettore, il tuo piano non le comprende.
 
 ## Conversazioni lunghe e «Compatta ora»
 
