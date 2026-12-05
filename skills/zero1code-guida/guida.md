@@ -5,7 +5,7 @@ aggiornata: 2026-12-02
 
 # Guida a zero1code
 
-zero1code è l'assistente di programmazione aziendale: un agente che legge e modifica i file dei tuoi progetti, esegue comandi e cerca sul web, usando i modelli del gateway aziendale. Questa guida è anche quella che usa l'agente: puoi sempre chiedergli «Come si fa…?».
+zero1code è l'assistente di programmazione aziendale: un agente che legge e modifica i file dei tuoi progetti, esegue comandi e cerca sul web con i modelli del gateway aziendale. Questa guida è anche quella che usa l'agente: puoi chiedergli «Come si fa…?».
 
 Supporto: **supporto@zero1code.it**
 
@@ -23,51 +23,49 @@ Le novità di ogni versione sono nel riquadro «Novità» del pannello «Guida»
 
 - Un'area di lavoro è una cartella del computer, di solito un progetto: l'agente lavora sui file che contiene.
 - Per crearne una: il **+** accanto ad «Aree di lavoro» nella barra laterale, oppure **Nuova area di lavoro** nella schermata iniziale.
-- Nella schermata iniziale il selettore accanto alla casella di testo indica in quale area parte la nuova conversazione: finché non ne scegli una non puoi scrivere.
-- «Elimina area di lavoro» (dal menu dell'area) toglie l'area dall'elenco: la cartella, i suoi file e i log delle sessioni restano. Le sessioni dell'area compaiono sotto «Senza gruppo».
+- Nella schermata iniziale il selettore accanto alla casella indica in quale area parte la conversazione: finché non ne scegli una non puoi scrivere.
+- «Elimina area di lavoro» (menu dell'area) la toglie dall'elenco: cartella, file e log delle sessioni restano; le sue sessioni passano sotto «Senza gruppo».
 
 ## Conversazioni (sessioni)
 
 - **Nuova sessione** apre una conversazione nuova nell'area scelta.
-- Nella barra laterale le sessioni sono raggruppate per area di lavoro. Il campo «Cerca nei nomi delle sessioni» cerca solo nei titoli, non nel testo dei messaggi.
-- In «Opzioni di visualizzazione» puoi raggruppare («Area di lavoro», «Albero delle aree di lavoro» o «In un unico elenco»), ordinare («Manuale» o «Ultimo aggiornamento») e scegliere cosa vedere con «Filtra le sessioni»: «Nascondi archiviate», «Tutte le conversazioni (mostra archiviate)» o «Solo archiviate».
-- Sul menu di ogni sessione: **Rinomina**, **Fissa sessione** / «Non fissare più la sessione», **Archivia sessione** / **Ripristina sessione**, **Dirama sessione** (una copia da cui proseguire in un'altra direzione), **Copia ID sessione**. Le sessioni non si cancellano: si archiviano.
-- Accanto a ogni sessione un'etichetta dice lo stato: «In esecuzione», «Inattiva», «In attesa di approvazione», «In attesa di risposta», «Piano in attesa di revisione», «Completata».
-- Nel menu «Altre azioni» della conversazione: «Scarica il registro della sessione» e «Copia la sessione come Markdown».
-- Su ogni risposta: copia, «Risposta buona» / «Risposta scadente», «Cita il testo» (seleziona un pezzo e citalo nel messaggio) e «Dirama in una nuova conversazione».
-- Durante il lavoro la conversazione mostra le «Cose da fare» dell'agente, le «Attività in background» e i subagenti che ha avviato.
-- Per un argomento nuovo apri una nuova sessione: l'agente lavora meglio con un contesto pulito e consuma meno credito (vedi «Risparmiare crediti»). Per ritrovare o ripristinare una chat vedi «Archiviare e ripristinare una chat».
+- «Cerca nei nomi delle sessioni» cerca solo nei titoli, non nel testo dei messaggi.
+- «Opzioni di visualizzazione»: raggruppa («Area di lavoro», «Albero delle aree di lavoro», «In un unico elenco»), ordina («Manuale», «Ultimo aggiornamento»), «Filtra le sessioni» («Nascondi archiviate», «Tutte le conversazioni (mostra archiviate)», «Solo archiviate»).
+- Menu di ogni sessione: **Rinomina**, **Fissa sessione** / «Non fissare più la sessione», **Archivia sessione** / **Ripristina sessione**, **Dirama sessione** (copia per proseguire in un'altra direzione), **Copia ID sessione**.
+- Etichette di stato: «In esecuzione», «Inattiva», «In attesa di approvazione», «In attesa di risposta», «Piano in attesa di revisione», «Completata».
+- Menu «Altre azioni» della conversazione: «Scarica il registro della sessione» e «Copia la sessione come Markdown».
+- Su ogni risposta: copia, «Risposta buona» / «Risposta scadente», «Cita il testo» (seleziona un pezzo e citalo nel messaggio), «Dirama in una nuova conversazione».
+- Durante il lavoro compaiono le «Cose da fare» dell'agente, le «Attività in background» e i subagenti avviati.
 
 ### Archiviare e ripristinare una chat
 
-- L'app non permette di cancellare una chat: puoi solo archiviarla con **Archivia sessione** (menu della sessione, oppure l'azione «Archivia» della sessione).
-- Una sessione archiviata sparisce dall'elenco normale e non si apre: se ci provi compare «Le sessioni archiviate non si possono aprire. Ripristinala per vederla.» Ha l'etichetta «Archiviata».
-- Subito dopo l'archiviazione un avviso ti lascia **annullare** oppure **filtrare le sessioni archiviate**.
-- Per ritrovarle apri «Opzioni di visualizzazione» e scegli «Solo archiviate» (solo quelle) oppure «Tutte le conversazioni (mostra archiviate)» (insieme alle altre).
-- Per riaverle usa **Ripristina sessione** (menu della sessione) o l'azione «Ripristina»: la chat torna nell'elenco normale e si può riaprire.
-- Se la sessione sta ancora lavorando, l'app chiede «Fermare e archiviare questa sessione?» e mostra cosa verrà fermato (turno in corso, subagenti, attività in background, promemoria pianificati). Con **Ferma e archivia** il lavoro si ferma e dopo il ripristino non riprende da solo.
+- Le chat non si cancellano: si archiviano con **Archivia sessione** (menu della sessione, o azione «Archivia»).
+- Una sessione archiviata ha l'etichetta «Archiviata», sparisce dall'elenco normale e non si apre: compare «Le sessioni archiviate non si possono aprire. Ripristinala per vederla.» Dopo l'archiviazione un avviso ti lascia **annullare** o **filtrare le sessioni archiviate**.
+- Per ritrovarle: «Opzioni di visualizzazione» → «Solo archiviate» o «Tutte le conversazioni (mostra archiviate)». Per riaverle: **Ripristina sessione** (o azione «Ripristina»).
+- Se la sessione sta lavorando, l'app chiede «Fermare e archiviare questa sessione?» elencando cosa verrà fermato (turno, subagenti, attività in background, promemoria pianificati); con **Ferma e archivia** il lavoro non riprende da solo dopo il ripristino.
 
 ## Scrivere all'agente
 
-- Descrivi il risultato che vuoi come lo chiederesti a un collega: contesto, file coinvolti, cosa vuol dire «finito». Per lavori lunghi procedi a passi e controlla ogni passo.
-- Digita **/** per i comandi, le skill e i subagenti; digita **@** per citare file e cartelle, altre sessioni o subagenti.
-- Allegati: trascina file, cartelle o immagini nella casella («Trascina qui file o immagini per aggiungerli») oppure usa il pulsante «Aggiungi file o esegui comandi». Immagini PNG, JPG, WebP e GIF, fino a 20 per messaggio e 50 MB l'una.
-- Se una risposta si ferma per un errore del modello, il pulsante «Continua a generare» la riprende senza che tu debba riscrivere la richiesta.
-- Mentre l'agente lavora puoi scrivere ancora: **Accoda messaggio** lo manda quando ha finito, **Indirizza messaggio** (Ctrl+Invio) lo corregge subito; «Interrompi la generazione» lo ferma. Il comportamento predefinito si sceglie in Impostazioni → Generali, «Comportamento dell'invio durante l'esecuzione».
+- Descrivi il risultato come lo chiederesti a un collega: contesto, file coinvolti, cosa vuol dire «finito». Per lavori lunghi procedi a passi.
+- **/** per comandi, skill e subagenti; **@** per citare file, cartelle, altre sessioni o subagenti.
+- Allegati: trascina file, cartelle o immagini nella casella («Trascina qui file o immagini per aggiungerli») o usa «Aggiungi file o esegui comandi». Immagini PNG, JPG, WebP, GIF: fino a 20 per messaggio, 50 MB l'una.
+- Risposta fermata da un errore del modello: «Continua a generare» la riprende.
+- Mentre l'agente lavora puoi scrivere ancora: **Accoda messaggio** lo manda a fine lavoro, **Indirizza messaggio** (Ctrl+Invio) lo corregge subito; «Interrompi la generazione» ferma. Predefinito: Impostazioni → Generali, «Comportamento dell'invio durante l'esecuzione».
 
 ### Modalità e permessi
 
-- Accanto all'area di lavoro, sopra la casella, scegli la **modalità**: «Modalità Standard» per lavorare sul codice, «Guida» per le domande su come si usa zero1code, «Modalità Creator» per creare plugin. Con «Mostra la vista di programmazione» (Impostazioni → Generali) compaiono anche le modalità più tecniche.
-- Nella casella di testo scegli la **modalità di accesso**: «Sola lettura», «Scrittura nell'area di lavoro» o «Accesso completo». Il predefinito per le nuove sessioni è in Impostazioni → Generali, «Permessi».
-- Quando l'agente chiede un permesso rispondi con **Rifiuta**, **Consenti una volta**, **Consenti** o **Consenti sempre**.
-- Se l'agente ti fa una domanda compare una scheda con le opzioni (quella «Consigliata» è evidenziata), **Salta** e **Avanti**. In modalità piano (il chip «Piano» sopra la casella la segnala: un clic la disattiva) il piano proposto si può aprire nella barra laterale («Apri il piano nella barra laterale») e si **Approva**, si **Rifiuta** o si chiede di cambiarlo con **Richiedi modifiche**.
+- **Modalità** (accanto all'area di lavoro, sopra la casella): «Modalità Standard» (codice), «Guida» (domande su zero1code), «Modalità Creator» (creare plugin). Con «Mostra la vista di programmazione» (Impostazioni → Generali) compaiono anche le più tecniche.
+- **Modalità di accesso** (nella casella): «Sola lettura», «Scrittura nell'area di lavoro» o «Accesso completo»; predefinito per le nuove sessioni in Impostazioni → Generali, «Permessi».
+- A una richiesta di permesso rispondi **Rifiuta**, **Consenti una volta**, **Consenti** o **Consenti sempre**.
+- Una domanda dell'agente compare come scheda con le opzioni (quella «Consigliata» è evidenziata), **Salta** e **Avanti**.
+- Modalità piano: il chip «Piano» sopra la casella la segnala (un clic la disattiva). Il piano si apre nella barra laterale («Apri il piano nella barra laterale») e si **Approva**, si **Rifiuta** o si chiede di cambiarlo con **Richiedi modifiche**.
 - Con un obiettivo attivo (`/goal`) la barra «Obiettivo» permette di metterlo in pausa, riprenderlo, modificarlo o cancellarlo.
 
 ### Pannello a destra
 
-- Il pulsante in alto a destra apre il pannello laterale con le schede **File**, **Terminale** e **Browser** («Nuova scheda» per aggiungerne). Mostra l'anteprima di PDF, documenti Office, fogli Excel, HTML e Markdown.
-- La scheda **File** ha la casella «Cerca file»: con l'icona «Impostazioni di ricerca» scegli quali file e cartelle escludere (di base si rispettano `.gitignore` e simili; «Mostra le voci nascoste» le include). Se non trova nulla, un'icona spiega quali esclusioni sono attive. Se i risultati sono troppi vengono mostrati solo i primi: restringi la ricerca.
-- Nella scheda **Terminale** i terminali aperti dall'agente hanno l'etichetta «Agente» (se scrivi qui ne prendi il controllo, l'agente potrà solo leggerlo) e «Sandbox» quando i comandi girano nella sandbox. C'è un limite ai terminali aperti: se compare l'avviso, chiudi quelli inutilizzati.
+- Il pulsante in alto a destra apre il pannello con le schede **File**, **Terminale** e **Browser** («Nuova scheda» per aggiungerne), con anteprima di PDF, documenti Office, fogli Excel, HTML e Markdown.
+- Scheda **File**: «Cerca file» ha «Impostazioni di ricerca» per scegliere cosa escludere (si rispettano `.gitignore` e simili; «Mostra le voci nascoste» le include); un'icona spiega le esclusioni attive. Se i risultati sono troppi vedi solo i primi.
+- Scheda **Terminale**: quelli aperti dall'agente hanno l'etichetta «Agente» (se scrivi qui ne prendi il controllo, l'agente potrà solo leggerlo) e «Sandbox» se girano nella sandbox. Con l'avviso di limite raggiunto chiudi i terminali inutilizzati.
 - «Rivedi le modifiche di questo turno» mostra cosa ha cambiato l'agente; «Apri in…» apre file e cartelle nel tuo editor.
 
 ### Comandi principali
@@ -76,160 +74,140 @@ Le novità di ogni versione sono nel riquadro «Novità» del pannello «Guida»
 - `/compact` — compatta la parte più vecchia della conversazione (come «Compatta ora»).
 - `/plan` — entra o esci dalla modalità piano: l'agente prima propone un piano, poi lavora.
 - `/goal` — imposta o mostra l'obiettivo di un'attività lunga.
-- `/permission` — cambia il livello dei permessi (cosa l'agente può fare da solo e cosa deve chiederti).
-- `/export` — scarica il log della sessione come archivio ZIP.
-- `/feedback` — registra un feedback su questa sessione: nella finestra «Invia feedback» scegli la categoria e aggiungi i dettagli; l'invio include il log della conversazione corrente.
+- `/permission` — cambia il livello dei permessi (cosa l'agente fa da solo e cosa chiede).
+- `/export` — scarica il log della sessione come ZIP.
+- `/feedback` — finestra «Invia feedback»: scegli la categoria e aggiungi i dettagli; l'invio include il log della conversazione.
 
 ## Modelli e ragionamento
 
-- Il selettore del modello è nella casella di testo. Il menu ha due colonne: **Modello** e **Livello**.
-- Il livello di ragionamento (dove il modello lo offre) decide quanto l'agente pensa prima di rispondere: più alto vuol dire risposte più ponderate ma più lente e costose. I livelli segnalati come pesanti consumano molti più token e credito.
-- Con «Attiva il lavoro di squadra degli agenti», nello stesso menu del modello, più agenti si coordinano con una bacheca di attività condivisa. Di base è spento nelle nuove sessioni e consuma più token: vedi «Risparmiare crediti». Se lo spegni durante una conversazione l'app avvisa che può compromettere il riutilizzo della cache e far salire i costi. Con la squadra attiva, la «Bacheca attività» mostra le «Attività condivise» con stato («In attesa», «In corso», «Completata»), responsabile e dipendenze.
-- Modelli, limiti e livelli li decide il gateway aziendale. Se un modello abilitato non è configurato del tutto, l'app non lo propone e all'accesso mostra l'elenco: segnalalo al supporto.
+- Il selettore del modello è nella casella: il menu ha le colonne **Modello** e **Livello**.
+- Il livello di ragionamento (dove il modello lo offre) decide quanto l'agente pensa prima di rispondere: più alto = più ponderato ma più lento e costoso. I livelli segnalati come pesanti consumano molti più token e credito.
+- «Attiva il lavoro di squadra degli agenti» (stesso menu): più agenti si coordinano con una bacheca di attività condivisa; spento di base nelle nuove sessioni, consuma più token. Spegnerlo a metà conversazione può compromettere il riutilizzo della cache e far salire i costi (l'app avvisa). Con la squadra attiva, la «Bacheca attività» mostra le «Attività condivise» con stato («In attesa», «In corso», «Completata»), responsabile e dipendenze.
+- Modelli, limiti e livelli li decide il gateway aziendale. Un modello abilitato ma non configurato del tutto non viene proposto e all'accesso compare l'elenco: segnalalo al supporto.
 
 ### Modello gratuito «01:free model (auto)»
 
-- C'è un solo modello gratuito, «01:free model (auto)». Il gateway zero1code sceglie di volta in volta un modello gratuito da una lista, quindi la risposta può arrivare da modelli diversi anche nella stessa conversazione.
-- Non consuma il credito.
-- Può essere più lento o rispondere «riprova tra qualche secondo».
-- Funziona con gli strumenti dell'agente, ma non legge le immagini.
-- **Attenzione:** non inserire dati personali, riservati, password o codice che non si può divulgare; per il lavoro sui dati dei clienti usa un altro modello.
+- È l'unico modello gratuito: il gateway sceglie di volta in volta un modello da una lista, quindi le risposte possono venire da modelli diversi anche nella stessa conversazione.
+- Non consuma credito; può essere più lento o rispondere «riprova tra qualche secondo». Funziona con gli strumenti dell'agente ma non legge le immagini.
+- **Attenzione:** non inserire dati personali, riservati, password o codice che non si può divulgare; per i dati dei clienti usa un altro modello.
 
 ## Conversazioni lunghe e «Compatta ora»
 
-- Ogni modello ha una finestra di contesto limitata. Nella casella di testo c'è un indicatore di quanto è pieno il contesto: cliccandolo trovi **Compatta ora**.
-- «Compatta ora» riassume la parte più vecchia della conversazione e libera spazio. È disponibile quando l'agente è fermo e la casella del messaggio è vuota.
-- La compattazione parte anche da sola quando il contesto si avvicina al limite: nella conversazione compaiono «Compattazione del contesto…» e poi «Contesto compattato», con «Vedi il riepilogo della compattazione» per leggere cosa è stato riassunto.
-- Il pannello che si apre cliccando l'indicatore mostra anche cosa riempie il contesto: «Prompt di sistema», «Definizioni degli strumenti» e «Messaggi».
+- Il contesto di ogni modello è limitato: l'indicatore nella casella mostra quanto è pieno; cliccandolo trovi **Compatta ora** e cosa lo riempie («Prompt di sistema», «Definizioni degli strumenti», «Messaggi»).
+- «Compatta ora» riassume la parte più vecchia e libera spazio; è disponibile quando l'agente è fermo e la casella del messaggio è vuota.
+- Parte anche da sola vicino al limite: compaiono «Compattazione del contesto…» e «Contesto compattato», con «Vedi il riepilogo della compattazione».
 
 ## Risparmiare crediti
 
-Ogni passaggio dell'agente usa il modello e consuma credito: contano la lunghezza della conversazione, il modello scelto, il livello di ragionamento e quanto lavoro si svolge in parallelo. Consigli pratici:
+Il credito dipende da lunghezza della conversazione, modello, ragionamento e lavoro in parallelo.
 
-- **Controlla il saldo.** In fondo alla barra laterale la riga dell'account mostra «NN% di credito» con la data di rinnovo, oppure «Credito illimitato». Se compare «Quota di richieste esaurita.» il credito è finito.
-- **Scegli il modello adatto.** Con il selettore nella casella di testo (o `/model`) usa un modello economico e veloce per i lavori semplici o ripetitivi (cercare, leggere, rinominare, eseguire test) e uno più capace solo per le parti delicate.
-- **Abbassa il livello di ragionamento quando basta.** Nella colonna «Livello» del menu del modello un livello più basso risponde prima e costa meno; i livelli segnalati come pesanti consumano molti più token. Alzalo solo per problemi difficili.
-- **Tieni attive solo le skill che usi.** Ogni skill attiva aggiunge a ogni richiesta il suo nome e la sua descrizione, anche quando non serve; il contenuto completo si carica solo quando l'agente la usa. Nel pannello **Skill** spegni con l'interruttore quelle che non ti servono, anche se installate o assegnate dalla tua azienda, e riaccendile quando servono.
-- **Una sessione per argomento.** A ogni passaggio l'agente riceve tutta la conversazione, compresi i risultati degli strumenti: più è lunga, più ogni messaggio costa. Per un argomento nuovo apri una **Nuova sessione** invece di allungare quella vecchia; per proseguire in un'altra direzione da un punto preciso usa «Dirama sessione» o «Dirama in una nuova conversazione».
-- **Tieni d'occhio il contesto.** L'indicatore «NN% di contesto utilizzato» nella casella di testo dice quanto è pieno. Quando sale, usa **Compatta ora** (o `/compact`), che riassume la parte più vecchia: l'app compatta comunque da sola vicino al limite, ma farlo tu al momento giusto, per esempio a fine di un blocco di lavoro, evita di trascinare dettagli che non servono più. Vedi «Conversazioni lunghe e «Compatta ora»».
-- **Sfrutta la cache.** L'app indica al gateway a quale sessione appartiene ogni richiesta, così la parte già inviata della stessa conversazione può essere riusata a costo ridotto invece di essere rielaborata da capo. Vicino alla casella di testo compare «Hit della cache NN%»: più è alto, più la richiesta è stata servita dalla cache. In Impostazioni → Generali, «Prestazioni e utilizzo» («Dettagliato» è il valore predefinito) aggiunge fra le azioni di ogni risposta il pulsante «Utilizzo …» con «Hit della cache», «Input non in cache», «Input in cache», «Scrittura in cache» e «Output» di quel turno; con «Compatto» resta solo l'hit della cache. Per non perdere il vantaggio: continua la stessa sessione invece di ripartire da zero e non spegnere il lavoro di squadra a metà conversazione (l'app stessa avvisa che può compromettere il riutilizzo della cache). La prima richiesta dopo la ripresa di una sessione può non trovare la cache e costare di più: è normale.
-- **Lavoro di squadra e subagenti solo per compiti complessi.** «Attiva il lavoro di squadra degli agenti» (menu del modello) e i subagenti fanno lavorare più agenti insieme e consumano più token: tienili per lavori con parti davvero indipendenti, su un compito piccolo l'agente principale fa prima da solo. Il lavoro dei subagenti consuma credito come quello dell'agente principale. In «Plugin» → «Impostazioni dei plugin integrati» puoi abbassare «Profondità massima di ricorsione» (0 li disattiva) e «Limite di parallelismo dei subagenti», e far scegliere ai subagenti modelli economici: vedi «Subagenti».
-- **Accendi solo i plugin che servono.** I plugin che fanno lavorare il modello in più consumano credito: spegni quelli che non usi. I subagenti sono un caso a parte: vedi «Subagenti».
-- **Dai all'agente i file giusti.** Cita con **@** i file e le cartelle che servono, o trascinali nella casella, invece di lasciare che esplori tutto il progetto: legge meno e arriva prima al punto. Indica anche il risultato atteso e come verificarlo, così non servono giri di correzione.
-- **Pianifica prima di cambiare molto.** Per una modifica grande usa `/plan`: l'agente propone un piano e tu lo **Approva**, lo **Rifiuta** o chiedi **Richiedi modifiche** prima che tocchi i file. Di solito correggere un piano costa meno che rifare il lavoro.
-- **Occhio ai risultati lunghi.** I risultati degli strumenti (output di comandi, file letti, pagine web) entrano nella conversazione e vengono rinviati a ogni passaggio. Nelle impostazioni dei plugin, «Limite di output per flusso (byte)» più alto fa leggere all'agente più testo e consuma più credito.
-- **Ricerca sul web solo quando serve.** Ogni «Ricerca sul web» e «Visita di pagine web» porta testo nella conversazione. L'agente decide da solo quando cercare; se il lavoro è solo sui file del progetto, scrivilo nella richiesta.
-- **Fermati quando non serve più.** Un obiettivo attivo (`/goal`) fa proseguire l'agente da solo: mettilo in pausa o cancellalo dalla barra «Obiettivo» quando hai finito. Le attività di automazione partono agli orari stabiliti e ogni esecuzione consuma credito: mettile in pausa o eliminale se non servono più. La modalità Creator può «consumare molti token»: usala per creare un plugin, non per il lavoro di tutti i giorni.
+- **Modello e ragionamento:** con il selettore (o `/model`) usa un modello economico e veloce per lavori semplici o ripetitivi (cercare, leggere, rinominare, eseguire test), uno più capace solo per le parti delicate; un livello di ragionamento più basso risponde prima e costa meno.
+- **Solo skill e plugin che usi:** ogni skill attiva aggiunge a ogni richiesta nome e descrizione (nel pannello **Skill** spegni quelle inutili, anche se assegnate dall'azienda); i plugin che usano il modello consumano credito.
+- **Una sessione per argomento:** a ogni passaggio l'agente riceve tutta la conversazione, quindi più è lunga più ogni messaggio costa. Apri una **Nuova sessione** o «Dirama sessione» / «Dirama in una nuova conversazione».
+- **Contesto:** quando «NN% di contesto utilizzato» sale, usa **Compatta ora** (o `/compact`), per esempio a fine di un blocco di lavoro. L'app compatta comunque da sola vicino al limite.
+- **Cache.** L'app indica al gateway a quale sessione appartiene ogni richiesta, così la parte già inviata si riusa a costo ridotto; vicino alla casella compare «Hit della cache NN%». In Impostazioni → Generali, «Prestazioni e utilizzo»: «Dettagliato» (predefinito) aggiunge a ogni risposta «Utilizzo …» con «Hit della cache», «Input non in cache», «Input in cache», «Scrittura in cache» e «Output»; «Compatto» lascia solo l'hit. Continua la stessa sessione e non spegnere il lavoro di squadra a metà conversazione. La prima richiesta dopo la ripresa di una sessione può non trovare la cache e costare di più: è normale.
+- **Squadra e subagenti solo per compiti complessi:** consumano più token; su un compito piccolo l'agente principale fa prima da solo (limiti: vedi «Subagenti»).
+- **File giusti e piano:** cita con **@** file e cartelle invece di lasciare che l'agente esplori tutto il progetto, indica il risultato atteso e come verificarlo; per modifiche grandi usa `/plan` (correggere un piano costa meno che rifare il lavoro).
+- **Risultati lunghi e web:** output di comandi, file letti, «Ricerca sul web» e «Visita di pagine web» restano nella conversazione e vengono rinviati a ogni passaggio; se il lavoro è solo sui file, scrivilo nella richiesta.
+- **Fermati quando non serve più:** pausa o cancella un obiettivo (`/goal`) dalla barra «Obiettivo»; pausa o elimina le attività di automazione (consumano a ogni esecuzione); la modalità Creator può «consumare molti token».
 
 ## Skill
 
-- Una skill è una procedura pronta che l'agente carica quando serve: uno stile aziendale, una checklist, un modo di lavorare. Per i documenti Office e i PDF il catalogo ha skill dedicate (`zero1code-docx`, `zero1code-xlsx`, `zero1code-pptx`, `zero1code-pdf`).
-- Puoi anche richiamarle con **/** nella casella di testo.
+- Una skill è una procedura pronta che l'agente carica quando serve (stile aziendale, checklist, modo di lavorare); si richiama anche con **/**. Per Office e PDF il catalogo ha `zero1code-docx`, `zero1code-xlsx`, `zero1code-pptx`, `zero1code-pdf`.
 
 ### Il pannello Skill
 
-- Il pannello **Skill** nella barra laterale mostra in un unico elenco le skill installate e quelle del catalogo. Si filtra per stato con «Tutte», «Installate», «Attive», «Disattivate», «Da installare», si cerca per nome, descrizione o gruppo e si sceglie la vista compatta o estesa.
-- A sinistra la colonna **Gruppi** raggruppa le skill per argomento. Un gruppo può averne di annidati: un gruppo chiamato «Genitore · Figlio» compare sotto «Genitore». Se nessuna skill corrisponde ai filtri, «Azzera i filtri» riporta l'elenco completo.
-- Ogni riga mostra il nome e una riga di sintesi. Cliccandola si apre il dettaglio a destra (si chiude con Esc o con la X): stato («Attiva», «Disattivata», «Non installata»), etichette come «Predefinita» o «script», badge «di <autore>» se noto, i gruppi, le istruzioni e i file della skill.
-- **Dettagli per l'agente** è la descrizione completa: è il testo che l'agente legge per decidere quando usare la skill. La riga di sintesi, invece, serve a te per riconoscerla.
-- Una skill con il badge «script» contiene script che l'agente può eseguire: leggi le istruzioni prima di installarla.
-- Se il catalogo non è raggiungibile compare «Catalogo non raggiungibile: vedi solo le skill già installate.» con il pulsante «Riprova».
+- Il pannello **Skill** nella barra laterale elenca skill installate e del catalogo. Filtri: «Tutte», «Installate», «Attive», «Disattivate», «Da installare»; ricerca per nome, descrizione o gruppo; vista compatta o estesa.
+- La colonna **Gruppi** raggruppa per argomento («Genitore · Figlio» compare sotto «Genitore»). Se nulla corrisponde, «Azzera i filtri» riporta l'elenco completo.
+- Ogni riga ha nome e sintesi; un clic apre il dettaglio a destra (si chiude con Esc o la X): stato («Attiva», «Disattivata», «Non installata»), etichette come «Predefinita» o «script», badge «di <autore>» se noto, gruppi, istruzioni e file.
+- **Dettagli per l'agente** è la descrizione completa che l'agente legge per decidere quando usare la skill; la riga di sintesi serve a te. Il badge «script» indica script eseguibili dall'agente: leggi le istruzioni prima di installarla.
+- Se il catalogo non è raggiungibile compare «Catalogo non raggiungibile: vedi solo le skill già installate.» con «Riprova».
 
 ### Installare, attivare, spegnere
 
-- Per una skill del catalogo scegli dove installarla: **Globale** (in `~/.agents/skills`, la vedono anche gli altri strumenti) oppure **Solo zero1code** (non visibile agli altri strumenti).
-- L'interruttore «Usa in zero1code» attiva o disattiva una skill installata. Per una skill globale, spegnerla non tocca la libreria condivisa: gli altri strumenti la vedono comunque. «Disinstalla» (o «Elimina», per le tue) la toglie davvero; se è globale la toglie a tutti gli strumenti e l'app lo avvisa prima.
-- Tieni attive solo quelle che usi: ogni skill attiva pesa su ogni richiesta (vedi «Risparmiare crediti»).
-- Le skill con l'etichetta «Predefinita» arrivano con l'app (se le togli non tornano).
+- Per una skill del catalogo scegli dove installarla: **Globale** (in `~/.agents/skills`, la vedono anche gli altri strumenti) oppure **Solo zero1code**.
+- L'interruttore «Usa in zero1code» attiva o disattiva una skill installata (una globale resta visibile agli altri strumenti). «Disinstalla» (o «Elimina», per le tue) la toglie davvero; se è globale la toglie a tutti gli strumenti e l'app avvisa prima.
+- Le skill «Predefinita» arrivano con l'app (se le togli non tornano).
 
 ### Crea skill
 
-- **Crea skill** offre tre strade: «Scrivila tu» (un modulo con nome, quando usarla e istruzioni), «Importa una cartella» (da un `SKILL.md` già pronto, anche con script e file) e «Falla scrivere all'agente».
-- «Falla scrivere all'agente» installa la skill `zero1code-skill-creator` e poi descrivi in chat cosa vuoi: l'agente ti fa poche domande e propone anche la riga di sintesi, l'autore e i gruppi, oltre a descrizione e istruzioni. Dopo la creazione puoi sempre usare **Modifica** nel dettaglio.
+- **Crea skill** offre tre strade: «Scrivila tu» (modulo con nome, quando usarla e istruzioni), «Importa una cartella» (da un `SKILL.md` già pronto, anche con script e file) e «Falla scrivere all'agente».
+- «Falla scrivere all'agente» installa `zero1code-skill-creator`: descrivi in chat cosa vuoi, l'agente fa poche domande e propone anche riga di sintesi, autore e gruppi. Dopo puoi usare **Modifica** nel dettaglio.
 
 ### Skill aziendali
 
-- Sono le skill che la tua azienda assegna al tuo account: si installano da sole, senza che tu faccia nulla.
-- Compaiono nel gruppo «Skill aziendali», insieme ai gruppi per argomento che l'azienda ha scelto, con l'indicazione «Gestita dalla tua azienda».
-- Sono in sola lettura: niente «Modifica» né «Elimina». Le modifiche fatte sul PC vengono ripristinate alla sincronizzazione successiva.
-- Puoi spegnerle con l'interruttore se non ti servono e restano spente.
-- Se l'azienda ne revoca una viene rimossa dal tuo PC; lo stesso succede a tutte quando esci dall'account o ne cambi.
+- Le skill che la tua azienda assegna al tuo account si installano da sole.
+- Compaiono nel gruppo «Skill aziendali» (più i gruppi scelti dall'azienda), con «Gestita dalla tua azienda». Sono in sola lettura (niente «Modifica» né «Elimina»): le modifiche sul PC vengono ripristinate alla sincronizzazione.
+- Puoi spegnerle con l'interruttore e restano spente. Se l'azienda ne revoca una viene rimossa dal PC; lo stesso succede a tutte quando esci dall'account o ne cambi.
 
 ### Novità sulle skill e aggiornamenti
 
-- Quando arrivano skill nuove o aggiornate (assegnate dalla tua azienda, comparse nel catalogo o portate da un aggiornamento dell'app) all'apertura successiva una sola finestra, «Skill nuove e aggiornate» (oppure la finestra «Novità», se c'è anche un aggiornamento dell'app), le elenca una volta ciascuna, come «nuova» o «aggiornata».
-- Per ogni skill c'è «Apri nel pannello Skill» oppure, se non è installata, «Vedi nel catalogo». In fondo ricorda di tenere attive solo le skill che usi.
-- Le skill installate dal catalogo si aggiornano da sole a ogni avvio dell'app, a meno che tu non le abbia modificate: in quel caso la tua copia non viene toccata.
-- Se il catalogo ritira o rinomina una skill, l'app la sostituisce da sola. Se avevi modificato la vecchia copia, resta dov'è con l'avviso «sostituita» e puoi eliminarla quando non ti serve.
+- Skill nuove o aggiornate (dall'azienda, dal catalogo o da un aggiornamento dell'app): all'apertura successiva una sola finestra, «Skill nuove e aggiornate» (o «Novità», se c'è anche un aggiornamento dell'app), le elenca come «nuova» o «aggiornata», con «Apri nel pannello Skill» o, se non installata, «Vedi nel catalogo».
+- Le skill installate dal catalogo si aggiornano da sole a ogni avvio, a meno che tu non le abbia modificate: in quel caso la tua copia non viene toccata.
+- Se il catalogo ritira o rinomina una skill, l'app la sostituisce da sola; la vecchia copia modificata resta con l'avviso «sostituita».
 
 ## Plugin
 
-- Un plugin è un'estensione che aggiunge funzioni a zero1code: nuovi pannelli, modalità, strumenti per l'agente, collegamenti a servizi esterni.
-- **Differenza dalla skill**: una skill sono istruzioni e conoscenza che l'agente carica quando servono; un plugin è codice che gira dentro l'app, con i permessi dell'app.
-- **Sicurezza**: un plugin di terze parti viene eseguito con i tuoi permessi, nel processo dell'app e fuori dalla sandbox dell'area di lavoro, e può danneggiare zero1code o far trapelare i tuoi dati. Installa solo plugin di cui ti fidi.
-- **Credito**: i plugin che fanno lavorare il modello consumano credito (per esempio i subagenti). La scheda del plugin dice quando succede.
+- Un plugin è un'estensione che aggiunge funzioni (pannelli, modalità, strumenti per l'agente, collegamenti a servizi esterni). A differenza della skill (istruzioni e conoscenza caricate quando servono) è codice che gira dentro l'app, con i suoi permessi.
+- **Sicurezza**: un plugin di terze parti gira con i tuoi permessi, nel processo dell'app e fuori dalla sandbox: può danneggiare zero1code o far trapelare i tuoi dati. Installa solo plugin di cui ti fidi.
+- **Credito**: i plugin che usano il modello (per esempio i subagenti) consumano credito; la scheda dice quando.
 
 ### Usare i plugin
 
-- Il pannello **Plugin** è nella barra laterale («Installa, attiva e configura i plugin»). «Aggiorna» rilegge l'elenco e controlla se ci sono versioni nuove. La pagina Plugin mostra i plugin pubblicati da zero1code; ogni plugin ha la sua scheda in questa guida.
-- La pagina ha due gruppi:
-  - **Impostazioni dei plugin integrati**: subagenti, ciclo dell'agente e shell (vedi sotto).
-  - **Plugin installati**: quelli di terze parti che hai aggiunto tu.
-- **Attivare o disattivare** un plugin: interruttore sulla sua scheda («Attiva …»). Un clic sulla scheda apre la pagina del plugin, con descrizione e componenti. Se il plugin non è ancora sul PC, accenderlo lo scarica e mostra l'avanzamento; spegnerlo non lo cancella.
-- Se compare «Riavvia zero1code per applicare la modifica», riavvia l'app: finché non lo fai la modifica non ha effetto.
-- Un plugin con opzioni le mostra sulla sua pagina («Configura …»). Se un plugin non è disponibile sul tuo sistema operativo la scheda lo dice e l'interruttore resta spento.
-- **Aggiungere un plugin di terze parti**: **Aggiungi plugin** → «Installa un plugin di terze parti». Inserisci il nome del pacchetto npm, l'indirizzo di un repository Git o il percorso di una cartella locale, poi **Installa** e «Attiva ora». «Guida all'installazione ed esempi» mostra un esempio; «Registro» sceglie il registro npm da cui scaricare. Se un pacchetto ha script di installazione compare «Gli script di installazione richiedono un permesso»: consenti solo pacchetti di cui ti fidi.
-- **Aggiornare**: i plugin ufficiali scaricati su richiesta mostrano «Aggiorna» quando la versione differisce da quella di zero1code; per uno di terze parti installato da npm c'è la sezione «Versioni» nella sua pagina, per gli altri si disinstalla e si reinstalla.
-- **Rimuovere**: nella pagina del plugin **Disinstalla** e conferma «Disinstallare …?». I plugin forniti con l'app non hanno «Disinstalla»: si spengono.
-- Sempre in **Plugin**, «Impostazioni dei plugin integrati» regola subagenti, ciclo dell'agente e shell. Ogni campo mostra «Modificato» quando non usa il valore predefinito; «Ripristina il valore predefinito» lo riporta com'era, «Salva» applica le modifiche.
+- Il pannello **Plugin** (barra laterale, «Installa, attiva e configura i plugin») mostra i plugin pubblicati da zero1code (ognuno ha la sua scheda in questa guida); «Aggiorna» rilegge l'elenco e controlla le versioni. Due gruppi: **Impostazioni dei plugin integrati** (subagenti, ciclo dell'agente, shell) e **Plugin installati** (terze parti aggiunti da te).
+- **Attivare o disattivare**: interruttore sulla scheda («Attiva …»); un clic sulla scheda apre la pagina con descrizione e componenti. Se il plugin non è sul PC, accenderlo lo scarica; spegnerlo non lo cancella.
+- «Riavvia zero1code per applicare la modifica»: finché non riavvii l'app la modifica non ha effetto.
+- Le opzioni sono sulla pagina del plugin («Configura …»). Se non è disponibile sul tuo sistema operativo l'interruttore resta spento e la scheda lo dice.
+- **Aggiungere un plugin di terze parti**: **Aggiungi plugin** → «Installa un plugin di terze parti»; inserisci nome del pacchetto npm, indirizzo di un repository Git o percorso di una cartella locale, poi **Installa** e «Attiva ora». «Guida all'installazione ed esempi» mostra un esempio; «Registro» sceglie il registro npm. Con «Gli script di installazione richiedono un permesso» consenti solo pacchetti fidati.
+- **Aggiornare**: i plugin ufficiali scaricati su richiesta mostrano «Aggiorna» quando la versione differisce da quella di zero1code; per uno di terze parti da npm c'è «Versioni» nella sua pagina, per gli altri si reinstalla.
+- **Rimuovere**: **Disinstalla** nella pagina del plugin e conferma «Disinstallare …?»; quelli forniti con l'app non lo hanno: si spengono.
+- «Impostazioni dei plugin integrati»: ogni campo mostra «Modificato» se non usa il predefinito; «Ripristina il valore predefinito» lo riporta com'era, «Salva» applica.
 
 ### Subagenti
 
-Un subagente è un agente secondario che l'agente principale avvia per una parte del lavoro (cercare nel codice, scrivere un modulo, controllare un risultato) e che gli restituisce solo l'esito. Il lavoro dei subagenti si vede nella conversazione e consuma credito come quello dell'agente principale.
+Un subagente è un agente secondario che l'agente principale avvia per una parte del lavoro (cercare nel codice, scrivere un modulo, controllare un risultato) e che gli restituisce solo l'esito. Consuma credito come l'agente principale.
 
-- **Profondità massima di ricorsione** (predefinito 1): quanti livelli di subagenti si possono creare. 0 disattiva i subagenti; 1 vuol dire che solo l'agente principale li crea. Alzala solo per lavori molto grandi: ogni livello in più moltiplica le chiamate e il credito.
-- **Limite di parallelismo dei subagenti** (predefinito 8): quanti subagenti possono lavorare insieme sotto lo stesso agente principale, a tutti i livelli. Oltre il limite le nuove richieste vengono rifiutate. Abbassalo se vuoi tenere sotto controllo il consumo di credito.
-- **Scelta del modello**: con «Consenti agli agenti di scegliere i modelli per i subagenti» attivo, l'agente sceglie modello e livello di ragionamento di ogni subagente fra quelli che spunti nell'elenco (almeno uno). Spento, i subagenti usano il modello dell'agente principale. Vale per le nuove sessioni.
+- **Profondità massima di ricorsione** (predefinito 1): livelli di subagenti creabili. 0 li disattiva; 1 = solo l'agente principale li crea. Ogni livello in più moltiplica chiamate e credito.
+- **Limite di parallelismo dei subagenti** (predefinito 8): quanti lavorano insieme sotto lo stesso agente principale, a tutti i livelli; oltre il limite le nuove richieste vengono rifiutate.
+- **Scelta del modello**: con «Consenti agli agenti di scegliere i modelli per i subagenti» l'agente sceglie modello e livello di ragionamento di ogni subagente fra quelli che spunti (almeno uno); spento, usano il modello dell'agente principale. Vale per le nuove sessioni.
 
 Come scegliere i modelli dei subagenti:
 
-- **Lavoro meccanico o con istruzioni precise** (cercare file, leggere e riassumere, rinominare, eseguire test o comandi, copiare): un modello economico e veloce, con ragionamento basso. Costa molto meno e di solito basta.
-- **Sviluppo dentro scelte già fatte** (scrivere o correggere codice seguendo un piano): un modello di fascia media o pari a quello principale, con ragionamento medio.
-- **Parti delicate o decisioni importanti** (architettura, sicurezza, revisione indipendente di una modifica): un modello di pari livello a quello principale, con ragionamento alto. Una seconda lettura indipendente vale il credito in più.
-- Autorizza nell'elenco almeno un modello economico e uno di pari livello, così l'agente può scegliere in base all'attività. Puoi anche chiederglielo nel messaggio, per esempio: «usa un subagente con un modello economico per cercare dove viene usata questa funzione».
-- I subagenti convengono quando le parti del lavoro sono indipendenti; per un compito piccolo l'agente principale fa prima da solo.
+- **Lavoro meccanico o con istruzioni precise** (cercare file, leggere, rinominare, eseguire test o comandi, copiare): modello economico e veloce, ragionamento basso.
+- **Sviluppo dentro scelte già fatte** (scrivere o correggere codice seguendo un piano): modello di fascia media o pari al principale, ragionamento medio.
+- **Parti delicate o decisioni importanti** (architettura, sicurezza, revisione indipendente): modello di pari livello al principale, ragionamento alto.
+- Autorizza almeno un modello economico e uno di pari livello; puoi anche chiederlo nel messaggio, per esempio: «usa un subagente con un modello economico per cercare dove viene usata questa funzione».
 
 ### Ciclo dell'agente
 
-- **Chiamate agli strumenti in parallelo** (predefinito 10): quante chiamate sicure (per esempio letture di file e ricerche) l'agente può eseguire insieme nello stesso passaggio. Un valore più alto velocizza le esplorazioni ampie; abbassalo se il PC rallenta o se vuoi che le azioni avvengano una alla volta.
+- **Chiamate agli strumenti in parallelo** (predefinito 10): quante chiamate sicure (letture di file, ricerche) l'agente esegue insieme in un passaggio. Più alto velocizza le esplorazioni; abbassalo se il PC rallenta.
 
 ### Shell
 
-- **Timeout dei comandi (ms)** (predefinito 120000, cioè 2 minuti): dopo quanto un comando lanciato dall'agente viene terminato. Alzalo se build, installazioni o test lunghi vengono interrotti.
-- **Limite di output per flusso (byte)** (predefinito 64000): quanto output di un comando l'agente riceve direttamente. Quello in più non si perde: finisce in un file temporaneo che l'agente può leggere se serve. Un limite più alto fa leggere all'agente più testo e consuma più credito.
+- **Timeout dei comandi (ms)** (predefinito 120000, cioè 2 minuti): dopo quanto un comando dell'agente viene terminato. Alzalo se build, installazioni o test lunghi vengono interrotti.
+- **Limite di output per flusso (byte)** (predefinito 64000): quanto output di un comando l'agente riceve direttamente; il resto finisce in un file temporaneo leggibile se serve. Più alto = più credito.
 
 ## Attività di automazione
 
-- Il pannello **Attività di automazione** nella barra laterale serve a programmare lavori che l'agente esegue da solo a orari stabiliti.
+- Il pannello **Attività di automazione** nella barra laterale programma lavori che l'agente esegue da solo a orari stabiliti.
 - **Nuova** chiede come crearla: «Crea in una sessione» (la descrivi all'agente) o «Crea manualmente».
-- L'elenco si filtra per Tutte, Attiva, In pausa, Terminata; ogni attività si può mettere in pausa, riprendere o eseguire subito («Esegui ora»). «Elimina attività» toglie una sola attività e le sue registrazioni di consegna, ma non la sessione da cui è nata; «Elimina tutte le attività terminate» ripulisce l'elenco e chiede conferma.
-- In una conversazione l'agente può anche creare dei **promemoria** («Crea promemoria»): un indicatore «N promemoria» li elenca con la «Prossima esecuzione» e permette di aprirne i dettagli o di eliminarli.
+- Filtri: Tutte, Attiva, In pausa, Terminata. Ogni attività si mette in pausa, riprende o esegue subito («Esegui ora»). «Elimina attività» toglie una sola attività e le sue registrazioni di consegna, non la sessione d'origine; «Elimina tutte le attività terminate» chiede conferma.
+- In una conversazione l'agente può creare dei **promemoria** («Crea promemoria»): un indicatore «N promemoria» li elenca con la «Prossima esecuzione» e permette di aprirne i dettagli o eliminarli.
 
 ## Ricerca sul web
 
-- L'agente cerca sul web e legge pagine quando gli serve: nella conversazione compaiono come «Ricerca sul web» e «Visita di pagine web». Non c'è niente da attivare.
+- L'agente cerca sul web e legge pagine da solo («Ricerca sul web», «Visita di pagine web»): non c'è niente da attivare.
 
 ## Impostazioni
 
-- Si aprono da **Impostazioni** in fondo alla barra laterale.
-- Tre sezioni: **Generali**, **Modelli** (solo consultazione: li gestisce il gateway) e **Preset di agente**.
-- In Generali: «Permessi» predefiniti, «Lingua» (italiano o inglese), «Aspetto» (Chiaro, Scuro, Sistema), «Dimensione del carattere» (testo, codice e terminale, con «Altre impostazioni dei caratteri» per scegliere anche il tipo di carattere), «Dettagli del lavoro», compressione dei dettagli e «Risposte dopo la compressione» («Tutte le risposte» oppure «Solo la risposta finale»), «Mostra la vista di programmazione» (traiettoria e differenze del codice), «Scorciatoie da tastiera» («Modifica le scorciatoie»), «Apri i link della chat in», «Comportamento dell'invio durante l'esecuzione», «Canale di aggiornamento» (Stabile o Sviluppo), «Prestazioni e utilizzo» («Compatto» o «Dettagliato»: quanta informazione su velocità, token e cache mostrare, vedi «Risparmiare crediti»), «Licenze di terze parti» (con «Mostra» e «Nascondi» apri o chiudi l'elenco dei componenti di terzi inclusi in zero1code e delle loro licenze) e «Versione attuale» (si può copiare).
+- Si aprono da **Impostazioni** in fondo alla barra laterale. Tre sezioni: **Generali**, **Modelli** (solo consultazione: li gestisce il gateway) e **Preset di agente**.
+- In Generali: «Permessi» predefiniti, «Lingua» (italiano o inglese), «Aspetto» (Chiaro, Scuro, Sistema), «Dimensione del carattere» (con «Altre impostazioni dei caratteri» anche il tipo di carattere), «Dettagli del lavoro», compressione dei dettagli e «Risposte dopo la compressione» («Tutte le risposte» o «Solo la risposta finale»), «Mostra la vista di programmazione» (traiettoria e differenze del codice), «Scorciatoie da tastiera» («Modifica le scorciatoie»), «Apri i link della chat in», «Comportamento dell'invio durante l'esecuzione», «Canale di aggiornamento» (Stabile o Sviluppo), «Prestazioni e utilizzo» («Compatto» o «Dettagliato»), «Licenze di terze parti» («Mostra»/«Nascondi» l'elenco) e «Versione attuale» (copiabile).
 - Scorciatoie utili: Ctrl+, apre le Impostazioni, Ctrl+O aggiunge un'area di lavoro.
 
 ## Aggiornamenti
 
-- Quando c'è una versione nuova l'app la scarica e mostra **Aggiorna**; poi **Installa e riavvia**. Se il download non riesce, l'app dice il motivo (spazio su disco, permessi, file in uso).
-- Dopo un aggiornamento, al primo avvio, compare «Novità di zero1code» con i cambiamenti principali; la stessa lista è nel riquadro «Novità» del pannello «Guida».
+- Con una versione nuova l'app la scarica e mostra **Aggiorna**, poi **Installa e riavvia**. Se il download non riesce dice il motivo (spazio su disco, permessi, file in uso).
+- Al primo avvio dopo l'aggiornamento compare «Novità di zero1code» (stessa lista del riquadro «Novità» del pannello «Guida»).
 
 ## Disinstallazione
 
@@ -237,12 +215,9 @@ Come scegliere i modelli dei subagenti:
 
 ## Problemi frequenti
 
-- **Non riesco a scrivere**: scegli un'area di lavoro, oppure accedi se compare «Accedi per scrivere.».
-- **L'area di lavoro non si crea o la cartella scelta non viene accettata**: spesso è l'«Accesso controllato alle cartelle» di Sicurezza di Windows, che protegge Documenti, Desktop e Immagini (anche sotto OneDrive) e blocca le app che non conosce. Scegli una cartella fuori da quelle, per esempio `C:\Users\<nome>\progetti`, oppure chiedi all'IT di consentire zero1code in Sicurezza di Windows → Protezione da virus e minacce → Protezione ransomware → «Consenti un'app tramite Accesso controllato alle cartelle».
-- **«Catalogo non raggiungibile»** nel pannello Skill: vedi solo le skill già installate; controlla la connessione e premi «Riprova».
+- **Non riesco a scrivere**: scegli un'area di lavoro, o accedi se compare «Accedi per scrivere.».
+- **L'area di lavoro non si crea o la cartella non viene accettata**: spesso è l'«Accesso controllato alle cartelle» di Sicurezza di Windows (protegge Documenti, Desktop e Immagini, anche sotto OneDrive). Scegli una cartella fuori da quelle, per esempio `C:Users<nome>progetti`, oppure chiedi all'IT di consentire zero1code in Sicurezza di Windows → Protezione da virus e minacce → Protezione ransomware → «Consenti un'app tramite Accesso controllato alle cartelle».
 - **Non vedo un modello**: non è abilitato per il tuo account o non è configurato sul gateway; scrivi al supporto.
-- **«Compatta ora» è grigio**: aspetta che l'agente finisca e svuota la casella del messaggio.
-- **«Questa sessione è già in uso»**: la sessione è aperta in un'altra istanza di zero1code. Chiudi le altre istanze e riprova.
-- **«Raggiunto il limite di token in uscita»**: la risposta è stata interrotta ma quanto scritto resta nella conversazione; invia «continua» per farla riprendere.
-- **Un turno risulta chiuso con «Il processo zero1code è terminato prima della fine di questo turno»**: l'app si è chiusa o è andata in crash durante il lavoro; l'esito delle azioni non completate è sconosciuto, controlla i file prima di proseguire.
-- **Il credito è finito**: attendi il rinnovo indicato nella riga dell'account o scrivi al supporto.
+- **«Questa sessione è già in uso»**: è aperta in un'altra istanza di zero1code. Chiudi le altre istanze e riprova.
+- **«Raggiunto il limite di token in uscita»**: la risposta è interrotta ma quanto scritto resta; invia «continua» per farla riprendere.
+- **«Il processo zero1code è terminato prima della fine di questo turno»**: l'app si è chiusa o è andata in crash; l'esito delle azioni non completate è sconosciuto, controlla i file prima di proseguire.
