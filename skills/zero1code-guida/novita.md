@@ -6,6 +6,11 @@
 
 # Novità di zero1code
 
+## 1.5.12
+
+- **Modelli sempre aggiornati**: se i modelli disponibili cambiano, l'app li aggiorna da sola, senza doverla riavviare. Se il modello di una chat non c'è più, passa al modello predefinito e te lo segnala.
+- **Fix e interventi di performance**.
+
 ## 1.5.11
 
 - **Modello gratuito spiegato**: la guida spiega come funziona «01:free model (auto)» e quali dati non inserire.
