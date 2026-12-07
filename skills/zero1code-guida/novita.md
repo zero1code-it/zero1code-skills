@@ -6,6 +6,10 @@
 
 # Novità di zero1code
 
+## 1.5.14
+
+- **Fix e interventi di performance**.
+
 ## 1.5.13
 
 - **Fix e interventi di performance**.
