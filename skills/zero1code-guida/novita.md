@@ -6,7 +6,7 @@
 
 # Novità di zero1code
 
-## 1.5.15
+## 1.6.0
 
 - **Aggiornamenti automatici**: la nuova versione si scarica da sola in background. Al riavvio successivo l'app ti chiede di installarla prima di continuare.
 - **Fix e interventi di performance**.
