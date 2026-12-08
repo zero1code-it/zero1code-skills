@@ -145,7 +145,7 @@
       "author": "JuliusBrussee",
       "source": "github.com/JuliusBrussee/caveman",
       "repo": "JuliusBrussee/caveman",
-      "ref": "9b68f7ed12b05e7efaff18e65c5a3fc2849fd0a4",
+      "ref": "41d4d9afb04a62a4ced3285326998b44895493b1",
       "path": "skills/caveman",
       "groups": [
         "Agenti e produttività"
@@ -156,31 +156,31 @@
           "path": "LICENSE",
           "size": 11358,
           "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-          "url": "https://raw.githubusercontent.com/JuliusBrussee/caveman/9b68f7ed12b05e7efaff18e65c5a3fc2849fd0a4/LICENSE"
+          "url": "https://raw.githubusercontent.com/JuliusBrussee/caveman/41d4d9afb04a62a4ced3285326998b44895493b1/LICENSE"
         },
         {
           "path": "LICENSE-MIT",
           "size": 1071,
           "sha256": "5eb826cd03151bcc7cce3f80d40e87733237fedfc6c36d6908aca5fd650a0bdb",
-          "url": "https://raw.githubusercontent.com/JuliusBrussee/caveman/9b68f7ed12b05e7efaff18e65c5a3fc2849fd0a4/LICENSE-MIT"
+          "url": "https://raw.githubusercontent.com/JuliusBrussee/caveman/41d4d9afb04a62a4ced3285326998b44895493b1/LICENSE-MIT"
         },
         {
           "path": "NOTICE",
-          "size": 2285,
-          "sha256": "20112dc6e62e91da4f03c29fd10cfa41743a9c526389fdf1396c3649c18216fc",
-          "url": "https://raw.githubusercontent.com/JuliusBrussee/caveman/9b68f7ed12b05e7efaff18e65c5a3fc2849fd0a4/NOTICE"
+          "size": 2456,
+          "sha256": "14a6f7ba4406a876c904dd2a167cd4f05d348cb3e53af2a3c5164b724ba7c129",
+          "url": "https://raw.githubusercontent.com/JuliusBrussee/caveman/41d4d9afb04a62a4ced3285326998b44895493b1/NOTICE"
         },
         {
           "path": "README.md",
           "size": 3030,
           "sha256": "e8b22f37ccb204bd00cdf98c723c0df37aeda1f5863e9ad1d634f5c839d99e5d",
-          "url": "https://raw.githubusercontent.com/JuliusBrussee/caveman/9b68f7ed12b05e7efaff18e65c5a3fc2849fd0a4/skills/caveman/README.md"
+          "url": "https://raw.githubusercontent.com/JuliusBrussee/caveman/41d4d9afb04a62a4ced3285326998b44895493b1/skills/caveman/README.md"
         },
         {
           "path": "SKILL.md",
           "size": 4678,
           "sha256": "415d43518f2b1a9498c15a445d4657117b129ee5e81b19454ce348439cc6672b",
-          "url": "https://raw.githubusercontent.com/JuliusBrussee/caveman/9b68f7ed12b05e7efaff18e65c5a3fc2849fd0a4/skills/caveman/SKILL.md"
+          "url": "https://raw.githubusercontent.com/JuliusBrussee/caveman/41d4d9afb04a62a4ced3285326998b44895493b1/skills/caveman/SKILL.md"
         }
       ]
     },
