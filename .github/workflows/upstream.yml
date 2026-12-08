@@ -11,7 +11,9 @@
 # published). Anything blocked, or any failure, is reported in the issue "Skill di terzi da rivedere"; the issue is closed
 # when nothing is left to review.
 # Third-party content is never executed here: tests run only on scripts/*.test.mjs, and the token is not persisted in
-# .git/config. Note: a push made with GITHUB_TOKEN does not trigger check.yml, so the checks that matter run here.
+# .git/config. Note: main requires the status "check"; a push made with GITHUB_TOKEN does not trigger check.yml, so the push
+# step runs check.yml's same controls on the exact commit it publishes, reports the "check" run itself (Checks API, via a
+# temporary branch bot/upstream-check so the SHA exists on the remote), then fast-forwards main.
 name: upstream
 on:
   schedule:
@@ -29,6 +31,7 @@ jobs:
     permissions:
       contents: write # push the weekly update to main
       issues: write # open, update or close the review issue
+      checks: write # report the "check" result on the commit it publishes
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -38,6 +41,9 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
       - id: sync
         run: node scripts/sync-skills.mjs --apply --out "$RUNNER_TEMP/report.md"
         env:
@@ -84,16 +90,32 @@ jobs:
         if: always() && steps.sync.outcome == 'success'
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
           VERIFY: ${{ steps.verify.outcome }}
         run: |
+          set -eo pipefail
           [ "$(git rev-list --count origin/main..HEAD)" = 0 ] && exit 0 # nothing new to publish
           # without a successful verify only the observations may go out, whatever happened to the steps above
           if [ "$VERIFY" != "success" ] && [ "$(git diff --name-only origin/main HEAD)" != "upstream-state.json" ]; then
             echo "::error::controlli non passati: si pubblica solo upstream-state.json"; git diff --name-only origin/main HEAD; exit 1
           fi
+          # run check.yml's controls on HEAD, exactly as it will be published
+          git reset -q --hard && git clean -fdq
+          test -z "$(git status --porcelain)"
+          python -m pip install --require-hashes --no-deps -r .github/requirements.txt
+          env -u GITHUB_TOKEN node --test "scripts/*.test.mjs"
+          env -u GITHUB_TOKEN python -m unittest discover -s tests
+          node scripts/build-index.mjs --check
           auth=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)
           echo "::add-mask::$auth"
-          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $auth" push origin HEAD:main
+          gpush() { git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $auth" push "$@"; }
+          trap 'gpush origin --delete bot/upstream-check || true' EXIT # always drop the temporary branch
+          sha=$(git rev-parse HEAD)
+          gpush -f origin HEAD:refs/heads/bot/upstream-check
+          gh api "repos/$GITHUB_REPOSITORY/check-runs" -f name=check -f head_sha="$sha" -f status=completed -f conclusion=success \
+            -f "output[title]=check (workflow upstream)" \
+            -f "output[summary]=Controlli di check.yml eseguiti dal workflow upstream sul commit pubblicato: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >/dev/null
+          gpush origin HEAD:main
       - name: Open, update or close the issue
         if: always()
         env:
