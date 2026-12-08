@@ -291,7 +291,7 @@
       "author": "Graphify-Labs",
       "source": "github.com/Graphify-Labs/graphify",
       "repo": "Graphify-Labs/graphify",
-      "ref": "5ce8fceff41d1b636f872b6206b917ec2af7ac54",
+      "ref": "d249de367088771edfe9acbc9613583899cafc89",
       "path": "graphify",
       "groups": [
         "AI e conoscenza",
@@ -303,25 +303,25 @@
           "path": "LICENSE",
           "size": 11358,
           "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-          "url": "https://raw.githubusercontent.com/Graphify-Labs/graphify/5ce8fceff41d1b636f872b6206b917ec2af7ac54/LICENSE"
+          "url": "https://raw.githubusercontent.com/Graphify-Labs/graphify/d249de367088771edfe9acbc9613583899cafc89/LICENSE"
         },
         {
           "path": "LICENSE-MIT",
           "size": 1068,
           "sha256": "36ecff6bbb97aca1be64e95f42538cf796adde5864edac583e620643c096931a",
-          "url": "https://raw.githubusercontent.com/Graphify-Labs/graphify/5ce8fceff41d1b636f872b6206b917ec2af7ac54/LICENSE-MIT"
+          "url": "https://raw.githubusercontent.com/Graphify-Labs/graphify/d249de367088771edfe9acbc9613583899cafc89/LICENSE-MIT"
         },
         {
           "path": "NOTICE",
           "size": 335,
           "sha256": "3448ea175bba09f6fed8a743000139fb4c7112de83f164355b5540b158576621",
-          "url": "https://raw.githubusercontent.com/Graphify-Labs/graphify/5ce8fceff41d1b636f872b6206b917ec2af7ac54/NOTICE"
+          "url": "https://raw.githubusercontent.com/Graphify-Labs/graphify/d249de367088771edfe9acbc9613583899cafc89/NOTICE"
         },
         {
           "path": "SKILL.md",
           "size": 50920,
           "sha256": "bbddbc077b4374a2d6b5181e0d9d0e7cac576df46dff328d7934a1c2f077bc4d",
-          "url": "https://raw.githubusercontent.com/Graphify-Labs/graphify/5ce8fceff41d1b636f872b6206b917ec2af7ac54/graphify/skill.md"
+          "url": "https://raw.githubusercontent.com/Graphify-Labs/graphify/d249de367088771edfe9acbc9613583899cafc89/graphify/skill.md"
         }
       ]
     },
