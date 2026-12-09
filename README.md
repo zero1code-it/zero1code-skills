@@ -127,6 +127,14 @@ Aggiungere o togliere una predefinita richiede un rilascio dell'app.
 - `zero1code-security-review`: revisione di sicurezza del codice, segnala solo ciò che è confermato; non lancia scanner né
   comandi di rete se l'utente non lo chiede.
 
+## Skill predefinite di un assistente (`defaultFor`)
+
+Campo facoltativo nel frontmatter di una skill ospitata: `metadata.defaultFor: ["zero1work"]` (lista JSON di id di assistente,
+minuscole, cifre e `-`, da 1 a 8, senza doppioni). `build-index.mjs` lo valida e lo copia nell'indice come `defaultFor`;
+un valore non valido è un errore. Indica quali assistenti dell'app (es. `zero1work`, il pannello in Word ed Excel) la
+caricano di default; le skill senza il campo non cambiano. Lo schema resta 2: i client che non conoscono il campo lo ignorano.
+Le due skill `zero1work-word` e `zero1work-excel` sono solo testo (nessuno script) e usano `defaultFor: ["zero1work"]`.
+
 ## Controlli
 
 `node --test "scripts/*.test.mjs"` e `node scripts/build-index.mjs --check` (offline: l'indice corrisponde a `skills/` e a `catalog.json`) girano
@@ -135,6 +143,6 @@ dell'installazione; rivedi ogni script prima di aggiungere la voce.
 
 ## Formato di `index.json` (schema 2)
 
-`{ schema: 2, skills: [{ name, description, license, category, author, groups, hasScripts, default?, files: [{ path, size, sha256, url? }], source?, repo?, ref?, path? }] }`.
+`{ schema: 2, skills: [{ name, description, license, category, author, groups, hasScripts, default?, defaultFor?, files: [{ path, size, sha256, url? }], source?, repo?, ref?, path? }] }`.
 `url` è presente per i riferimenti ed è sempre un URL `raw.githubusercontent.com` con commit completo; l'app rifiuta
 qualsiasi altro host.

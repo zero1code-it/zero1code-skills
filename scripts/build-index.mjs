@@ -51,6 +51,18 @@ function walk(dir) {
 
 const str = (v) => typeof v === 'string' && v !== ''
 
+/** `metadata.defaultFor`: optional JSON list of assistant ids (e.g. `["zero1work"]`) for which the skill is a default. Returns {value} or {error}. */
+const ASSISTANT_ID = /^[a-z][a-z0-9-]*$/
+export function parseDefaultFor(raw) {
+  if (raw === undefined) return {}
+  let list
+  try { list = JSON.parse(raw) } catch { return { error: 'metadata.defaultFor must be a JSON list of strings, e.g. ["zero1work"]' } }
+  if (!Array.isArray(list) || list.length === 0 || list.length > 8 || !list.every((x) => typeof x === 'string' && ASSISTANT_ID.test(x)) || new Set(list).size !== list.length) {
+    return { error: 'metadata.defaultFor must be a non-empty list (max 8) of distinct lowercase ids' }
+  }
+  return { value: list }
+}
+
 /** Shape errors of catalog.json `hostedCopies` (see scripts/sync-skills.mjs). */
 export function copyErrors(copies, root) {
   const errors = []
@@ -104,6 +116,8 @@ export function hosted(root, hostedGroups = {}, defaultSkills = [], hostedCopies
     if (meta.name !== name) fail(`frontmatter name "${meta.name}" must equal the folder name`)
     if (!meta.description) fail('description is required')
     if (!meta.license) fail('license is required')
+    const defaultFor = parseDefaultFor(meta.metadata?.defaultFor)
+    if (defaultFor.error) fail(defaultFor.error)
     const files = walk(dir).sort().map((p) => {
       const bytes = readFileSync(p)
       return { path: relative(dir, p).split(sep).join('/'), size: bytes.length, sha256: sha256(bytes) }
@@ -113,7 +127,7 @@ export function hosted(root, hostedGroups = {}, defaultSkills = [], hostedCopies
     skills.push({
       name, description: meta.description ?? '', license: meta.license ?? '', category: meta.metadata?.category ?? '',
       author: meta.metadata?.author ?? '', groups: [...(name in hostedCopies ? [] : [OWN_GROUP]), ...(hostedGroups[name] ?? [])],
-      hasScripts: hasScripts(files.map((f) => f.path)), ...(defaultSkills.includes(name) ? { default: true } : {}), files,
+      hasScripts: hasScripts(files.map((f) => f.path)), ...(defaultSkills.includes(name) ? { default: true } : {}), ...(defaultFor.value ? { defaultFor: defaultFor.value } : {}), files,
     })
   }
   for (const name of Object.keys(hostedCopies)) if (!names.includes(name)) errors.push(`hostedCopies: ${name} is not a skill hosted in skills/`)

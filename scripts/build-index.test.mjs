@@ -40,6 +40,21 @@ test('default skills are marked, and a default that is not hosted here is an err
   assert.deepEqual(hosted(root, {}, ['missing']).errors, ['defaultSkills: missing is not a skill hosted in skills/'])
 })
 
+test('metadata.defaultFor is validated and copied into the index', () => {
+  const root = mkdtempSync(join(tmpdir(), 'skills-'))
+  skill(root, 'ok', 'name: ok\ndescription: Does.\nlicense: MIT\nmetadata:\n  defaultFor: ["zero1work"]')
+  skill(root, 'plain', 'name: plain\ndescription: Does.\nlicense: MIT')
+  const { errors, skills } = hosted(root)
+  assert.deepEqual(errors, [])
+  assert.deepEqual(skills.find((s) => s.name === 'ok').defaultFor, ['zero1work'])
+  assert.equal('defaultFor' in skills.find((s) => s.name === 'plain'), false)
+  for (const bad of ['zero1work', '[]', '[1]', '["Zero 1"]', '["a","a"]']) {
+    const r = mkdtempSync(join(tmpdir(), 'skills-'))
+    skill(r, 'bad', `name: bad\ndescription: Does.\nlicense: MIT\nmetadata:\n  defaultFor: ${bad}`)
+    assert.equal(hosted(r).errors.length, 1, bad)
+  }
+})
+
 test('name mismatch, missing description and license are all reported', () => {
   const root = mkdtempSync(join(tmpdir(), 'skills-'))
   skill(root, 'bad', 'name: other')

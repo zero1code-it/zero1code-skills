@@ -372,6 +372,14 @@
     "zero1code-security-review"
   ],
   "hostedGroups": {
+    "zero1work-word": [
+      "zero1work",
+      "Office e documenti"
+    ],
+    "zero1work-excel": [
+      "zero1work",
+      "Office e documenti"
+    ],
     "zero1code-guida": [
       "Agenti e produttività"
     ],
