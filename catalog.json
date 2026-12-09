@@ -333,6 +333,37 @@
           ]
         }
       ]
+    },
+    {
+      "repo": "github/awesome-copilot",
+      "ref": "a79765242d31b158ce279f11a88f7eb155a52aea",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "skills": [
+        {
+          "name": "java-development",
+          "path": "skills/java-development",
+          "groups": [
+            "Java"
+          ]
+        },
+        {
+          "name": "java-springboot",
+          "path": "skills/java-springboot",
+          "groups": [
+            "Java"
+          ]
+        },
+        {
+          "name": "java-junit",
+          "path": "skills/java-junit",
+          "groups": [
+            "Java"
+          ]
+        }
+      ]
     }
   ],
   "defaultSkills": [
