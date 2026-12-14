@@ -6,6 +6,11 @@
 
 # Novità di zero1code
 
+## 1.6.1
+
+- **Risposte lunghe senza interruzioni**: l'agente non si ferma più a metà con «Raggiunto il limite di token in uscita». Ogni modello può usare tutto lo spazio di risposta che offre.
+- **Fix e interventi di performance**.
+
 ## 1.6.0
 
 - **Aggiornamenti automatici**: la nuova versione si scarica da sola in background. Al riavvio successivo l'app ti chiede di installarla prima di continuare.
