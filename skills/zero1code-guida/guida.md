@@ -80,8 +80,8 @@ Le novità di ogni versione sono nel riquadro «Novità» del pannello «Guida»
 
 ## Modelli e ragionamento
 
-- Il selettore del modello è nella casella: il menu ha le colonne **Modello** e **Livello**.
-- Il livello di ragionamento (dove il modello lo offre) decide quanto l'agente pensa prima di rispondere: più alto = più ponderato ma più lento e costoso. I livelli segnalati come pesanti consumano molti più token e credito.
+- Il selettore del modello è nella casella: il menu elenca i modelli disponibili.
+- Il livello di ragionamento non è selezionabile: lo predefinisce il gateway aziendale per ogni modello.
 - «Attiva il lavoro di squadra degli agenti» (stesso menu): più agenti si coordinano con una bacheca di attività condivisa; spento di base nelle nuove sessioni, consuma più token. Spegnerlo a metà conversazione può compromettere il riutilizzo della cache e far salire i costi (l'app avvisa). Con la squadra attiva, la «Bacheca attività» mostra le «Attività condivise» con stato («In attesa», «In corso», «Completata»), responsabile e dipendenze.
 - Modelli, limiti e livelli li decide il gateway aziendale. Un modello abilitato ma non configurato del tutto non viene proposto e all'accesso compare l'elenco: segnalalo al supporto.
 
@@ -91,7 +91,7 @@ Queste due voci del selettore non sono un modello fisso: scelgono da sole quale 
 
 - **«auto-code (adapts model by task complexity)»**: pensato per programmare. Sceglie il modello in base alla difficoltà del compito e a come procede il lavoro (modifiche, test, errori); se serve passa a un modello più capace, anche nella stessa conversazione. Consuma credito come il modello che risponde di volta in volta.
 - **«auto-free (auto-selects available free models)»**: usa uno dei modelli gratuiti disponibili in quel momento. Non consuma credito; può essere più lento o rispondere «riprova tra qualche secondo».
-- Con queste due voci non si sceglie il livello di ragionamento, e le risposte possono venire da modelli diversi anche nella stessa conversazione.
+- Con queste due voci le risposte possono venire da modelli diversi anche nella stessa conversazione.
 - Sono disponibili solo in alcuni piani: se non le vedi nel selettore, il tuo piano non le comprende.
 
 ## Conversazioni lunghe e «Compatta ora»
@@ -104,7 +104,7 @@ Queste due voci del selettore non sono un modello fisso: scelgono da sole quale 
 
 Il credito dipende da lunghezza della conversazione, modello, ragionamento e lavoro in parallelo.
 
-- **Modello e ragionamento:** con il selettore (o `/model`) usa un modello economico e veloce per lavori semplici o ripetitivi (cercare, leggere, rinominare, eseguire test), uno più capace solo per le parti delicate; un livello di ragionamento più basso risponde prima e costa meno.
+- **Modello:** con il selettore (o `/model`) usa un modello economico e veloce per lavori semplici o ripetitivi (cercare, leggere, rinominare, eseguire test), uno più capace solo per le parti delicate.
 - **Solo skill e plugin che usi:** ogni skill attiva aggiunge a ogni richiesta nome e descrizione (nel pannello **Skill** spegni quelle inutili, anche se assegnate dall'azienda); i plugin che usano il modello consumano credito.
 - **Una sessione per argomento:** a ogni passaggio l'agente riceve tutta la conversazione, quindi più è lunga più ogni messaggio costa. Apri una **Nuova sessione** o «Dirama sessione» / «Dirama in una nuova conversazione».
 - **Contesto:** quando «NN% di contesto utilizzato» sale, usa **Compatta ora** (o `/compact`), per esempio a fine di un blocco di lavoro. L'app compatta comunque da sola vicino al limite.
@@ -172,13 +172,13 @@ Un subagente è un agente secondario che l'agente principale avvia per una parte
 
 - **Profondità massima di ricorsione** (predefinito 1): livelli di subagenti creabili. 0 li disattiva; 1 = solo l'agente principale li crea. Ogni livello in più moltiplica chiamate e credito.
 - **Limite di parallelismo dei subagenti** (predefinito 8): quanti lavorano insieme sotto lo stesso agente principale, a tutti i livelli; oltre il limite le nuove richieste vengono rifiutate.
-- **Scelta del modello**: con «Consenti agli agenti di scegliere i modelli per i subagenti» l'agente sceglie modello e livello di ragionamento di ogni subagente fra quelli che spunti (almeno uno); spento, usano il modello dell'agente principale. Vale per le nuove sessioni.
+- **Scelta del modello**: con «Consenti agli agenti di scegliere i modelli per i subagenti» l'agente sceglie il modello di ogni subagente fra quelli che spunti (almeno uno); spento, usano il modello dell'agente principale. Vale per le nuove sessioni.
 
 Come scegliere i modelli dei subagenti:
 
-- **Lavoro meccanico o con istruzioni precise** (cercare file, leggere, rinominare, eseguire test o comandi, copiare): modello economico e veloce, ragionamento basso.
-- **Sviluppo dentro scelte già fatte** (scrivere o correggere codice seguendo un piano): modello di fascia media o pari al principale, ragionamento medio.
-- **Parti delicate o decisioni importanti** (architettura, sicurezza, revisione indipendente): modello di pari livello al principale, ragionamento alto.
+- **Lavoro meccanico o con istruzioni precise** (cercare file, leggere, rinominare, eseguire test o comandi, copiare): modello economico e veloce.
+- **Sviluppo dentro scelte già fatte** (scrivere o correggere codice seguendo un piano): modello di fascia media o pari al principale.
+- **Parti delicate o decisioni importanti** (architettura, sicurezza, revisione indipendente): modello di pari livello al principale.
 - Autorizza almeno un modello economico e uno di pari livello; puoi anche chiederlo nel messaggio, per esempio: «usa un subagente con un modello economico per cercare dove viene usata questa funzione».
 
 ### Ciclo dell'agente

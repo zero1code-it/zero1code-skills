@@ -2773,13 +2773,13 @@
         },
         {
           "path": "guida.md",
-          "size": 24183,
-          "sha256": "db4089991f9a81cca3557f65d7fa65f1d886950c555ea920c70f4de97101a53b"
+          "size": 23840,
+          "sha256": "ff69dd2a22d45628af5ad04e3a131316df4d1a1918555271fa2bff832919d580"
         },
         {
           "path": "novita.md",
-          "size": 4821,
-          "sha256": "6776e5ed046f4b66994750a3650fe279f31c22158bacf10fa74f080cd18d7126"
+          "size": 4951,
+          "sha256": "aa3c941c56307e82f39ba499dc3ad588c62c4298115f692da5580b8555232b6c"
         }
       ]
     },

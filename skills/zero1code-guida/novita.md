@@ -6,6 +6,11 @@
 
 # Novità di zero1code
 
+## 1.6.2
+
+- **Il tuo piano a colpo d'occhio**: sopra il tuo nome compare il piano attivo.
+- **Fix e interventi di performance**.
+
 ## 1.6.1
 
 - **Risposte lunghe senza interruzioni**: l'agente non si ferma più a metà con «Raggiunto il limite di token in uscita». Ogni modello può usare tutto lo spazio di risposta che offre.
