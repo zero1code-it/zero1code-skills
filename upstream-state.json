@@ -29,6 +29,10 @@
   ],
   "DietrichGebert/ponytail": [
     {
+      "sha": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "seen": "2026-12-15T00:54:05.593Z"
+    },
+    {
       "sha": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
       "seen": "2026-11-23T17:37:36.777Z"
     },
@@ -38,6 +42,10 @@
     }
   ],
   "emilkowalski/skills": [
+    {
+      "sha": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+      "seen": "2026-12-15T00:54:05.593Z"
+    },
     {
       "sha": "fba220cc17cf5699e925e6b7eac006c36eed0d00",
       "seen": "2026-12-08T21:36:41.611Z"
@@ -53,6 +61,10 @@
   ],
   "google-labs-code/stitch-skills": [
     {
+      "sha": "953d8f86cb1d19517afc93350e376b56778ee73e",
+      "seen": "2026-12-15T00:54:05.593Z"
+    },
+    {
       "sha": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
       "seen": "2026-12-08T21:36:41.611Z"
     },
@@ -66,6 +78,10 @@
     }
   ],
   "mattpocock/skills": [
+    {
+      "sha": "665a2d04a818b88e57e5f535f958794134857c25",
+      "seen": "2026-12-15T00:54:05.593Z"
+    },
     {
       "sha": "9169c92c5e536f285f006f878095963b4afc675e",
       "seen": "2026-12-08T21:36:41.611Z"
@@ -81,6 +97,10 @@
   ],
   "pbakaus/impeccable": [
     {
+      "sha": "98f0b42c348da5d7beb45b7f438b8cb98d397e90",
+      "seen": "2026-12-15T00:54:05.593Z"
+    },
+    {
       "sha": "ceb215457c1f49a4b8552ccc9745b6405ed72969",
       "seen": "2026-12-08T21:36:41.611Z"
     },
@@ -94,6 +114,10 @@
     }
   ],
   "Graphify-Labs/graphify": [
+    {
+      "sha": "27692ddcecec0e183315329e8f418a7c1ff62244",
+      "seen": "2026-12-15T00:54:05.593Z"
+    },
     {
       "sha": "b2d70c5cfb1c125f26d323da933844a23802487d",
       "seen": "2026-12-08T21:36:41.611Z"
@@ -119,6 +143,10 @@
   ],
   "vercel-labs/agent-browser": [
     {
+      "sha": "d0f06133e8e30f699c6ac7d435e4dd04c899beea",
+      "seen": "2026-12-15T00:54:05.593Z"
+    },
+    {
       "sha": "a542c248bd03f90d1b40062ebd93b022c5eb896b",
       "seen": "2026-12-08T21:36:41.611Z"
     },
@@ -136,6 +164,10 @@
     }
   ],
   "vercel-labs/agent-desktop": [
+    {
+      "sha": "e0f9adf237f3027f9799e4cc00e83e481758c799",
+      "seen": "2026-12-15T00:54:05.593Z"
+    },
     {
       "sha": "6956fe0716d9f34741482e9eb7a355c1c7d5b37f",
       "seen": "2026-12-08T21:36:41.611Z"
@@ -155,6 +187,10 @@
   ],
   "vercel-labs/skills": [
     {
+      "sha": "5a6667828c196eb777dd1dc55189464b6f08a333",
+      "seen": "2026-12-15T00:54:05.593Z"
+    },
+    {
       "sha": "1c51a11654c2a8eded1b2ab21f48c76d18795ab2",
       "seen": "2026-12-08T21:36:41.611Z"
     },
@@ -167,7 +203,17 @@
       "seen": "2026-11-22T01:19:50.450Z"
     }
   ],
+  "github/awesome-copilot": [
+    {
+      "sha": "1204743038781e9e9c17b807124be0326223be97",
+      "seen": "2026-12-15T00:54:05.593Z"
+    }
+  ],
   "getsentry/skills": [
+    {
+      "sha": "c6bfe453920f579a497019f3b03e8adbf182c32d",
+      "seen": "2026-12-15T00:54:05.593Z"
+    },
     {
       "sha": "a582c51ee29d0f35e6ac321340796f77d43da733",
       "seen": "2026-11-22T01:19:50.450Z"
