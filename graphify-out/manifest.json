@@ -1,0 +1,542 @@
+{
+  ".github/dependabot.yml": {
+    "mtime": 1796250633.6303356,
+    "seen": 1797297596.8802712,
+    "ast_hash": "4d401e8d1fec408a609b769a3b9b4f35",
+    "semantic_hash": ""
+  },
+  ".github/workflows/check.yml": {
+    "mtime": 1796250666.7166252,
+    "seen": 1797297596.8802793,
+    "ast_hash": "36c06afc6a21f4ee477f0a5bf368a987",
+    "semantic_hash": ""
+  },
+  ".github/workflows/upstream.yml": {
+    "mtime": 1796763758.4978726,
+    "seen": 1797297596.880283,
+    "ast_hash": "c59daf37b0a71922974fff2d5e9c6751",
+    "semantic_hash": ""
+  },
+  "catalog.json": {
+    "mtime": 1796816022.380694,
+    "seen": 1797297596.8802848,
+    "ast_hash": "bb71d3fbcca64fb009437ca84bb8ce04",
+    "semantic_hash": ""
+  },
+  "index.json": {
+    "mtime": 1797264602.4814954,
+    "seen": 1797297596.8802862,
+    "ast_hash": "12ec2e330a7aacaa76e1bc941d4be0fe",
+    "semantic_hash": ""
+  },
+  "scripts/build-index.mjs": {
+    "mtime": 1796816022.380694,
+    "seen": 1797297596.8802872,
+    "ast_hash": "8be8f17ea2d980f4e7fc9f2d6a0f4cf1",
+    "semantic_hash": ""
+  },
+  "scripts/build-index.test.mjs": {
+    "mtime": 1796816198.3614507,
+    "seen": 1797297596.8802886,
+    "ast_hash": "96cb737f1eaeeb02196fc78eb48270ea",
+    "semantic_hash": ""
+  },
+  "scripts/check-upstream.mjs": {
+    "mtime": 1795310382.1628892,
+    "seen": 1797297596.8802896,
+    "ast_hash": "6403681bb08e037932712c0c8ba095df",
+    "semantic_hash": ""
+  },
+  "scripts/check-upstream.test.mjs": {
+    "mtime": 1795194340.6996632,
+    "seen": 1797297596.8802905,
+    "ast_hash": "442f8a342f49c85ace79e0176b091172",
+    "semantic_hash": ""
+  },
+  "scripts/default-skills.test.mjs": {
+    "mtime": 1795207380.6073103,
+    "seen": 1797297596.8802917,
+    "ast_hash": "2e0b7c26ade79d697e00363f92b0200b",
+    "semantic_hash": ""
+  },
+  "scripts/sync-skills.mjs": {
+    "mtime": 1796246965.8967383,
+    "seen": 1797297596.8802927,
+    "ast_hash": "de0363c6c919f0e836bb1ab0dad4fbfe",
+    "semantic_hash": ""
+  },
+  "scripts/sync-skills.test.mjs": {
+    "mtime": 1796246965.8967383,
+    "seen": 1797297596.8802938,
+    "ast_hash": "01077c9cf2aaf3c1694e0cc1e53d3809",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-docx/scripts/describe.py": {
+    "mtime": 1796246965.9040887,
+    "seen": 1797297596.8802948,
+    "ast_hash": "3ace47825d3ec8f858d7958c355c8173",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-docx/scripts/helpers.py": {
+    "mtime": 1796246965.9040887,
+    "seen": 1797297596.880296,
+    "ast_hash": "3716e04a41e301bd423aa35c9f295044",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-docx/scripts/render.py": {
+    "mtime": 1796246965.9040887,
+    "seen": 1797297596.880297,
+    "ast_hash": "b6c06a7d080192395f2543bed5fd924c",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-docx/scripts/track.py": {
+    "mtime": 1796246965.9040887,
+    "seen": 1797297596.880298,
+    "ast_hash": "c46e76e8e876b37341dcd41ed9d16797",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-pdf/scripts/describe.py": {
+    "mtime": 1796246965.9040887,
+    "seen": 1797297596.880299,
+    "ast_hash": "2c28ec275574b28958387b01291fbd56",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-pdf/scripts/make_pdf.py": {
+    "mtime": 1796246965.9040887,
+    "seen": 1797297596.8803,
+    "ast_hash": "626b12e0060b04bc6ed4b67626b7d59c",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-pdf/scripts/pdftool.py": {
+    "mtime": 1796246965.9040887,
+    "seen": 1797297596.8803008,
+    "ast_hash": "cbba7af6df96dc56716784770c1ba36c",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-pptx/scripts/describe.py": {
+    "mtime": 1796246965.9113367,
+    "seen": 1797297596.8803022,
+    "ast_hash": "7b0118029121b55991360013707a2661",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-pptx/scripts/helpers.py": {
+    "mtime": 1796246965.9123583,
+    "seen": 1797297596.8803031,
+    "ast_hash": "061168b3038906d7e5ec9e2ee1cb14b9",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-pptx/scripts/render.py": {
+    "mtime": 1796246965.9123583,
+    "seen": 1797297596.8803043,
+    "ast_hash": "b6c06a7d080192395f2543bed5fd924c",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-pptx/scripts/replace_text.py": {
+    "mtime": 1796246965.9123583,
+    "seen": 1797297596.880306,
+    "ast_hash": "81f3ea2a1242b1a0d81abfe683aae2b1",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-skill-creator/scripts/skill_tool.py": {
+    "mtime": 1796246965.9204302,
+    "seen": 1797297596.8803072,
+    "ast_hash": "397436597c899bdb6f9547d50e9e5bd7",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-xlsx/scripts/describe.py": {
+    "mtime": 1796246965.9282897,
+    "seen": 1797297596.880308,
+    "ast_hash": "7019668d00bf79f81bddbc95293754d5",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-xlsx/scripts/helpers.py": {
+    "mtime": 1796246965.9282897,
+    "seen": 1797297596.880309,
+    "ast_hash": "ca391bca2f2c7dc42f99ccad38d477f8",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-xlsx/scripts/recalc.py": {
+    "mtime": 1796246965.9282897,
+    "seen": 1797297596.88031,
+    "ast_hash": "8dce2d69440a401830fe60d3d87d8772",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-xlsx/scripts/render.py": {
+    "mtime": 1796246965.9282897,
+    "seen": 1797297596.880311,
+    "ast_hash": "b6c06a7d080192395f2543bed5fd924c",
+    "semantic_hash": ""
+  },
+  "tests/test_docx.py": {
+    "mtime": 1796246965.9282897,
+    "seen": 1797297596.8803122,
+    "ast_hash": "79365246a3ee0af82e6aa3c99559ef77",
+    "semantic_hash": ""
+  },
+  "tests/test_pdf.py": {
+    "mtime": 1796246965.9282897,
+    "seen": 1797297596.8803132,
+    "ast_hash": "8762ba5a41e74ca71babbb8ec13d2691",
+    "semantic_hash": ""
+  },
+  "tests/test_pptx.py": {
+    "mtime": 1796246965.9282897,
+    "seen": 1797297596.8803144,
+    "ast_hash": "bd16ca949ff52563283552128f08ccf3",
+    "semantic_hash": ""
+  },
+  "tests/test_skill_creator.py": {
+    "mtime": 1796246965.9326534,
+    "seen": 1797297596.880315,
+    "ast_hash": "4d5365e9f2714ddf09bd84b6ca0ec8b7",
+    "semantic_hash": ""
+  },
+  "tests/test_xlsx.py": {
+    "mtime": 1796246965.9326534,
+    "seen": 1797297596.8803165,
+    "ast_hash": "d6cc4ca116c61003c2a31d87f887e644",
+    "semantic_hash": ""
+  },
+  "upstream-state.json": {
+    "mtime": 1796766363.593716,
+    "seen": 1797297596.8803174,
+    "ast_hash": "e6ba03b4b10b1fbaddb88578dc9bff1d",
+    "semantic_hash": ""
+  },
+  ".github/requirements.txt": {
+    "mtime": 1796250644.6481726,
+    "seen": 1797297596.8803184,
+    "ast_hash": "611f9e25717d26680ee81a39cef0628b",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1795310382.1628892,
+    "seen": 1797297596.8803196,
+    "ast_hash": "75bec64ab9185a7045366edf15e8634a",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1795298601.6335416,
+    "seen": 1797297596.8803205,
+    "ast_hash": "5c27369b226fcf2be8a6cfe52224e767",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1796816022.380694,
+    "seen": 1797297596.8803215,
+    "ast_hash": "7480d9e2ce55e55b37dbfd2a4dab4c44",
+    "semantic_hash": ""
+  },
+  "own/zero1code-security-review/infrastructure/kubernetes.md": {
+    "mtime": 1796246965.8967383,
+    "seen": 1797297596.8803225,
+    "ast_hash": "4ec0c51764359356b73c83276660fe47",
+    "semantic_hash": ""
+  },
+  "own/zero1code-security-review/infrastructure/terraform.md": {
+    "mtime": 1796246965.8967383,
+    "seen": 1797297596.8803236,
+    "ast_hash": "f357b4307739af63fcd59e5d2e206b58",
+    "semantic_hash": ""
+  },
+  "own/zero1code-security-review/languages/abap.md": {
+    "mtime": 1796246965.8967383,
+    "seen": 1797297596.8803246,
+    "ast_hash": "2d979c2962b071762d8d62544631ba3d",
+    "semantic_hash": ""
+  },
+  "own/zero1code-security-review/languages/csharp.md": {
+    "mtime": 1796246965.8967383,
+    "seen": 1797297596.8803258,
+    "ast_hash": "e8c5b9dc933184c096afaae44a5ce3f7",
+    "semantic_hash": ""
+  },
+  "own/zero1code-security-review/languages/go.md": {
+    "mtime": 1796246965.8967383,
+    "seen": 1797297596.880327,
+    "ast_hash": "c4d5aa44a841f5b06bd5969a62793548",
+    "semantic_hash": ""
+  },
+  "own/zero1code-security-review/languages/java.md": {
+    "mtime": 1796246965.8967383,
+    "seen": 1797297596.8803284,
+    "ast_hash": "e7705e554cc69fea202c99fb3bad88bb",
+    "semantic_hash": ""
+  },
+  "own/zero1code-security-review/languages/php.md": {
+    "mtime": 1796246965.8967383,
+    "seen": 1797297596.8803294,
+    "ast_hash": "4482ff705dafd9be5bb57d88072664c2",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-code-review/SKILL.md": {
+    "mtime": 1796246965.9040887,
+    "seen": 1797297596.8803306,
+    "ast_hash": "ded460803c9c70eecaebd365f32a23e5",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-docx/SKILL.md": {
+    "mtime": 1796246965.9040887,
+    "seen": 1797297596.8803315,
+    "ast_hash": "a5ceb4d3a5b844c6e97ea75785abdf8d",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-guida/SKILL.md": {
+    "mtime": 1796246965.9040887,
+    "seen": 1797297596.8803325,
+    "ast_hash": "0b9698a6577bdf4dbe65baec7d81938d",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-guida/guida.md": {
+    "mtime": 1797296151.2013228,
+    "seen": 1797297596.880334,
+    "ast_hash": "5d36f04a55ebc70c606d60dd0ca82a8c",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-guida/novita.md": {
+    "mtime": 1797264575.5440805,
+    "seen": 1797297596.8803346,
+    "ast_hash": "484372e5183f4352bbfb3240762cdb99",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-pdf/SKILL.md": {
+    "mtime": 1796246965.9040887,
+    "seen": 1797297596.8803356,
+    "ast_hash": "639e933e134416910f9e5f113a4682a9",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-pdf/references/italia.md": {
+    "mtime": 1796246965.9040887,
+    "seen": 1797297596.8803365,
+    "ast_hash": "f22594af7f4b35f01dd6fb5e93b21bad",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-pptx/SKILL.md": {
+    "mtime": 1796246965.9113367,
+    "seen": 1797297596.8803377,
+    "ast_hash": "f352ea98ad655c690d153b1da45f6f41",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/SKILL.md": {
+    "mtime": 1796246965.9123583,
+    "seen": 1797297596.8803384,
+    "ast_hash": "734057c0a133674841351a729b18a89f",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/infrastructure/docker.md": {
+    "mtime": 1796246965.9150822,
+    "seen": 1797297596.8803394,
+    "ast_hash": "3f594a942b357075f13f156751eafad6",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/infrastructure/kubernetes.md": {
+    "mtime": 1796246965.9150822,
+    "seen": 1797297596.8803406,
+    "ast_hash": "4ec0c51764359356b73c83276660fe47",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/infrastructure/terraform.md": {
+    "mtime": 1796246965.9150822,
+    "seen": 1797297596.8803413,
+    "ast_hash": "f357b4307739af63fcd59e5d2e206b58",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/languages/abap.md": {
+    "mtime": 1796246965.9150822,
+    "seen": 1797297596.8803425,
+    "ast_hash": "2d979c2962b071762d8d62544631ba3d",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/languages/csharp.md": {
+    "mtime": 1796246965.9150822,
+    "seen": 1797297596.8803432,
+    "ast_hash": "e8c5b9dc933184c096afaae44a5ce3f7",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/languages/go.md": {
+    "mtime": 1796246965.9150822,
+    "seen": 1797297596.8803444,
+    "ast_hash": "c4d5aa44a841f5b06bd5969a62793548",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/languages/java.md": {
+    "mtime": 1796246965.9150822,
+    "seen": 1797297596.8803453,
+    "ast_hash": "e7705e554cc69fea202c99fb3bad88bb",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/languages/javascript.md": {
+    "mtime": 1796246965.9150822,
+    "seen": 1797297596.880346,
+    "ast_hash": "264e58e0c495200714e59b465e47087d",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/languages/php.md": {
+    "mtime": 1796246965.9194193,
+    "seen": 1797297596.8803473,
+    "ast_hash": "4482ff705dafd9be5bb57d88072664c2",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/languages/python.md": {
+    "mtime": 1796246965.9194193,
+    "seen": 1797297596.880348,
+    "ast_hash": "14c981c4a95cc8e673aa97d31a3c0ef6",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/references/api-security.md": {
+    "mtime": 1796246965.9204302,
+    "seen": 1797297596.880349,
+    "ast_hash": "dbe67dcea226331819e90cc7882b1f29",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/references/authentication.md": {
+    "mtime": 1796246965.9204302,
+    "seen": 1797297596.8803499,
+    "ast_hash": "ed020c93722503c341f7b3c80860a3cf",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/references/authorization.md": {
+    "mtime": 1796246965.9204302,
+    "seen": 1797297596.880351,
+    "ast_hash": "95205e70fcbd274a307c560e64959090",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/references/business-logic.md": {
+    "mtime": 1796246965.9204302,
+    "seen": 1797297596.8803518,
+    "ast_hash": "4b99d22b447f65f667b666af0f8a78e3",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/references/cryptography.md": {
+    "mtime": 1796246965.9204302,
+    "seen": 1797297596.8803527,
+    "ast_hash": "ba922aa05b39971e2d8d46d4fd2e36f2",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/references/csrf.md": {
+    "mtime": 1796246965.9204302,
+    "seen": 1797297596.8803537,
+    "ast_hash": "84f6e2cb3a568115b12b370884074a7a",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/references/data-protection.md": {
+    "mtime": 1796246965.9204302,
+    "seen": 1797297596.8803546,
+    "ast_hash": "1cdad1701705046664c4318a5322daaa",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/references/deserialization.md": {
+    "mtime": 1796246965.9204302,
+    "seen": 1797297596.8803556,
+    "ast_hash": "ba38847020232f180316709b4918a834",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/references/error-handling.md": {
+    "mtime": 1796246965.9204302,
+    "seen": 1797297596.8803566,
+    "ast_hash": "f236105132c6c7dada92b7656f431b0b",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/references/file-security.md": {
+    "mtime": 1796246965.9204302,
+    "seen": 1797297596.8803592,
+    "ast_hash": "3e731528fc433628cb13c104e14d677e",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/references/injection.md": {
+    "mtime": 1796246965.9204302,
+    "seen": 1797297596.8803601,
+    "ast_hash": "697c11f593fcc176a25acf8f66eedf8e",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/references/logging.md": {
+    "mtime": 1796246965.9204302,
+    "seen": 1797297596.8803613,
+    "ast_hash": "e61987576580640b11afe89b60932943",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/references/misconfiguration.md": {
+    "mtime": 1796246965.9204302,
+    "seen": 1797297596.8803635,
+    "ast_hash": "e36d02307df767e1bee1a194def62259",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/references/modern-threats.md": {
+    "mtime": 1796246965.9204302,
+    "seen": 1797297596.8803642,
+    "ast_hash": "4f63a8908fbed361583504106521280e",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/references/ssrf.md": {
+    "mtime": 1796246965.9204302,
+    "seen": 1797297596.8803654,
+    "ast_hash": "0978727833da973054939574a8283f13",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/references/supply-chain.md": {
+    "mtime": 1796246965.9204302,
+    "seen": 1797297596.8803663,
+    "ast_hash": "1728ca223dfd9095411095f564565785",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-security-review/references/xss.md": {
+    "mtime": 1796246965.9204302,
+    "seen": 1797297596.8803673,
+    "ast_hash": "600cda89df56b45b02e16376d2d80dac",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-skill-creator/SKILL.md": {
+    "mtime": 1796246965.9204302,
+    "seen": 1797297596.8803687,
+    "ast_hash": "7a91bb8c6c026156122706ac7d705505",
+    "semantic_hash": ""
+  },
+  "skills/zero1code-xlsx/SKILL.md": {
+    "mtime": 1796246965.9282897,
+    "seen": 1797297596.8803694,
+    "ast_hash": "1e6c617b4055076d423f619411c7d129",
+    "semantic_hash": ""
+  },
+  "skills/zero1work-excel/SKILL.md": {
+    "mtime": 1796816137.7315655,
+    "seen": 1797297596.8803704,
+    "ast_hash": "61ce0d4941b55566ed46fe2006de1204",
+    "semantic_hash": ""
+  },
+  "skills/zero1work-excel/references/formule.md": {
+    "mtime": 1796816137.7626495,
+    "seen": 1797297596.8803716,
+    "ast_hash": "fd7794a1bcfc42a937a140fdcf427143",
+    "semantic_hash": ""
+  },
+  "skills/zero1work-excel/references/grafici-e-spiegazione.md": {
+    "mtime": 1796816137.824136,
+    "seen": 1797297596.8803725,
+    "ast_hash": "f6bc0169ac66fb4a06ca0f3f4068994d",
+    "semantic_hash": ""
+  },
+  "skills/zero1work-excel/references/pulizia-e-analisi.md": {
+    "mtime": 1796816137.7930825,
+    "seen": 1797297596.8803747,
+    "ast_hash": "7c5dca8db6f4cde38228d940c6f6e0d8",
+    "semantic_hash": ""
+  },
+  "skills/zero1work-word/SKILL.md": {
+    "mtime": 1796816075.5508678,
+    "seen": 1797297596.8803759,
+    "ast_hash": "07321f93ecf7fe6f92d0b9a8882dc5b6",
+    "semantic_hash": ""
+  },
+  "skills/zero1work-word/references/revisione-e-controllo.md": {
+    "mtime": 1796816075.6204329,
+    "seen": 1797297596.880377,
+    "ast_hash": "d516498d82da6fe328e708ea1682fa1d",
+    "semantic_hash": ""
+  },
+  "skills/zero1work-word/references/scrittura-italiano.md": {
+    "mtime": 1796816075.588712,
+    "seen": 1797297596.880378,
+    "ast_hash": "afa5a912af55ead1175c440320de1a9f",
+    "semantic_hash": ""
+  }
+}
