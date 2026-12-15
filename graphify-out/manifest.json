@@ -24,8 +24,8 @@
     "semantic_hash": ""
   },
   "index.json": {
-    "mtime": 1797299798.3320405,
-    "seen": 1797299806.2335954,
+    "mtime": 1797299839.1502826,
+    "seen": 1797299845.406196,
     "ast_hash": "7c995a2febe2cdf3eeee385e0b711c8d",
     "semantic_hash": ""
   },
@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "upstream-state.json": {
-    "mtime": 1796766363.593716,
-    "seen": 1797297596.8803174,
-    "ast_hash": "e6ba03b4b10b1fbaddb88578dc9bff1d",
+    "mtime": 1797299838.7362933,
+    "seen": 1797299845.4062572,
+    "ast_hash": "e1128711d24972594d02ef3aa8be6f35",
     "semantic_hash": ""
   },
   ".github/requirements.txt": {
@@ -288,14 +288,14 @@
     "semantic_hash": ""
   },
   "skills/zero1code-guida/guida.md": {
-    "mtime": 1797296151.2013228,
-    "seen": 1797297596.880334,
+    "mtime": 1797299839.1502826,
+    "seen": 1797299845.4062884,
     "ast_hash": "5d36f04a55ebc70c606d60dd0ca82a8c",
     "semantic_hash": ""
   },
   "skills/zero1code-guida/novita.md": {
-    "mtime": 1797299733.5979385,
-    "seen": 1797299806.2336526,
+    "mtime": 1797299839.1502826,
+    "seen": 1797299845.4062905,
     "ast_hash": "8cc433ca7f3e8965f99e6822b62e5598",
     "semantic_hash": ""
   },

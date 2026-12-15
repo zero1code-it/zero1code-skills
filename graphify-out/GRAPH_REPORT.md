@@ -1,7 +1,7 @@
 # Graph Report - zero1code-skills  (2026-12-15)
 
 ## Corpus Check
-- 89 files · ~124,969 words
+- 89 files · ~125,038 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 11 file(s) not represented in the graph (top: (none) 10, .0 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7732a64c`
+- Built from commit: `da239701`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -107,14 +107,14 @@
 ## Surprising Connections (you probably didn't know these)
 - `Aggiungere un riferimento a una skill di terzi` --references--> `hasScripts()`  [INFERRED]
   README.md → scripts/build-index.mjs
-- `0. Check the tools` --references--> `set_notes()`  [INFERRED]
-  skills/zero1code-pptx/SKILL.md → skills/zero1code-pptx/scripts/helpers.py
 - `0. Check the tools` --references--> `set_title()`  [INFERRED]
+  skills/zero1code-pptx/SKILL.md → skills/zero1code-pptx/scripts/helpers.py
+- `0. Check the tools` --references--> `set_notes()`  [INFERRED]
   skills/zero1code-pptx/SKILL.md → skills/zero1code-pptx/scripts/helpers.py
 - `0. Check the tools` --references--> `thin_borders()`  [INFERRED]
   skills/zero1code-xlsx/SKILL.md → skills/zero1code-xlsx/scripts/helpers.py
-- `0. Check the tools` --references--> `add_bar_chart()`  [INFERRED]
-  skills/zero1code-pptx/SKILL.md → skills/zero1code-pptx/scripts/helpers.py
+- `0. Check the tools first` --references--> `a4()`  [INFERRED]
+  skills/zero1code-docx/SKILL.md → skills/zero1code-docx/scripts/helpers.py
 
 ## Import Cycles
 - None detected.
@@ -407,8 +407,6 @@ Nodes (3): AGENTS.md — zero1code-skills, Git, Skill e comunicazione — NON NE
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `SkillTool` connect `SkillTool` to `subprocess`?**
-  _High betweenness centrality (0.004) - this node is a cross-community bridge._
 - **Should `zero1code-pptx/scripts/helpers.py` be split into smaller, more focused modules?**
   _Cohesion score 0.05323653962492438 - nodes in this community are weakly interconnected._
 - **Should `skill_tool.py` be split into smaller, more focused modules?**
@@ -421,3 +419,5 @@ _Questions this graph is uniquely positioned to answer:_
   _Cohesion score 0.041666666666666664 - nodes in this community are weakly interconnected._
 - **Should `Java Security Patterns` be split into smaller, more focused modules?**
   _Cohesion score 0.041666666666666664 - nodes in this community are weakly interconnected._
+- **Should `zero1code-docx/scripts/helpers.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.05893719806763285 - nodes in this community are weakly interconnected._
