@@ -6,6 +6,10 @@
 
 # Novità di zero1code
 
+## 1.6.3
+
+- **Modelli dei subagenti da ricontrollare**: alcuni modelli sono stati rinominati. Dalla selezione dei modelli per i subagenti abbiamo tolto quelli non più disponibili: controlla in Impostazioni → Subagenti e riseleziona i modelli che vuoi usare.
+
 ## 1.6.2
 
 - **Il tuo piano a colpo d'occhio**: sopra il tuo nome compare il piano attivo.
