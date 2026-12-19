@@ -98,7 +98,7 @@ Queste due voci del selettore non sono un modello fisso: scelgono da sole quale 
 
 - Il contesto di ogni modello è limitato: l'indicatore nella casella mostra quanto è pieno; cliccandolo trovi **Compatta ora** e cosa lo riempie («Prompt di sistema», «Definizioni degli strumenti», «Messaggi»).
 - «Compatta ora» riassume la parte più vecchia e libera spazio; è disponibile quando l'agente è fermo e la casella del messaggio è vuota.
-- Parte anche da sola vicino al limite: compaiono «Compattazione del contesto…» e «Contesto compattato», con «Vedi il riepilogo della compattazione».
+- Parte anche da sola quando il contesto supera la soglia scelta in Impostazioni → Modelli, «Soglia di compattazione automatica» (predefinita 50%, da 40% a 80%: più bassa consuma meno credito, più alta conserva più dettagli): compaiono «Compattazione del contesto…» e «Contesto compattato», con «Vedi il riepilogo della compattazione».
 
 ## Risparmiare crediti
 
@@ -107,7 +107,7 @@ Il credito dipende da lunghezza della conversazione, modello, ragionamento e lav
 - **Modello:** con il selettore (o `/model`) usa un modello economico e veloce per lavori semplici o ripetitivi (cercare, leggere, rinominare, eseguire test), uno più capace solo per le parti delicate.
 - **Solo skill e plugin che usi:** ogni skill attiva aggiunge a ogni richiesta nome e descrizione (nel pannello **Skill** spegni quelle inutili, anche se assegnate dall'azienda); i plugin che usano il modello consumano credito.
 - **Una sessione per argomento:** a ogni passaggio l'agente riceve tutta la conversazione, quindi più è lunga più ogni messaggio costa. Apri una **Nuova sessione** o «Dirama sessione» / «Dirama in una nuova conversazione».
-- **Contesto:** quando «NN% di contesto utilizzato» sale, usa **Compatta ora** (o `/compact`), per esempio a fine di un blocco di lavoro. L'app compatta comunque da sola vicino al limite.
+- **Contesto:** quando «NN% di contesto utilizzato» sale, usa **Compatta ora** (o `/compact`), per esempio a fine di un blocco di lavoro. L'app compatta comunque da sola alla soglia impostata in Impostazioni → Modelli; abbassarla fa risparmiare credito nelle conversazioni lunghe.
 - **Cache.** L'app indica al gateway a quale sessione appartiene ogni richiesta, così la parte già inviata si riusa a costo ridotto; vicino alla casella compare «Hit della cache NN%». In Impostazioni → Generali, «Prestazioni e utilizzo»: «Dettagliato» (predefinito) aggiunge a ogni risposta «Utilizzo …» con «Hit della cache», «Input non in cache», «Input in cache», «Scrittura in cache» e «Output»; «Compatto» lascia solo l'hit. Continua la stessa sessione e non spegnere il lavoro di squadra a metà conversazione. La prima richiesta dopo la ripresa di una sessione può non trovare la cache e costare di più: è normale.
 - **Squadra e subagenti solo per compiti complessi:** consumano più token; su un compito piccolo l'agente principale fa prima da solo (limiti: vedi «Subagenti»).
 - **File giusti e piano:** cita con **@** file e cartelle invece di lasciare che l'agente esplori tutto il progetto, indica il risultato atteso e come verificarlo; per modifiche grandi usa `/plan` (correggere un piano costa meno che rifare il lavoro).
@@ -172,7 +172,7 @@ Un subagente è un agente secondario che l'agente principale avvia per una parte
 
 - **Profondità massima di ricorsione** (predefinito 1): livelli di subagenti creabili. 0 li disattiva; 1 = solo l'agente principale li crea. Ogni livello in più moltiplica chiamate e credito.
 - **Limite di parallelismo dei subagenti** (predefinito 8): quanti lavorano insieme sotto lo stesso agente principale, a tutti i livelli; oltre il limite le nuove richieste vengono rifiutate.
-- **Scelta del modello**: con «Consenti agli agenti di scegliere i modelli per i subagenti» l'agente sceglie il modello di ogni subagente fra quelli che spunti (almeno uno); spento, usano il modello dell'agente principale. Vale per le nuove sessioni.
+- **Scelta del modello**: con «Consenti agli agenti di scegliere i modelli per i subagenti» l'agente sceglie il modello di ogni subagente fra quelli che spunti (almeno uno); spento, usano il modello dell'agente principale. Vale per le nuove sessioni. Se un modello viene rinominato, la selezione passa da sola al nuovo nome; i modelli che non esistono più vengono tolti all'aggiornamento dell'app (se non ne resta nessuno, la scelta si spegne e i subagenti usano il modello dell'agente principale).
 
 Come scegliere i modelli dei subagenti:
 
@@ -203,13 +203,14 @@ Come scegliere i modelli dei subagenti:
 
 ## Impostazioni
 
-- Si aprono da **Impostazioni** in fondo alla barra laterale. Tre sezioni: **Generali**, **Modelli** (solo consultazione: li gestisce il gateway) e **Preset di agente**.
+- Si aprono da **Impostazioni** in fondo alla barra laterale. Tre sezioni: **Generali**, **Modelli** (i modelli li gestisce il gateway; qui scegli la «Soglia di compattazione automatica») e **Preset di agente**.
 - In Generali: «Permessi» predefiniti, «Lingua» (italiano o inglese), «Aspetto» (Chiaro, Scuro, Sistema), «Dimensione del carattere» (con «Altre impostazioni dei caratteri» anche il tipo di carattere), «Dettagli del lavoro», compressione dei dettagli e «Risposte dopo la compressione» («Tutte le risposte» o «Solo la risposta finale»), «Mostra la vista di programmazione» (traiettoria e differenze del codice), «Scorciatoie da tastiera» («Modifica le scorciatoie»), «Apri i link della chat in», «Comportamento dell'invio durante l'esecuzione», «Canale di aggiornamento» (Stabile o Sviluppo), «Prestazioni e utilizzo» («Compatto» o «Dettagliato»), «Licenze di terze parti» («Mostra»/«Nascondi» l'elenco) e «Versione attuale» (copiabile).
 - Scorciatoie utili: Ctrl+, apre le Impostazioni, Ctrl+O aggiunge un'area di lavoro.
 
 ## Aggiornamenti
 
 - Con una versione nuova l'app la scarica e mostra **Aggiorna**, poi **Installa e riavvia**. Se il download non riesce dice il motivo (spazio su disco, permessi, file in uso).
+- Per controllare a mano: menu **Applicazione → Verifica aggiornamenti…**; se hai già l'ultima versione compare «Sei aggiornato!».
 - Al primo avvio dopo l'aggiornamento compare «Novità di zero1code» (stessa lista del riquadro «Novità» del pannello «Guida»).
 
 ## Disinstallazione

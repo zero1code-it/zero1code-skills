@@ -8,7 +8,10 @@
 
 ## 1.6.3
 
-- **Modelli dei subagenti da ricontrollare**: alcuni modelli sono stati rinominati. Dalla selezione dei modelli per i subagenti abbiamo tolto quelli non più disponibili: controlla in Impostazioni → Subagenti e riseleziona i modelli che vuoi usare.
+- Scegli quando auto-compattare la conversazione: in Impostazioni → Modelli trovi «Soglia di compattazione automatica». Di default la conversazione viene riassunta al 50% del contesto del modello: qualità delle risposte migliore e più veloci, meno credito consumato.
+- Fix nel plug-in subagenti
+- **Riepiloghi più sicuri**: il riassunto di una conversazione compattata viene trattato come informazione, non come istruzioni da eseguire.
+- Ulteriori fix e interventi di performance.
 
 ## 1.6.2
 
