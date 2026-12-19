@@ -1,7 +1,7 @@
 # Graph Report - zero1code-skills  (2026-12-19)
 
 ## Corpus Check
-- 89 files · ~125,076 words
+- 89 files · ~125,212 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 11 file(s) not represented in the graph (top: (none) 10, .0 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e79fd080`
+- Built from commit: `5a976d10`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -402,8 +402,6 @@ Nodes (3): AGENTS.md — zero1code-skills, Git, Skill e comunicazione — NON NE
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `run()` connect `PdfTests` to `subprocess`?**
-  _High betweenness centrality (0.004) - this node is a cross-community bridge._
 - **Should `zero1code-pptx/scripts/helpers.py` be split into smaller, more focused modules?**
   _Cohesion score 0.05323653962492438 - nodes in this community are weakly interconnected._
 - **Should `skill_tool.py` be split into smaller, more focused modules?**
@@ -416,3 +414,5 @@ _Questions this graph is uniquely positioned to answer:_
   _Cohesion score 0.041666666666666664 - nodes in this community are weakly interconnected._
 - **Should `Java Security Patterns` be split into smaller, more focused modules?**
   _Cohesion score 0.041666666666666664 - nodes in this community are weakly interconnected._
+- **Should `zero1code-docx/scripts/helpers.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.05735430157261795 - nodes in this community are weakly interconnected._
