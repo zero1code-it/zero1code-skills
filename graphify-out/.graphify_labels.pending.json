@@ -56,7 +56,7 @@
   "54": "Fogli Excel",
   "55": "SkillTool",
   "56": "Novità di zero1code",
-  "57": "zero1code-xlsx/scripts/describe.py",
+  "57": "track.py",
   "58": "shutil",
   "59": "test_xlsx.py",
   "60": "zero1code-skills",
@@ -76,13 +76,8 @@
   "74": "AGENTS.md — zero1code-skills",
   "75": "zero1code-guida/SKILL.md",
   "76": "CLAUDE.md",
-  "77": "zero1code-pptx/scripts/describe.py",
-  "78": "upstream.yml",
+  "77": "PDF files with pypdf, pdfplumber and reportlab (beta)",
+  "78": "check.yml",
   "79": "zero1code-docx/scripts/render.py",
-  "80": "Word documents (.docx) with python-docx (beta)",
-  "81": "argparse",
-  "82": "replace_text.py",
-  "83": "add_field",
-  "84": "add_table",
-  "85": "color"
+  "81": "argparse"
 }
