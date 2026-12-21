@@ -27,3 +27,4 @@ jobs:
       - run: node --test "scripts/*.test.mjs" # never test files that came with third-party skills
       - run: python -m unittest discover -s tests
       - run: node scripts/build-index.mjs --check
+      - run: node scripts/sign-index.mjs verify index.json keys/skills-index-public-key.pem # the signature must match the committed index.json

@@ -10,6 +10,10 @@
 # passes the bot pushes to main (fast-forward only: if main moved during the job the push is refused and nothing is
 # published). Anything blocked, or any failure, is reported in the issue "Skill di terzi da rivedere"; the issue is closed
 # when nothing is left to review.
+# Signing: the app accepts the catalog only with index.json.sig (Ed25519 signature of the exact bytes of index.json). When
+# index.json changes, the bot signs it with the private key stored in the GitHub secret SKILLS_INDEX_SIGNING_KEY (written to a
+# 0600 temporary file in RUNNER_TEMP, removed in an always() step), verifies it with keys/skills-index-public-key.pem and commits
+# index.json + index.json.sig together. Without the secret the job fails and nothing unsigned is pushed (see README).
 # Third-party content is never executed here: tests run only on scripts/*.test.mjs, and the token is not persisted in
 # .git/config. Note: main requires the status "check"; a push made with GITHUB_TOKEN does not trigger check.yml, so the push
 # step runs check.yml's same controls on the exact commit it publishes, reports the "check" run itself (Checks API, via a
@@ -48,6 +52,19 @@ jobs:
         run: node scripts/sync-skills.mjs --apply --out "$RUNNER_TEMP/report.md"
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - id: prepkey
+        name: Prepare signing key
+        if: steps.sync.outputs.changed != '0'
+        env:
+          SKILLS_INDEX_SIGNING_KEY: ${{ secrets.SKILLS_INDEX_SIGNING_KEY }}
+        run: |
+          if [ -z "$SKILLS_INDEX_SIGNING_KEY" ]; then
+            echo "::error::segreto SKILLS_INDEX_SIGNING_KEY mancante: senza firma l'app rifiuta il catalogo, quindi non pubblico un index.json non firmato. Impostalo (vedi README, «Firma del catalogo»)."
+            exit 1
+          fi
+          umask 077
+          printf '%s\n' "$SKILLS_INDEX_SIGNING_KEY" > "$RUNNER_TEMP/skills-index-signing.pem"
+          chmod 600 "$RUNNER_TEMP/skills-index-signing.pem"
       - id: verify
         if: steps.sync.outputs.changed != '0'
         continue-on-error: true # handled below: nothing is pushed unless this step succeeded
@@ -56,9 +73,13 @@ jobs:
           node scripts/build-index.mjs --check
           env -u GITHUB_TOKEN node --test "scripts/*.test.mjs"
           node scripts/sync-skills.mjs --verify
+          # sign the final index.json (no change to it after this point), then check the signature with the public key in the repo
+          ZERO1WORK_SKILLS_SIGNING_KEY="$RUNNER_TEMP/skills-index-signing.pem" node scripts/sign-index.mjs sign index.json
+          rm -f "$RUNNER_TEMP/skills-index-signing.pem"
+          node scripts/sign-index.mjs verify index.json keys/skills-index-public-key.pem
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A catalog.json index.json skills upstream-state.json
+          git add -A catalog.json index.json index.json.sig skills upstream-state.json
           { echo "chore(skills): weekly third-party update"; echo; sed -n '/^## Aggiornate/,/^## Bloccate/{/^- /p}' "$RUNNER_TEMP/report.md"; } > "$RUNNER_TEMP/msg.txt"
           git commit -q -F "$RUNNER_TEMP/msg.txt"
           # check what was committed, not the working tree: re-checkout every file from the commit
@@ -66,8 +87,12 @@ jobs:
           test -z "$(git status --porcelain)"
           node scripts/build-index.mjs --check
           node scripts/sync-skills.mjs --verify
+          node scripts/sign-index.mjs verify index.json keys/skills-index-public-key.pem
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - name: Remove signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/skills-index-signing.pem"
       - name: Keep only the observations if a check failed
         if: steps.sync.outputs.changed != '0' && steps.verify.outcome == 'failure'
         run: |
@@ -106,6 +131,7 @@ jobs:
           env -u GITHUB_TOKEN node --test "scripts/*.test.mjs"
           env -u GITHUB_TOKEN python -m unittest discover -s tests
           node scripts/build-index.mjs --check
+          node scripts/sign-index.mjs verify index.json keys/skills-index-public-key.pem
           auth=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)
           echo "::add-mask::$auth"
           gpush() { git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $auth" push "$@"; }
@@ -123,6 +149,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
           SYNC: ${{ steps.sync.outcome }}
           BLOCKED: ${{ steps.sync.outputs.blocked }}
+          KEYSTEP: ${{ steps.prepkey.outcome }}
           VERIFY: ${{ steps.verify.outcome }}
           PUSH: ${{ steps.push.outcome }}
         run: |
@@ -130,6 +157,7 @@ jobs:
           [ -f "$report" ] || echo "Nessun report prodotto." > "$report"
           problem=""
           if [ "$SYNC" != "success" ]; then problem="Lo script di aggiornamento è fallito: nessuna skill è stata aggiornata."
+          elif [ "$KEYSTEP" = "failure" ]; then problem="Segreto SKILLS_INDEX_SIGNING_KEY mancante: nessuna skill è stata aggiornata, perché senza firma l'app rifiuterebbe il catalogo (vedi README, «Firma del catalogo»)."
           elif [ "$VERIFY" = "failure" ]; then problem="Un controllo è fallito dopo l'aggiornamento automatico: nessuna skill è stata aggiornata (le osservazioni restano registrate)."
           elif [ "$PUSH" = "failure" ]; then problem="Pubblicazione su main rifiutata (main cambiato durante il job?): non è stato pubblicato nulla, rilancia il workflow."
           fi
