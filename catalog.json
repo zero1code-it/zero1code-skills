@@ -96,7 +96,7 @@
     },
     {
       "repo": "mattpocock/skills",
-      "ref": "5beb35b040e3de97e54fa9e386d7e42d15c295c2",
+      "ref": "9169c92c5e536f285f006f878095963b4afc675e",
       "license": "MIT",
       "licenseFiles": [
         "LICENSE"
@@ -133,7 +133,7 @@
     },
     {
       "repo": "Graphify-Labs/graphify",
-      "ref": "d249de367088771edfe9acbc9613583899cafc89",
+      "ref": "b2d70c5cfb1c125f26d323da933844a23802487d",
       "license": "Apache-2.0",
       "licenseFiles": [
         "LICENSE",
