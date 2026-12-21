@@ -142,10 +142,10 @@ Altre situazioni:
 
 ## Generazione di immagini
 
-- Se il tuo piano include un modello per le immagini, puoi chiedere all'assistente di creare un'immagine («Crea un'immagine di…»). Se non è nel piano, la funzione non c'è.
+- Se l'amministratore ti ha abilitato la generazione di immagini, puoi chiedere all'assistente di crearne una («Crea un'immagine di…»). Se non è abilitata per te, la funzione non compare: chiedi all'amministratore.
 - Prima di partire compare un avviso sul consumo: «Genero un’immagine: se premi Ferma la richiesta si annulla, ma una generazione già avviata viene addebitata lo stesso.»
 - Al massimo 3 generazioni per richiesta. L'assistente non ritenta da solo dopo un errore: ti chiede se vuoi riprovare. Può richiedere un paio di minuti.
-- L'immagine compare nella chat con **Apri**, **Copia** (negli appunti) e **Mostra nella cartella**. Si salva nella sottocartella «Risultati» della cartella della libreria. Se non ti piace, **Annulla** la manda nel Cestino.
+- L'immagine compare nella chat con **Apri**, **Copia** (negli appunti) e **Mostra nella cartella**. Si salva nella sottocartella «Risultati» della cartella della libreria. Se non ti piace, **Annulla** la manda nel Cestino. Il formato dipende dal modello (di solito WebP).
 - L'assistente non vede l'immagine generata: ne conosce solo nome, misure e formato.
 - Nei programmi Office l'immagine compare nella chat con **Scarica**; in Word e PowerPoint, se lo chiedi, può essere inserita nel documento («Inserisci nel documento»).
 

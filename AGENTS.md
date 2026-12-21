@@ -14,3 +14,7 @@ Catalogo pubblico delle skill letto dall'app desktop di zero1code. Ogni modifica
 
 - Commit, push e ogni altra operazione Git solo su richiesta esplicita dell'utente, una volta per ciascuna.
 - Mai segreti (chiavi, `.env`, password) nel codice, nei log o nei commit.
+
+## Firma del catalogo
+
+- Dopo OGNI modifica a index.json (anche con build-index) va rigenerata la firma: `$env:ZERO1WORK_SKILLS_SIGNING_KEY='C:\Users\Marco\.zero1work-skills-signing\skills-index-signing-private.pem'; node scripts/sign-index.mjs`, poi si committa index.json.sig insieme a index.json. Si passa solo il percorso della chiave: mai aprirla, leggerla o copiarla. Senza firma valida zero1work rifiuta il catalogo e il check CI fallisce.
