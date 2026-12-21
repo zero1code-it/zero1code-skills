@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "index.json": {
-    "mtime": 1797866400.556966,
-    "seen": 1797867588.6757946,
-    "ast_hash": "539815498c8d17128736038f5bf9bd02",
+    "mtime": 1797875783.1906455,
+    "seen": 1797875817.6519625,
+    "ast_hash": "8a0d5f8ad99c33c1790056dc9aca7401",
     "semantic_hash": ""
   },
   "scripts/build-index.mjs": {
@@ -288,15 +288,15 @@
     "semantic_hash": ""
   },
   "skills/zero1code-guida/guida.md": {
-    "mtime": 1797645327.27224,
-    "seen": 1797645360.5725963,
-    "ast_hash": "626e7bf3973df1fd67e4c461bd8d2be5",
+    "mtime": 1797875712.478831,
+    "seen": 1797875817.6520224,
+    "ast_hash": "1436a2fe157a6009df5a24fc6752dc71",
     "semantic_hash": ""
   },
   "skills/zero1code-guida/novita.md": {
-    "mtime": 1797864452.8604543,
-    "seen": 1797864459.1403317,
-    "ast_hash": "82be99ff6e81ebbb051e819e442eea28",
+    "mtime": 1797875486.8538158,
+    "seen": 1797875817.6520236,
+    "ast_hash": "c5106d708d6f5ad0e5799e4d06c190b5",
     "semantic_hash": ""
   },
   "skills/zero1code-pdf/SKILL.md": {

@@ -45,7 +45,7 @@
   "43": "Cross-Site Request Forgery (CSRF) Prevention Reference",
   "44": "sync-skills.test.mjs",
   "45": "Injection Prevention Reference",
-  "46": "track.py",
+  "46": "zero1code-docx/scripts/describe.py",
   "47": "build-index.mjs",
   "48": "updates",
   "49": "sign-index.mjs",
@@ -76,6 +76,13 @@
   "74": "AGENTS.md — zero1code-skills",
   "75": "zero1code-guida/SKILL.md",
   "76": "CLAUDE.md",
+  "77": "zero1code-pptx/scripts/describe.py",
   "78": "upstream.yml",
-  "79": "argparse"
+  "79": "zero1code-docx/scripts/render.py",
+  "80": "Word documents (.docx) with python-docx (beta)",
+  "81": "argparse",
+  "82": "replace_text.py",
+  "83": "add_field",
+  "84": "add_table",
+  "85": "color"
 }
