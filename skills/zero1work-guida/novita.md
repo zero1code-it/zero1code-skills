@@ -1,0 +1,43 @@
+---
+# Una sezione «## <versione>» per ogni versione pubblicata sul portale (la versione dell'app, es. 0.14.1),
+# la più recente in alto; punti brevi, in italiano semplice, solo cose che l'utente nota.
+# publish-zero1work.ps1 prende le note del portale da qui e si ferma se manca la sezione della versione che si pubblica.
+---
+
+# Novità di zero1work
+
+## 0.14.1
+
+- Il catalogo delle skill è ora firmato e verificato: le skill che installi arrivano da una fonte controllata.
+- Nuova skill «zero1work-guida»: puoi chiedere all'assistente come si usa zero1work.
+
+## 0.14.0
+
+- Nuovi formati letti: .doc, .xls, .xlsm, .rtf, OpenDocument (.odt, .ods, .odp) e file firmati .p7m.
+- Il pannello in PowerPoint può creare presentazioni da un documento, cambiare tema e layout, aggiungere note e immagini.
+- Nel pannello di Word ed Excel puoi allegare file; prima delle modifiche grandi vedi un'anteprima e puoi annullare anche dopo aver riaperto il pannello.
+- Avvisi per la posta nuova, con filtri per i messaggi non letti e contrassegnati.
+- Riassunto dei documenti lunghi, con riferimenti di pagina.
+- Generazione di immagini dalla chat.
+- Abbinamento del pannello Office all'app con un codice, per accedere senza passare dal browser.
+- Il pannello e l'app usano i certificati di Windows e gestiscono meglio le operazioni lente.
+
+## 0.13.0
+
+- Cartelle delle librerie più chiare: file disponibili solo online e formati non supportati spiegati per cartella, con il motivo dei file non letti e cosa fare.
+- Errori distinti per cartella sparita, disco o rete non raggiungibili e permessi negati.
+- Puoi modificare l'ultima domanda e cercare nel testo delle chat.
+- Apri il documento alla pagina citata dalla risposta.
+- Impostazioni › Informazioni: «Controlla aggiornamenti» mostra l'esito.
+- Scorciatoie da tastiera: Ctrl+N, Ctrl+K, Esc, Ctrl+Maiusc+C.
+- Riprova su impostazioni e catalogo delle skill; i programmi Office trovati si ricontrollano con «Controlla di nuovo».
+- Allegati: i limiti si controllano prima dell'invio.
+
+## 0.12.0
+
+- Più semplice rigenerare e riprovare una risposta, senza domande doppie.
+- Puoi rinominare ed eliminare le chat dalla barra laterale.
+- Se il motore dell'app si ferma compare un avviso con «Riprova» e «Copia diagnostica»; l'invio resta bloccato finché non è pronto.
+- Conferma prima di «Elimina cronologia» ed «Esci».
+- Le Impostazioni mostrano se il pannello Office è installato.
+- Nel pannello: avvisi più chiari se Office non è supportato, errori di rete in italiano con «Riprova» e «Ferma» che interrompe subito il lavoro.
