@@ -18,15 +18,15 @@
     "semantic_hash": ""
   },
   "catalog.json": {
-    "mtime": 1797864452.877747,
-    "seen": 1797864459.1402528,
-    "ast_hash": "0cf191f870f175e9563dea396ef283a3",
+    "mtime": 1797866382.8477008,
+    "seen": 1797867588.6757915,
+    "ast_hash": "925522d776b3a9b09a9be9fdeae8c7e1",
     "semantic_hash": ""
   },
   "index.json": {
-    "mtime": 1797864452.9208167,
-    "seen": 1797864459.1402547,
-    "ast_hash": "08796d969f47e30d19d663f490c2d389",
+    "mtime": 1797866400.556966,
+    "seen": 1797867588.6757946,
+    "ast_hash": "539815498c8d17128736038f5bf9bd02",
     "semantic_hash": ""
   },
   "scripts/build-index.mjs": {
@@ -549,6 +549,24 @@
     "mtime": 1797864453.0387506,
     "seen": 1797864459.1402688,
     "ast_hash": "528b9f4369bdd699c5b3a64a0ada423c",
+    "semantic_hash": ""
+  },
+  "skills/zero1work-guida/SKILL.md": {
+    "mtime": 1797866369.2670875,
+    "seen": 1797867588.675922,
+    "ast_hash": "d0374f435fa2feacbcc5e4543eee16f6",
+    "semantic_hash": ""
+  },
+  "skills/zero1work-guida/guida.md": {
+    "mtime": 1797866354.7513194,
+    "seen": 1797867588.675923,
+    "ast_hash": "98d9c3fe4fd9b5e585236afb6526901a",
+    "semantic_hash": ""
+  },
+  "skills/zero1work-guida/novita.md": {
+    "mtime": 1797866377.8929293,
+    "seen": 1797867588.6759243,
+    "ast_hash": "dbe3548ba970424e2a1b4b28c5f40af5",
     "semantic_hash": ""
   }
 }
