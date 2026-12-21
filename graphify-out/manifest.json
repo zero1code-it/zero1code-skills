@@ -6,27 +6,27 @@
     "semantic_hash": ""
   },
   ".github/workflows/check.yml": {
-    "mtime": 1797855558.594231,
-    "seen": 1797860120.9827542,
+    "mtime": 1797864453.0371678,
+    "seen": 1797864459.140245,
     "ast_hash": "8fba4ffbeaeec0ca87b1fa405357b003",
     "semantic_hash": ""
   },
   ".github/workflows/upstream.yml": {
-    "mtime": 1797855558.594231,
-    "seen": 1797860120.9827578,
+    "mtime": 1797864453.0376961,
+    "seen": 1797864459.14025,
     "ast_hash": "2c48c1212dd27f20823b1f129e3c25d3",
     "semantic_hash": ""
   },
   "catalog.json": {
-    "mtime": 1796816022.380694,
-    "seen": 1797297596.8802848,
-    "ast_hash": "bb71d3fbcca64fb009437ca84bb8ce04",
+    "mtime": 1797864452.877747,
+    "seen": 1797864459.1402528,
+    "ast_hash": "0cf191f870f175e9563dea396ef283a3",
     "semantic_hash": ""
   },
   "index.json": {
-    "mtime": 1797645644.5273676,
-    "seen": 1797645658.5708854,
-    "ast_hash": "e581dc4b2f78289d312fc1aa84745afc",
+    "mtime": 1797864452.9208167,
+    "seen": 1797864459.1402547,
+    "ast_hash": "08796d969f47e30d19d663f490c2d389",
     "semantic_hash": ""
   },
   "scripts/build-index.mjs": {
@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "upstream-state.json": {
-    "mtime": 1797299838.7362933,
-    "seen": 1797299845.4062572,
-    "ast_hash": "e1128711d24972594d02ef3aa8be6f35",
+    "mtime": 1797864452.9228218,
+    "seen": 1797864459.1403077,
+    "ast_hash": "43aae7b62362e25ec64083cb012b53e3",
     "semantic_hash": ""
   },
   ".github/requirements.txt": {
@@ -294,8 +294,8 @@
     "semantic_hash": ""
   },
   "skills/zero1code-guida/novita.md": {
-    "mtime": 1797645637.2739265,
-    "seen": 1797645658.5709803,
+    "mtime": 1797864452.8604543,
+    "seen": 1797864459.1403317,
     "ast_hash": "82be99ff6e81ebbb051e819e442eea28",
     "semantic_hash": ""
   },
@@ -540,14 +540,14 @@
     "semantic_hash": ""
   },
   "scripts/sign-index.mjs": {
-    "mtime": 1797855525.037446,
-    "seen": 1797860120.9827712,
+    "mtime": 1797864453.0382268,
+    "seen": 1797864459.140267,
     "ast_hash": "eab64c9d3679115a129eb1bafed251f9",
     "semantic_hash": ""
   },
   "scripts/sign-index.test.mjs": {
-    "mtime": 1797855525.0706687,
-    "seen": 1797860120.9827728,
+    "mtime": 1797864453.0387506,
+    "seen": 1797864459.1402688,
     "ast_hash": "528b9f4369bdd699c5b3a64a0ada423c",
     "semantic_hash": ""
   }
