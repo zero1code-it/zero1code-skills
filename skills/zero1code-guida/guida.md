@@ -201,6 +201,16 @@ Come scegliere i modelli dei subagenti:
 
 - L'agente cerca sul web e legge pagine da solo («Ricerca sul web», «Visita di pagine web»): non c'è niente da attivare.
 
+## Generare immagini
+
+- Chiedi un'immagine in chat descrivendola a parole: soggetto, stile, colori, uso («un logo minimal per il portale CRM, blu e bianco, sfondo trasparente»). Più la descrizione è precisa, meno tentativi servono.
+- Puoi indicare il formato (quadrato, orizzontale, verticale) e quante varianti vuoi: l'agente usa solo le misure e il numero massimo che il modello permette.
+- Le immagini vengono salvate nella cartella `assets` dell'area di lavoro, con nomi tipo `immagine-20261221-182546-1.webp`; in chat compare l'anteprima e con un clic la apri a tutto schermo.
+- I file restano lì finché non li cancelli tu: non c'è pulizia automatica. Se lavori nell'area predefinita, la cartella è `Documenti\zero1code\default-workspace\assets`; se Documenti è sincronizzato con OneDrive, le immagini occupano spazio anche lì.
+- Lo strumento compare solo se il tuo piano include un modello per immagini, e non è disponibile nella chat Guida né nelle sessioni in sola lettura.
+- Ogni immagine consuma credito: il saldo si aggiorna entro qualche minuto.
+- Se la richiesta viene rifiutata dalle regole sui contenuti, riformulala: l'agente ti mostra il motivo.
+
 ## Impostazioni
 
 - Si aprono da **Impostazioni** in fondo alla barra laterale. Tre sezioni: **Generali**, **Modelli** (i modelli li gestisce il gateway; qui scegli la «Soglia di compattazione automatica») e **Preset di agente**.

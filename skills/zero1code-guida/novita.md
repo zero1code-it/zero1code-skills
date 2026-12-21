@@ -6,6 +6,11 @@
 
 # Novità di zero1code
 
+## 1.7.0
+
+- **Genera immagini**: chiedi in chat un'immagine descrivendola a parole («crea un logo minimal per il portale CRM», «un'illustrazione per la homepage»). L'agente la genera e la salva nella cartella `assets` del progetto; in chat vedi l'anteprima e la apri a tutto schermo con un clic. Disponibile se il tuo piano include un modello per immagini; ogni immagine consuma credito.
+- **Fix e interventi di performance**.
+
 ## 1.6.3
 
 - Scegli quando auto-compattare la conversazione: in Impostazioni → Modelli trovi «Soglia di compattazione automatica». Di default la conversazione viene riassunta al 50% del contesto del modello: qualità delle risposte migliore e più veloci, meno credito consumato.
