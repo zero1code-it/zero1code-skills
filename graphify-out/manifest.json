@@ -6,15 +6,15 @@
     "semantic_hash": ""
   },
   ".github/workflows/check.yml": {
-    "mtime": 1796250666.7166252,
-    "seen": 1797297596.8802793,
-    "ast_hash": "36c06afc6a21f4ee477f0a5bf368a987",
+    "mtime": 1797855558.594231,
+    "seen": 1797860120.9827542,
+    "ast_hash": "8fba4ffbeaeec0ca87b1fa405357b003",
     "semantic_hash": ""
   },
   ".github/workflows/upstream.yml": {
-    "mtime": 1796763758.4978726,
-    "seen": 1797297596.880283,
-    "ast_hash": "c59daf37b0a71922974fff2d5e9c6751",
+    "mtime": 1797855558.594231,
+    "seen": 1797860120.9827578,
+    "ast_hash": "2c48c1212dd27f20823b1f129e3c25d3",
     "semantic_hash": ""
   },
   "catalog.json": {
@@ -222,8 +222,8 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796816022.380694,
-    "seen": 1797297596.8803215,
+    "mtime": 1797855568.9192708,
+    "seen": 1797860120.982808,
     "ast_hash": "7480d9e2ce55e55b37dbfd2a4dab4c44",
     "semantic_hash": ""
   },
@@ -537,6 +537,18 @@
     "mtime": 1796816075.588712,
     "seen": 1797297596.880378,
     "ast_hash": "afa5a912af55ead1175c440320de1a9f",
+    "semantic_hash": ""
+  },
+  "scripts/sign-index.mjs": {
+    "mtime": 1797855525.037446,
+    "seen": 1797860120.9827712,
+    "ast_hash": "eab64c9d3679115a129eb1bafed251f9",
+    "semantic_hash": ""
+  },
+  "scripts/sign-index.test.mjs": {
+    "mtime": 1797855525.0706687,
+    "seen": 1797860120.9827728,
+    "ast_hash": "528b9f4369bdd699c5b3a64a0ada423c",
     "semantic_hash": ""
   }
 }

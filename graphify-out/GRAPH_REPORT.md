@@ -1,17 +1,17 @@
-# Graph Report - zero1code-skills  (2026-12-19)
+# Graph Report - zero1code-skills  (2026-12-21)
 
 ## Corpus Check
-- 89 files · ~125,212 words
+- 91 files · ~126,193 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 11 file(s) not represented in the graph (top: (none) 10, .0 1)
+- Unclassified: 12 file(s) not represented in the graph (top: (none) 10, .sig 1, .0 1)
 
 ## Summary
-- 1808 nodes · 2249 edges · 75 communities (69 shown, 6 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 59 edges (avg confidence: 0.89)
+- 1828 nodes · 2291 edges · 80 communities (74 shown, 6 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 61 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5a976d10`
+- Built from commit: `890e5573`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -65,7 +65,7 @@
 - track.py
 - build-index.mjs
 - updates
-- build-index.test.mjs
+- sign-index.mjs
 - test_docx.py
 - test_pptx.py
 - PdfTests
@@ -79,50 +79,55 @@
 - zero1code-skills
 - Documenti Word
 - Formule robuste
-- sys
+- shutil
+- argparse
 - Creating a skill
 - subprocess
 - Process
 - Scrittura professionale in italiano
 - Revisione e controllo finale
+- zero1code-pptx/scripts/describe.py
 - Pulizia e analisi dei dati
 - Italian cases: signatures, PEC, invoices
 - Grafici e spiegazione dei risultati
 - AGENTS.md — zero1code-skills
 - zero1code-guida/SKILL.md
+- PowerPoint decks with python-pptx (beta)
+- upstream.yml
+- sys
 
 ## God Nodes (most connected - your core abstractions)
-1. `C# / .NET Security Patterns` - 21 edges
-2. `C# / .NET Security Patterns` - 21 edges
-3. `Java Security Patterns` - 20 edges
-4. `Java Security Patterns` - 20 edges
-5. `build()` - 19 edges
-6. `Go Security Patterns` - 19 edges
-7. `Go Security Patterns` - 19 edges
-8. `PHP Security Patterns` - 18 edges
-9. `PHP Security Patterns` - 18 edges
-10. `secret()` - 17 edges
+1. `build()` - 19 edges
+2. `secret()` - 17 edges
+3. `open_pdf()` - 15 edges
+4. `SkillTool` - 13 edges
+5. `save()` - 13 edges
+6. `PdfTests` - 11 edges
+7. `die()` - 11 edges
+8. `env` - 10 edges
+9. `planUpdates()` - 10 edges
+10. `steps` - 9 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Aggiungere un riferimento a una skill di terzi` --references--> `hasScripts()`  [INFERRED]
   README.md → scripts/build-index.mjs
+- `0. Check the tools` --references--> `add_bar_chart()`  [INFERRED]
+  skills/zero1code-pptx/SKILL.md → skills/zero1code-pptx/scripts/helpers.py
+- `0. Check the tools` --references--> `add_picture_fit()`  [INFERRED]
+  skills/zero1code-pptx/SKILL.md → skills/zero1code-pptx/scripts/helpers.py
 - `0. Check the tools` --references--> `set_notes()`  [INFERRED]
   skills/zero1code-pptx/SKILL.md → skills/zero1code-pptx/scripts/helpers.py
 - `0. Check the tools` --references--> `set_title()`  [INFERRED]
-  skills/zero1code-pptx/SKILL.md → skills/zero1code-pptx/scripts/helpers.py
-- `0. Check the tools` --references--> `thin_borders()`  [INFERRED]
-  skills/zero1code-xlsx/SKILL.md → skills/zero1code-xlsx/scripts/helpers.py
-- `0. Check the tools` --references--> `add_bar_chart()`  [INFERRED]
   skills/zero1code-pptx/SKILL.md → skills/zero1code-pptx/scripts/helpers.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (75 total, 6 thin omitted)
+## Communities (80 total, 6 thin omitted)
 
 ### Community 0 - "zero1code-pptx/scripts/helpers.py"
-Cohesion: 0.05
-Nodes (31): check(), describe(), estimated_overflow(), has_alt(), inches(), main(), text_of(), walk() (+23 more)
+Cohesion: 0.10
+Nodes (11): add_bullets(), add_table(), add_textbox(), delete_slide(), duplicate_slide(), estimate_font_size(), move_slide(), new_deck() (+3 more)
 
 ### Community 1 - "skill_tool.py"
 Cohesion: 0.06
@@ -157,8 +162,8 @@ Cohesion: 0.04
 Nodes (44): ABAP Command Injection (Dynamic Code Generation), ABAP Security Patterns, Authorization check without effect, Back Doors and Obscured Code, Check Context, Check Context, Check Context, Check Context (+36 more)
 
 ### Community 9 - "steps"
-Cohesion: 0.05
-Nodes (39): concurrency, cancel-in-progress, group, BLOCKED, GH_REPO, GH_TOKEN, GITHUB_TOKEN, PUSH (+31 more)
+Cohesion: 0.06
+Nodes (32): BLOCKED, GH_REPO, GH_TOKEN, GITHUB_TOKEN, KEYSTEP, PUSH, SKILLS_INDEX_SIGNING_KEY, SYNC (+24 more)
 
 ### Community 10 - "pdftool.py"
 Cohesion: 0.18
@@ -281,8 +286,8 @@ Cohesion: 0.08
 Nodes (24): 1. Race Conditions, 2. Workflow Bypass, 3. Numeric Manipulation, 4. Price/Discount Manipulation, 5. Inventory/Resource Exhaustion, 6. Time-Based Attacks, 7. Parameter Tampering, Business Logic Security Reference (+16 more)
 
 ### Community 40 - "argparse"
-Cohesion: 0.22
-Nodes (7): check(), describe(), heading_level(), main(), main(), sniff(), signatures()
+Cohesion: 0.36
+Nodes (3): main(), sniff(), signatures()
 
 ### Community 41 - "Security Review Skill"
 Cohesion: 0.08
@@ -305,23 +310,23 @@ Cohesion: 0.10
 Nodes (20): Dangerous Characters, Injection Prevention Reference, Key Grep Patterns for Detection, Language-Specific Dangerous Functions, LDAP Injection, MongoDB Injection Patterns, NoSQL Injection, ORM Safety Considerations (+12 more)
 
 ### Community 46 - "track.py"
-Cohesion: 0.15
+Cohesion: 0.16
 Nodes (5): main(), run_text(), set_text(), split_run(), Tracker
 
 ### Community 47 - "build-index.mjs"
-Cohesion: 0.20
-Nodes (16): byName(), check(), cmp(), copyErrors(), external(), frontmatter(), hasScripts(), hosted() (+8 more)
+Cohesion: 0.15
+Nodes (19): byName(), check(), cmp(), copyErrors(), external(), frontmatter(), hasScripts(), hosted() (+11 more)
 
 ### Community 48 - "updates"
 Cohesion: 0.12
 Nodes (15): patterns, patterns, prefix, default-days, actions, ci-python, interval, updates (+7 more)
 
-### Community 49 - "build-index.test.mjs"
-Cohesion: 0.16
-Nodes (5): catalog, files, REF, catalog, root
+### Community 49 - "sign-index.mjs"
+Cohesion: 0.18
+Nodes (15): checkIndex(), DEFAULT_INDEX, DEFAULT_PUBLIC, die(), ENV_KEY, fingerprint(), insideGitRepo(), pubKey() (+7 more)
 
 ### Community 50 - "test_docx.py"
-Cohesion: 0.27
+Cohesion: 0.23
 Nodes (4): add_field(), DocxScripts, run(), texts()
 
 ### Community 52 - "PdfTests"
@@ -329,8 +334,8 @@ Cohesion: 0.22
 Nodes (3): PdfTests, run(), sample()
 
 ### Community 53 - "check-upstream.mjs"
-Cohesion: 0.23
-Nodes (10): baseOf(), compareSource(), enc(), githubApi(), parentOf(), report(), short(), NEW (+2 more)
+Cohesion: 0.14
+Nodes (12): baseOf(), compareSource(), enc(), githubApi(), parentOf(), report(), short(), NEW (+4 more)
 
 ### Community 54 - "Fogli Excel"
 Cohesion: 0.15
@@ -360,9 +365,13 @@ Nodes (10): 1. Prima di scrivere, 2. Struttura, 3. Elenchi e tabelle, 4. Tono e 
 Cohesion: 0.20
 Nodes (9): Casi limite, Formule robuste, Funzioni utili, Funzioni vietate (mai scriverle), Niente costanti magiche, Ricerche, Riferimenti, Tabella degli errori (+1 more)
 
-### Community 63 - "sys"
-Cohesion: 0.25
-Nodes (10): find_soffice(), main(), montage(), to_pdf(), to_pngs(), find_soffice(), main(), montage() (+2 more)
+### Community 63 - "shutil"
+Cohesion: 0.44
+Nodes (5): find_soffice(), main(), montage(), to_pdf(), to_pngs()
+
+### Community 64 - "argparse"
+Cohesion: 0.20
+Nodes (7): check(), describe(), heading_level(), main(), main(), paragraphs(), replace_in_paragraph()
 
 ### Community 65 - "Creating a skill"
 Cohesion: 0.22
@@ -380,6 +389,10 @@ Nodes (7): Documenti tipici, Forme tipiche da controllare, Frasi, Registro e ton
 Cohesion: 0.29
 Nodes (6): Checklist finale, Modifiche minime, Revisione e controllo finale, Revisioni tracciate, Riepilogo per chi legge una versione nuova, Tipi di revisione (chiedi o deduci quale)
 
+### Community 70 - "zero1code-pptx/scripts/describe.py"
+Cohesion: 0.32
+Nodes (8): check(), describe(), estimated_overflow(), has_alt(), inches(), main(), text_of(), walk()
+
 ### Community 71 - "Pulizia e analisi dei dati"
 Cohesion: 0.33
 Nodes (5): Analisi, Ispezione iniziale, Modelli tipici, Pulizia (colonne di appoggio o copia del foglio), Pulizia e analisi dei dati
@@ -396,16 +409,30 @@ Nodes (4): Grafici e spiegazione dei risultati, Preparazione, Quale grafico, Spi
 Cohesion: 0.50
 Nodes (3): AGENTS.md — zero1code-skills, Git, Skill e comunicazione — NON NEGOZIABILE
 
+### Community 77 - "PowerPoint decks with python-pptx (beta)"
+Cohesion: 0.17
+Nodes (9): add_bar_chart(), add_picture_fit(), 1. Plan before you build, 2. Build with a template or the default, 3. Fill a template, 4. Edit an existing deck, 5. Verify before handing over, Known limits (+1 more)
+
+### Community 78 - "upstream.yml"
+Cohesion: 0.20
+Nodes (9): concurrency, cancel-in-progress, group, name, on, schedule, workflow_dispatch, permissions (+1 more)
+
+### Community 79 - "sys"
+Cohesion: 0.44
+Nodes (5): find_soffice(), main(), montage(), to_pdf(), to_pngs()
+
 ## Knowledge Gaps
 - **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
+- **Why does `jobs` connect `steps` to `upstream.yml`?**
+  _High betweenness centrality (0.004) - this node is a cross-community bridge._
 - **Should `zero1code-pptx/scripts/helpers.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.05323653962492438 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.10256410256410256 - nodes in this community are weakly interconnected._
 - **Should `skill_tool.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.061581920903954805 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06312098188194039 - nodes in this community are weakly interconnected._
 - **Should `C# / .NET Security Patterns` be split into smaller, more focused modules?**
   _Cohesion score 0.04081632653061224 - nodes in this community are weakly interconnected._
 - **Should `C# / .NET Security Patterns` be split into smaller, more focused modules?**
@@ -414,5 +441,3 @@ _Questions this graph is uniquely positioned to answer:_
   _Cohesion score 0.041666666666666664 - nodes in this community are weakly interconnected._
 - **Should `Java Security Patterns` be split into smaller, more focused modules?**
   _Cohesion score 0.041666666666666664 - nodes in this community are weakly interconnected._
-- **Should `zero1code-docx/scripts/helpers.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.05735430157261795 - nodes in this community are weakly interconnected._
