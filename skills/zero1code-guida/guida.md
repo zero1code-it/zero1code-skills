@@ -9,7 +9,7 @@ zero1code è l'assistente di programmazione aziendale: un agente che legge e mod
 
 Supporto: **supporto@zero1code.it**
 
-Le novità di ogni versione sono nel riquadro «Novità» del pannello «Guida».
+Le novità compaiono dopo ogni aggiornamento; questa guida è sempre aggiornata alla versione corrente.
 
 ## Accesso, account e credito
 
@@ -200,6 +200,8 @@ Come scegliere i modelli dei subagenti:
 ## Ricerca sul web
 
 - L'agente cerca sul web e legge pagine da solo («Ricerca sul web», «Visita di pagine web»): non c'è niente da attivare.
+- La ricerca parte dal tuo PC e interroga più fonti insieme: motori generali e siti per sviluppatori (documentazione, Stack Overflow, GitHub, registri dei pacchetti).
+- Se i motori generali non rispondono, l'agente ne tiene conto: riprova dopo qualche minuto o dagli l'indirizzo della pagina da leggere.
 
 ## Generare immagini
 
@@ -221,7 +223,7 @@ Come scegliere i modelli dei subagenti:
 
 - Con una versione nuova l'app la scarica e mostra **Aggiorna**, poi **Installa e riavvia**. Se il download non riesce dice il motivo (spazio su disco, permessi, file in uso).
 - Per controllare a mano: menu **Applicazione → Verifica aggiornamenti…**; se hai già l'ultima versione compare «Sei aggiornato!».
-- Al primo avvio dopo l'aggiornamento compare «Novità di zero1code» (stessa lista del riquadro «Novità» del pannello «Guida»).
+- Al primo avvio dopo l'aggiornamento compare «Novità di zero1code», con le novità di tutte le versioni uscite dall'ultima che hai usato.
 
 ## Disinstallazione
 
