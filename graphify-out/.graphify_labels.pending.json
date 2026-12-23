@@ -45,7 +45,7 @@
   "43": "Cross-Site Request Forgery (CSRF) Prevention Reference",
   "44": "sync-skills.test.mjs",
   "45": "Injection Prevention Reference",
-  "46": "argparse",
+  "46": "zero1code-docx/scripts/describe.py",
   "47": "build-index.mjs",
   "48": "updates",
   "49": "sign-index.mjs",
@@ -56,7 +56,7 @@
   "54": "Fogli Excel",
   "55": "SkillTool",
   "56": "Novità di zero1code",
-  "57": "track.py",
+  "57": "replace_text.py",
   "58": "shutil",
   "59": "test_xlsx.py",
   "60": "zero1code-skills",
@@ -65,7 +65,7 @@
   "63": "shutil",
   "64": "Novità di zero1work",
   "65": "Creating a skill",
-  "66": "test_pdf.py",
+  "66": "subprocess",
   "67": "Process",
   "68": "Scrittura professionale in italiano",
   "69": "Revisione e controllo finale",
@@ -77,10 +77,7 @@
   "75": "zero1code-guida/SKILL.md",
   "76": "CLAUDE.md",
   "77": "PDF files with pypdf, pdfplumber and reportlab (beta)",
-  "78": "Tracker",
   "79": "zero1code-docx/scripts/render.py",
   "80": "check-upstream.mjs",
-  "81": "argparse",
-  "82": "PowerPoint decks with python-pptx (beta)",
-  "83": "add_bar_chart"
+  "81": "argparse"
 }
