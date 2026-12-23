@@ -157,7 +157,7 @@ Il credito dipende da lunghezza della conversazione, modello, ragionamento e lav
 
 ### Usare i plugin
 
-- Il pannello **Plugin** (barra laterale, «Installa, attiva e configura i plugin») mostra i plugin pubblicati da zero1code (ognuno ha la sua scheda in questa guida); «Aggiorna» rilegge l'elenco e controlla le versioni. Due gruppi: **Impostazioni dei plugin integrati** (subagenti, ciclo dell'agente, shell) e **Plugin installati** (terze parti aggiunti da te).
+- Il pannello **Plugin** (barra laterale, «Installa, attiva e configura i plugin») mostra i plugin pubblicati da zero1code (ognuno ha la sua scheda in questa guida); «Aggiorna» rilegge l'elenco e controlla le versioni. Due gruppi: **Impostazioni dei plugin integrati** (subagenti, ciclo dell'agente, shell, uso del computer) e **Plugin installati** (terze parti aggiunti da te).
 - **Attivare o disattivare**: interruttore sulla scheda («Attiva …»); un clic sulla scheda apre la pagina con descrizione e componenti. Se il plugin non è sul PC, accenderlo lo scarica; spegnerlo non lo cancella.
 - «Riavvia zero1code per applicare la modifica»: finché non riavvii l'app la modifica non ha effetto.
 - Le opzioni sono sulla pagina del plugin («Configura …»). Se non è disponibile sul tuo sistema operativo l'interruttore resta spento e la scheda lo dice.
@@ -189,6 +189,18 @@ Come scegliere i modelli dei subagenti:
 
 - **Timeout dei comandi (ms)** (predefinito 120000, cioè 2 minuti): dopo quanto un comando dell'agente viene terminato. Alzalo se build, installazioni o test lunghi vengono interrotti.
 - **Limite di output per flusso (byte)** (predefinito 64000): quanto output di un comando l'agente riceve direttamente; il resto finisce in un file temporaneo leggibile se serve. Più alto = più credito.
+
+### Uso del computer (sperimentale)
+
+L'agente vede le finestre delle app che autorizzi e ci lavora con mouse e tastiera. Esempio: «apri il Blocco note e scrivi l'elenco delle cose da fare».
+
+- **Attivarlo**: Plugin → «Uso del computer (Sperimentale)» → interruttore. Di base è spento.
+- **Consenso**: la prima volta che serve un'app, zero1code ti chiede il permesso. Con «Ricorda la mia scelta per questa app» vale anche per le conversazioni future; lo revochi in «Permessi salvati per le app».
+- **Fermarlo**: «Ferma» interrompe l'azione in corso.
+- **Responsabilità**: approvi le app sotto la tua responsabilità. Fai attenzione con terminali, posta, banca e gestori di password.
+- **Privacy**: le immagini dello schermo vanno al modello e restano nella conversazione. Chiudi prima ciò che non vuoi mostrare.
+- **Limiti**: tieni il PC sbloccato. Le app avviate come amministratore potrebbero non rispondere, e zero1code non può comandare se stessa.
+- **Credito**: ogni passaggio usa il modello e consuma credito.
 
 ## Attività di automazione
 

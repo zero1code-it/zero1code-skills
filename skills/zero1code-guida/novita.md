@@ -6,6 +6,11 @@
 
 # Novità di zero1code
 
+## 1.8.0
+
+- **Uso del computer (sperimentale)**: l'agente può lavorare al posto tuo nelle app di Windows, usando mouse e tastiera. Si attiva da Plugin → «Uso del computer»; ogni app la autorizzi tu.
+- **Fix e interventi di performance**.
+
 ## 1.7.1
 
 - **Ricerca web migliorata**: risultati più pertinenti e più affidabili.
