@@ -1,17 +1,17 @@
-# Graph Report - zero1code-skills  (2026-12-23)
+# Graph Report - zero1code-skills  (2026-12-26)
 
 ## Corpus Check
-- 94 files · ~132,307 words
+- 95 files · ~134,160 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 12 file(s) not represented in the graph (top: (none) 10, .sig 1, .0 1)
 
 ## Summary
-- 1876 nodes · 2336 edges · 81 communities (73 shown, 8 thin omitted)
+- 1888 nodes · 2347 edges · 79 communities (73 shown, 6 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 61 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8d34fee3`
+- Built from commit: `0d6d447b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -58,7 +58,7 @@
 - Business Logic Security Reference
 - Guida a zero1work
 - Security Review Skill
-- zero1code-pptx/scripts/describe.py
+- track.py
 - Cross-Site Request Forgery (CSRF) Prevention Reference
 - sync-skills.test.mjs
 - Injection Prevention Reference
@@ -73,8 +73,8 @@
 - Fogli Excel
 - SkillTool
 - Novità di zero1code
-- replace_text.py
-- shutil
+- Librerie e cartelle
+- zero1code-xlsx/scripts/describe.py
 - test_xlsx.py
 - zero1code-skills
 - Documenti Word
@@ -82,7 +82,7 @@
 - shutil
 - Novità di zero1work
 - Creating a skill
-- subprocess
+- test_pdf.py
 - Process
 - Scrittura professionale in italiano
 - Revisione e controllo finale
@@ -92,10 +92,8 @@
 - Grafici e spiegazione dei risultati
 - AGENTS.md — zero1code-skills
 - zero1code-guida/SKILL.md
-- PDF files with pypdf, pdfplumber and reportlab (beta)
-- zero1code-docx/scripts/render.py
-- check-upstream.mjs
 - argparse
+- check-upstream.mjs
 
 ## God Nodes (most connected - your core abstractions)
 1. `build()` - 19 edges
@@ -118,21 +116,21 @@
   skills/zero1code-pptx/SKILL.md → skills/zero1code-pptx/scripts/helpers.py
 - `0. Check the tools` --references--> `thin_borders()`  [INFERRED]
   skills/zero1code-xlsx/SKILL.md → skills/zero1code-xlsx/scripts/helpers.py
-- `0. Check the tools` --references--> `add_bullets()`  [INFERRED]
+- `0. Check the tools` --references--> `add_bar_chart()`  [INFERRED]
   skills/zero1code-pptx/SKILL.md → skills/zero1code-pptx/scripts/helpers.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (81 total, 8 thin omitted)
+## Communities (79 total, 6 thin omitted)
 
 ### Community 0 - "zero1code-pptx/scripts/helpers.py"
 Cohesion: 0.05
-Nodes (25): main(), run_text(), set_text(), split_run(), Tracker, add_bar_chart(), add_bullets(), add_picture_fit() (+17 more)
+Nodes (31): check(), describe(), estimated_overflow(), has_alt(), inches(), main(), text_of(), walk() (+23 more)
 
 ### Community 1 - "skill_tool.py"
 Cohesion: 0.06
-Nodes (26): build(), inline(), Numbered, parse_table(), register(), 3. Manipulate, active_root(), advice() (+18 more)
+Nodes (32): build(), inline(), Numbered, parse_table(), register(), 0. Check the tools first (Windows, PowerShell), 1. Always start here, 2. Read (+24 more)
 
 ### Community 2 - "C# / .NET Security Patterns"
 Cohesion: 0.04
@@ -167,8 +165,8 @@ Cohesion: 0.05
 Nodes (41): concurrency, cancel-in-progress, group, BLOCKED, GH_REPO, GH_TOKEN, GITHUB_TOKEN, KEYSTEP (+33 more)
 
 ### Community 10 - "pdftool.py"
-Cohesion: 0.16
-Nodes (29): build(), cmd_compress(), cmd_crop(), cmd_decrypt(), cmd_diff(), cmd_encrypt(), cmd_fields(), cmd_fill() (+21 more)
+Cohesion: 0.18
+Nodes (28): build(), cmd_compress(), cmd_crop(), cmd_decrypt(), cmd_diff(), cmd_encrypt(), cmd_fields(), cmd_fill() (+20 more)
 
 ### Community 11 - "Security Misconfiguration Reference"
 Cohesion: 0.05
@@ -287,16 +285,16 @@ Cohesion: 0.08
 Nodes (24): 1. Race Conditions, 2. Workflow Bypass, 3. Numeric Manipulation, 4. Price/Discount Manipulation, 5. Inventory/Resource Exhaustion, 6. Time-Based Attacks, 7. Parameter Tampering, Business Logic Security Reference (+16 more)
 
 ### Community 40 - "Guida a zero1work"
-Cohesion: 0.06
-Nodes (33): Accesso e account, Aggiornamenti automatici, Allegati, Altro, Chat e conversazioni, Conferme prima delle modifiche ai file, Creare e modificare file dall'app, Creare e usare una libreria (+25 more)
+Cohesion: 0.07
+Nodes (29): Accesso e account, Aggiornamenti automatici, Allegati, Altro, Chat e conversazioni, Conferme prima delle modifiche ai file, Creare e modificare file dall'app, Errori di rete (+21 more)
 
 ### Community 41 - "Security Review Skill"
 Cohesion: 0.08
 Nodes (23): 1. Detect Context, 2. Load Language Guide, 3. Load Infrastructure Guide (if applicable), 4. Research Before Flagging, 5. Verify Exploitability, 6. Report HIGH Confidence Only, Always Flag (Critical), Always Flag (High) (+15 more)
 
-### Community 42 - "zero1code-pptx/scripts/describe.py"
-Cohesion: 0.32
-Nodes (8): check(), describe(), estimated_overflow(), has_alt(), inches(), main(), text_of(), walk()
+### Community 42 - "track.py"
+Cohesion: 0.16
+Nodes (5): main(), run_text(), set_text(), split_run(), Tracker
 
 ### Community 43 - "Cross-Site Request Forgery (CSRF) Prevention Reference"
 Cohesion: 0.09
@@ -311,7 +309,7 @@ Cohesion: 0.10
 Nodes (20): Dangerous Characters, Injection Prevention Reference, Key Grep Patterns for Detection, Language-Specific Dangerous Functions, LDAP Injection, MongoDB Injection Patterns, NoSQL Injection, ORM Safety Considerations (+12 more)
 
 ### Community 46 - "zero1code-docx/scripts/describe.py"
-Cohesion: 0.33
+Cohesion: 0.39
 Nodes (4): check(), describe(), heading_level(), main()
 
 ### Community 47 - "build-index.mjs"
@@ -327,7 +325,7 @@ Cohesion: 0.07
 Nodes (37): runs-on, steps, timeout-minutes, concurrency, cancel-in-progress, group, jobs, check (+29 more)
 
 ### Community 50 - "test_docx.py"
-Cohesion: 0.27
+Cohesion: 0.23
 Nodes (4): add_field(), DocxScripts, run(), texts()
 
 ### Community 52 - "PdfTests"
@@ -346,13 +344,13 @@ Nodes (12): 10. Cosa non fare, 11. Strumenti, 1. Prima di toccare i dati, 2. Str
 Cohesion: 0.12
 Nodes (16): 1.4.8, 1.4.9, 1.5.0, 1.5.11, 1.5.12, 1.5.13, 1.5.14, 1.5.9 (+8 more)
 
-### Community 57 - "replace_text.py"
-Cohesion: 0.38
-Nodes (3): main(), paragraphs(), replace_in_paragraph()
+### Community 57 - "Librerie e cartelle"
+Cohesion: 0.13
+Nodes (14): Archivi Outlook (.pst), Creare e usare una libreria, Documenti della libreria, Documenti lunghi e riassunti, File singoli, Formati letti, Guida a zero1work: librerie, documenti e posta, Indicizzazione (+6 more)
 
-### Community 58 - "shutil"
-Cohesion: 0.46
-Nodes (5): find_soffice(), main(), montage(), to_pdf(), to_pngs()
+### Community 58 - "zero1code-xlsx/scripts/describe.py"
+Cohesion: 0.35
+Nodes (5): cached_report(), check(), describe(), main(), risky_parts()
 
 ### Community 60 - "zero1code-skills"
 Cohesion: 0.18
@@ -371,12 +369,16 @@ Cohesion: 0.44
 Nodes (5): find_soffice(), main(), montage(), to_pdf(), to_pngs()
 
 ### Community 64 - "Novità di zero1work"
-Cohesion: 0.33
-Nodes (5): 0.12.0, 0.13.0, 0.14.0, 0.14.1, Novità di zero1work
+Cohesion: 0.29
+Nodes (6): 0.12.0, 0.13.0, 0.14.0, 0.14.1, 0.15.0, Novità di zero1work
 
 ### Community 65 - "Creating a skill"
 Cohesion: 0.22
 Nodes (8): 1. Understand the task (ask, don't guess), 2. Write the description first, 3. Propose summary, author, groups and version, 4. Write the body, 5. Save it, 6. Test it with the user, Creating a skill, Improving an existing skill
+
+### Community 66 - "test_pdf.py"
+Cohesion: 0.15
+Nodes (3): main(), sniff(), signatures()
 
 ### Community 67 - "Process"
 Cohesion: 0.25
@@ -406,28 +408,24 @@ Nodes (4): Grafici e spiegazione dei risultati, Preparazione, Quale grafico, Spi
 Cohesion: 0.40
 Nodes (4): AGENTS.md — zero1code-skills, Firma del catalogo, Git, Skill e comunicazione — NON NEGOZIABILE
 
-### Community 77 - "PDF files with pypdf, pdfplumber and reportlab (beta)"
-Cohesion: 0.17
-Nodes (11): 0. Check the tools first (Windows, PowerShell), 1. Always start here, 2. Read, 2b. Scanned PDFs (OCR is optional), 4. Forms, 5. Create, 6. Compare two versions, 7. Italian cases (read `references/italia.md` for details) (+3 more)
-
-### Community 79 - "zero1code-docx/scripts/render.py"
-Cohesion: 0.44
-Nodes (5): find_soffice(), main(), montage(), to_pdf(), to_pngs()
+### Community 79 - "argparse"
+Cohesion: 0.19
+Nodes (11): find_soffice(), main(), montage(), to_pdf(), to_pngs(), main(), find_soffice(), main() (+3 more)
 
 ### Community 80 - "check-upstream.mjs"
 Cohesion: 0.39
 Nodes (7): baseOf(), compareSource(), enc(), githubApi(), parentOf(), report(), short()
 
 ## Knowledge Gaps
-- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Should `zero1code-pptx/scripts/helpers.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.05075187969924812 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05388471177944862 - nodes in this community are weakly interconnected._
 - **Should `skill_tool.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.061581920903954805 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05593220338983051 - nodes in this community are weakly interconnected._
 - **Should `C# / .NET Security Patterns` be split into smaller, more focused modules?**
   _Cohesion score 0.04081632653061224 - nodes in this community are weakly interconnected._
 - **Should `C# / .NET Security Patterns` be split into smaller, more focused modules?**
@@ -437,4 +435,4 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `Java Security Patterns` be split into smaller, more focused modules?**
   _Cohesion score 0.041666666666666664 - nodes in this community are weakly interconnected._
 - **Should `zero1code-docx/scripts/helpers.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.05893719806763285 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06060606060606061 - nodes in this community are weakly interconnected._
