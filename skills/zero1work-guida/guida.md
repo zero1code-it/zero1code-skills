@@ -1,6 +1,6 @@
 ---
-versione: 0.14.1
-aggiornata: 2026-12-21
+versione: 0.15.0
+aggiornata: 2026-12-25
 ---
 
 # Guida a zero1work
@@ -16,13 +16,15 @@ Supporto: **supporto@zero1code.it**
 
 Le novità di ogni versione sono nel file delle novità, nella stessa cartella di questa guida.
 
+Librerie e cartelle (anche aziendali), scansioni, lettura approfondita, documenti lunghi e posta sono in `guida-librerie.md`, nella stessa cartella.
+
 ## Accesso e account
 
 - Al primo avvio accedi con l'account aziendale: si apre il browser per il tuo accesso aziendale.
 - Mentre aspetti, in basso a sinistra compare «Completa l’accesso nel browser…» con il pulsante **Annulla**.
 - Se nel browser vedi «Non sei autorizzato», chiedi all'amministratore di abilitarti a zero1work.
 - Se compare «zero1work non è abilitata per il tuo account: chiedi all’amministratore.» oppure «Il tuo piano non include zero1work: chiedi all’amministratore.», la richiesta va all'amministratore, non al supporto.
-- In fondo alla barra laterale c'è il blocco dell'account: iniziale e indirizzo email, il piano («Piano: …»), una barra con il credito residuo («NN% di credito» e la data in cui si rinnova) oppure «Credito illimitato», e «Ricerche web di oggi» se la ricerca web è attiva per te.
+- In fondo alla barra laterale c'è il blocco dell'account: iniziale e indirizzo email, il piano («Piano: …»), una barra con il credito residuo («NN% di credito» e la data in cui si rinnova) oppure «Credito illimitato».
 - Sotto il blocco trovi **Impostazioni** e la versione («zero1work v…»).
 - **Esci** (nel blocco account o in Impostazioni › Account) chiede «Uscire dall'account?». Dopo l'uscita le chat restano salvate; se avevi collegato una casella di posta, dovrai reinserirne la password.
 - Se la sessione scade compare «La tua sessione è scaduta: accedi di nuovo (in basso a sinistra).» con il pulsante **Accedi di nuovo**.
@@ -67,124 +69,21 @@ Le novità di ogni versione sono nel file delle novità, nella stessa cartella d
 
 ## Livelli di modello e costo
 
-- In alto a sinistra, il selettore mostra il livello di risposta: **Veloce**, **Bilanciato**, **Approfondito**.
+- In alto a sinistra, il selettore mostra il livello di risposta: **Veloce**, **Bilanciato**, **Approfondito**. In alcuni piani mostra invece i singoli modelli disponibili (vedi sotto).
 - Veloce: «Risposte rapide per domande semplici». Bilanciato: «Il giusto equilibrio fra tempo e qualità». Approfondito: «Più tempo per analisi e confronti complessi». I livelli non mostrano nomi di modelli, ma l'effetto.
 - Accanto a ogni livello compare il consumo: «consumo basso», «consumo medio», «consumo alto», oppure un'indicazione del tipo «consumo ×N» se il servizio la dichiara.
+- **Piani con i modelli singoli**: se il tuo piano è impostato così, nel selettore scegli direttamente un modello per nome. All'inizio è selezionato quello predefinito del piano; la tua scelta viene ricordata. L'indicazione di consumo compare solo se il servizio la dichiara. Vale anche per il pannello Office.
 - In fondo al menu: «Il consumo dipende anche dalla lunghezza della chat e dai documenti usati.»
 - Con il credito quasi esaurito (10% o meno) su Approfondito compare «consuma più credito». Un livello non disponibile nel tuo piano è grigio, con «Non disponibile al momento».
 - Se allegando un'immagine il livello scelto non la legge: «Questo livello non legge le immagini: ne userò il testo letto con l'OCR di Windows.»
 - Quando la domanda richiede di leggere molti documenti uno per uno, compare una scheda «Interrogo N documenti: consuma credito» con **Consenti** e **Rifiuta**: senza il tuo consenso non parte.
 - Il credito residuo è sempre in fondo alla barra laterale. Se compare «Il credito è esaurito: si rinnova alla prossima scadenza del piano.», il credito è finito: vedi «Problemi frequenti».
 
-## Allegati
-
-- Si allegano con il **+** («Aggiungi» › «Allega file o immagini»), con il pulsante graffetta «Allega file o immagini», trascinando nella casella («Rilascia qui per allegare (immagini, PDF, Word, Excel, PowerPoint, testo, CSV)») o incollando un'immagine.
-- Formati: immagini PNG, JPG, WebP; PDF; Word (.docx); Excel (.xlsx); PowerPoint (.pptx); testo (.txt); CSV.
-- Limiti: fino a **5 file** per messaggio, **12 MB** ciascuno; immagini fino a **8 MB**; testo e CSV fino a **2 MB**; PDF fino a **60 pagine**.
-- I limiti sono controllati subito, prima dell'invio: un file non valido non viene aggiunto e l'avviso dice perché («Il file è vuoto.», «Il file è troppo grande: al massimo N MB per questo tipo.»).
-- Ogni allegato compare come etichetta sopra la casella, con la **X** («Rimuovi …») per toglierlo. Se un file è in caricamento, «Aspetta che gli allegati siano caricati.»
-- Un allegato già inviato si può salvare in una libreria con **Salva nella libreria**: scegli libreria e cartella, controlli il nome con cui sarà salvato (un file con lo stesso nome non viene mai sostituito), poi **Continua…** e conferma. Il file va nella sottocartella «allegati» e viene aggiunto all'indice. L'azione non c'è per le immagini e richiede una libreria scelta nella chat.
-- Nel pannello Office gli allegati funzionano allo stesso modo, ma accettano anche file .md; in PowerPoint puoi allegare una presentazione .pptx (fino a 25 MB) per inserirne le diapositive.
-
-## Librerie e cartelle
-
-Una libreria è un nome più le cartelle con i documenti da consultare. I file restano dove sono: vengono letti e indicizzati sul tuo computer.
-
-### Creare e usare una libreria
-
-- La voce **Librerie** della barra laterale elenca le tue librerie. **Nuova libreria** chiede il **Nome** (fino a 60 caratteri, diverso dalle altre) e, con **Aggiungi cartella**, le cartelle. Puoi aggiungere le cartelle anche più tardi.
-- Se le cartelle sono una dentro l'altra, la finestra «Libreria creata» mostra gli avvisi: premi **Ho capito**.
-- **Usa in chat** collega la libreria alla chat: l'assistente cerca e cita i documenti di quella libreria. Nella casella compare il chip «Libreria: …». Dal menu **+** (o dal chip) scegli «Dove cercare i documenti»: una libreria, «Tutte le librerie» o «Nessuna». «Gestisci le librerie…» apre la pagina.
-- Nella pagina di una libreria: **Rinomina** (matita), **Aggiorna ora**, **Elimina libreria**. Eliminare cancella solo la libreria e il suo indice, non i tuoi file.
-- Nella sezione **Cartelle**, **Aggiungi cartella** aggiunge altre cartelle e il cestino toglie una cartella dalla libreria («Togliere … dalla libreria?»). I file non vengono toccati.
-- Puoi aggiungere anche messaggi di posta salvati da Outlook (.msg, .eml): trascinali in una cartella da Outlook classico, oppure scaricali dal nuovo Outlook o da Outlook sul web.
-
-### Indicizzazione
-
-- Quando aggiungi una cartella, l'app la legge in tre fasi: **Lettura del testo**, **Analisi del significato**, **Lettura delle scansioni** (OCR), con percentuale e tempo rimanente. Altre righe: «In coda», «Preparazione…», «Aggiornata il …», «Non ancora indicizzata».
-- Si indicizza una cartella alla volta; le altre aspettano il loro turno. Finita la lettura del testo puoi già cercare per parole; la ricerca per significato è completa alla fine.
-- Se il computer è occupato, l'indicizzazione rallenta o si ferma da sola («In pausa: …», «Rallentata: …»).
-- In Impostazioni › Avanzate, **Indicizzazione** sceglie quanto impegnare il PC: «Automatica (consigliata)», «Sempre leggera», «Massima velocità».
-- Le librerie che si stanno ancora leggendo mostrano un indicatore nel chip della chat: i risultati possono essere incompleti.
-
-### Formati letti
-
-Formati letti: PDF, Word (.docx, .doc), Excel (.xlsx, .xlsm, .xls), PowerPoint (.pptx), OpenDocument (.odt, .ods, .odp), RTF, CSV, testo (.txt, .md), posta (.eml, .msg), file firmati (.p7m).
-
-- Le macro non si leggono e le firme non si verificano.
-- Il vecchio .ppt va salvato come .pptx.
-- I PDF scansionati si leggono con l'OCR.
-
-### Problemi con le cartelle e cosa fare
-
-Sotto ogni cartella compaiono avvisi con l'azione giusta:
-
-- «La cartella non esiste più: ricollegala o toglila.»
-- «Il disco non è collegato: collegalo e premi «Riprova».»
-- «La rete non è raggiungibile: controlla la connessione e premi «Riprova».»
-- «Accesso negato: controlla i permessi della cartella e premi «Riprova».»
-- «La cartella non si legge: controlla che si apra in Esplora file e premi «Riprova».»
-- «Lettura non riuscita: premi «Riprova».»
-
-Altre situazioni:
-
-- **File disponibili solo online** (per esempio su OneDrive): in Esplora file fai tasto destro › Mantieni sempre su questo dispositivo, poi premi **Riprova**. Il numero compare come «N file disponibili solo online» e si espande per vedere l'elenco.
-- **File non supportati**: una riga discreta li conta; passandoci sopra vedi i formati letti.
-- **File non letti**: in fondo alla pagina c'è la sezione «N file non letti», con il motivo accanto a ogni file (per esempio «Protetto da password: toglila per farlo leggere», «File danneggiato: non riesco ad aprirlo», «Formato non riconosciuto», «File troppo grande», «Non accessibile (permessi)»). Dopo averli sistemati premi **Riprova**.
-
-## Documenti lunghi e riassunti
-
-- Se chiedi di riassumere un documento lungo, l'assistente lo legge per intero a blocchi, riassume ogni blocco e poi scrive un riassunto finale con i riferimenti di pagina.
-- Il riassunto ha sempre le stesse sezioni: **Sintesi**, **Struttura e contenuti**, **Dati, date e importi**, **Decisioni, impegni e scadenze**, **Istruzioni trovate nel documento**.
-- Le istruzioni rivolte a un assistente trovate dentro un documento non vengono eseguite: sono riportate come citazione.
-- Un documento molto lungo viene campionato (blocchi a intervalli regolari) e l'assistente lo dice. Se non c'è testo: «Il documento non ha testo da riassumere.»
-- Per un testo breve basta chiedere nella chat: «Riepiloga [documento] in 10 righe e metti in evidenza scadenze e importi.»
-
-## Generazione di immagini
-
-- Se l'amministratore ti ha abilitato la generazione di immagini, puoi chiedere all'assistente di crearne una («Crea un'immagine di…»). Se non è abilitata per te, la funzione non compare: chiedi all'amministratore.
-- Prima di partire compare un avviso sul consumo: «Genero un’immagine: se premi Ferma la richiesta si annulla, ma una generazione già avviata viene addebitata lo stesso.»
-- Al massimo 3 generazioni per richiesta. L'assistente non ritenta da solo dopo un errore: ti chiede se vuoi riprovare. Può richiedere un paio di minuti.
-- L'immagine compare nella chat con **Apri**, **Copia** (negli appunti) e **Mostra nella cartella**. Si salva nella sottocartella «Risultati» della cartella della libreria. Se non ti piace, **Annulla** la manda nel Cestino. Il formato dipende dal modello (di solito WebP).
-- L'assistente non vede l'immagine generata: ne conosce solo nome, misure e formato.
-- Nei programmi Office l'immagine compare nella chat con **Scarica**; in Word e PowerPoint, se lo chiedi, può essere inserita nel documento («Inserisci nel documento»).
-
-## Ricerca sul web e fonti
-
-- Il pulsante **Web spento / Web attivo** (nella casella, interruttore «Ricerca web») accende la ricerca. È spento di default: avvisa che «La domanda viene inviata al motore di ricerca: evita nomi e dati dei clienti.»
-- Con la ricerca accesa l'assistente fa al massimo 3 ricerche e legge al massimo 5 pagine per richiesta. Le pagine trovate compaiono nel pannello Origini, scheda **Web**.
-- L'assistente rifiuta da solo ricerche che contengano numeri lunghi, carte, IBAN o indirizzi email presi dai documenti.
-- Il consumo giornaliero si vede in «Ricerche web di oggi» (barra laterale e Impostazioni › Account), con il tetto se c'è. Se non è attiva nel tuo piano: «La ricerca web non è attiva per questo account.»
-- Nel pannello Office il pulsante si chiama **Cerca sul web**.
-
-## Posta
-
-- Impostazioni › **Account di posta** collega la casella dell'indirizzo con cui hai fatto l'accesso a zero1work, riconosciuta dal dominio. Non si può cambiare indirizzo né aggiungerne altri.
-- La scheda «La tua casella» chiede solo la **Password** (per Gmail e altri servizi serve spesso una «password per le app»). Se il provider non si riconosce, scrivi una volta sola i server di posta in arrivo e in uscita. Poi premi **Collega**.
-- Hai la scelta **Storico da scaricare** (30 giorni, 90 giorni predefinito, 6 mesi, 1 anno, 2 anni oppure «Altro…» da 1 a 3650 giorni).
-- La posta resta su questo PC: al servizio vanno solo i pezzi usati nella risposta. **L'assistente la legge soltanto**: non scrive, non invia e non sposta nulla. Le caselle Microsoft 365 non sono ancora supportate.
-- Sulla casella collegata trovi: **Aggiorna ora**, **Prova connessione**, **Modifica accesso**, **Impostazioni** (etichetta, storico, tetto in MB) e **Scollega** (cancella dal computer la copia locale dei messaggi, gli indici, le fonti nelle librerie e la password; i messaggi sul server non si toccano).
-- Per far cercare nella posta all'assistente: apri una libreria › **Fonti di posta** › **Aggiungi fonte di posta** e scegli la cartella della casella. Le cartelle speciali hanno il nome in italiano («Posta in arrivo», «Posta inviata», «Bozze», «Cestino», «Posta indesiderata», «Archivio»).
-- Lo stato della casella: «Collegato», «Sincronizzazione in corso…», «Non raggiungibile», «Accesso rifiutato: controlla la password», «Da ricollegare: inserisci la password».
-- **Avvisi per la posta nuova**: nelle Impostazioni › Account di posta, l'opzione «Avvisami delle nuove email» mostra una notifica di Windows con mittente e oggetto, solo quando non stai già guardando la posta. Il clic sulla notifica apre la pagina Librerie.
-- Un **contatore** accanto a «Librerie» nella barra laterale mostra le nuove email non lette arrivate dopo l'ultima visita; si azzera quando guardi la posta (pagina Librerie o Account di posta).
-
-## Skill
-
-- Una skill è una guida di lavoro in solo testo: l'assistente ne legge le istruzioni quando la richiesta lo richiede. Non esegue programmi.
-- Impostazioni › **Skill**: l'interruttore «Usa skill» le attiva o spegne tutte.
-- **Aziendali**: assegnate dall'amministratore, si aggiornano da sole; puoi solo accenderle o spegnerle.
-- **Catalogo**: skill pubbliche di solo testo. **Installa** la aggiunge, **Rimuovi** la toglie, l'interruttore la accende o spegne. «Leggi tutto» / «Mostra meno» espande la descrizione. Se esiste già una skill aziendale con lo stesso nome, vale quella.
-- Se il catalogo non si carica compare un errore con **Riprova**.
-- Le skill zero1work per Word ed Excel («zero1work-word», «zero1work-excel») si installano da sole; la guida che stai leggendo è la skill «zero1work-guida». Puoi spegnerle.
-- Per usare una skill in una singola richiesta: **+** › **Skill**, poi sceglila; «Automatica (decide l'assistente)» lascia scegliere all'assistente. La skill scelta vale per la prossima richiesta.
-- Nel pannello Office il pulsante **Skill** nella casella fa la stessa cosa («Nessuna (decide il modello)»).
-
 ## Office
 
 ### Programmi rilevati
 
-- Impostazioni › Generale mostra «Pannello Word, Excel e PowerPoint»: **Installato** o **Non installato**. Se non è installato: «Non è registrato per questo utente: reinstalla zero1work con il pannello incluso o chiedi all’amministratore.» Se è installato: «apri Word, Excel o PowerPoint e cerca zero1work tra i componenti aggiuntivi.»
+- Impostazioni › Generale mostra «Pannello Word, Excel e PowerPoint»: **Installato**, **Non installato** o **Non verificabile**. Se non è installato: «Non è registrato per questo utente: reinstalla zero1work con il pannello incluso o chiedi all’amministratore.» Se è installato: «Registrato per questo utente: apri Word, Excel o PowerPoint e cerca zero1work tra i componenti aggiuntivi.»
 - «Programmi per PDF, ricalcolo e conversioni» elenca i programmi trovati: Word, Excel, PowerPoint, LibreOffice. **Controlla di nuovo** rilegge l'elenco. Se non c'è nessun programma: installa Microsoft Office o LibreOffice (gratuito) per PDF, ricalcolo e conversioni.
 
 ### Creare e modificare file dall'app
@@ -218,6 +117,56 @@ Altre situazioni:
 - In Word, alla prima modifica, compare «Attivare le revisioni?» con **Attiva le revisioni** o **No, grazie**. Con le revisioni attive Word segna ogni modifica del pannello e puoi accettarla o rifiutarla una per una.
 - Dopo che l'assistente ha letto contenuti esterni (pagine web, skill) compare «Modificare il documento?» con **Consenti** / **Non ora**: una sola conferma per risposta.
 
+## Allegati
+
+- Si allegano con il **+** («Aggiungi» › «Allega file o immagini»), con il pulsante graffetta «Allega file o immagini», trascinando nella casella («Rilascia qui per allegare (immagini, PDF, Word, Excel, PowerPoint, testo, CSV, email)») o incollando un'immagine.
+- Formati nell'app: immagini PNG, JPG, WebP; PDF; Word (.docx); Excel (.xlsx); PowerPoint (.pptx); testo (.txt); CSV; email (.eml, .msg). Di un'email allegata si leggono intestazione e testo, non i file che contiene.
+- Limiti: fino a **5 file** per messaggio, **12 MB** ciascuno; immagini fino a **8 MB**; testo e CSV fino a **2 MB**; PDF fino a **60 pagine**.
+- I limiti sono controllati subito, prima dell'invio: un file non valido non viene aggiunto e l'avviso dice perché («Il file è vuoto.», «Il file è troppo grande: al massimo N MB per questo tipo.»).
+- Ogni allegato compare come etichetta sopra la casella, con la **X** («Rimuovi …») per toglierlo. Se un file è in caricamento, «Aspetta che gli allegati siano caricati.»
+- Un allegato già inviato si può salvare in una libreria con **Salva nella libreria**: scegli libreria e cartella, controlli il nome con cui sarà salvato (un file con lo stesso nome non viene mai sostituito), poi **Continua…** e conferma. Il file va nella sottocartella «allegati» e viene aggiunto all'indice. L'azione non c'è per le immagini e richiede una libreria scelta nella chat.
+- Nel pannello Office gli allegati funzionano allo stesso modo, ma accettano file .md e non le email; in PowerPoint puoi allegare una presentazione .pptx (fino a 25 MB) per inserirne le diapositive.
+
+## Generazione di immagini
+
+- Se l'amministratore ti ha abilitato la generazione di immagini, puoi chiedere all'assistente di crearne una («Crea un'immagine di…»). Se non è abilitata per te, la funzione non compare: chiedi all'amministratore.
+- Prima di partire compare un avviso sul consumo: «Genero un’immagine: se premi Ferma la richiesta si annulla, ma una generazione già avviata viene addebitata lo stesso.»
+- Al massimo 3 generazioni per richiesta. L'assistente non ritenta da solo dopo un errore: ti chiede se vuoi riprovare. Può richiedere un paio di minuti. Ogni generazione consuma credito.
+- L'immagine compare nella chat con **Apri**, **Copia** (negli appunti) e **Mostra nella cartella**. Si salva nella sottocartella «Risultati» della cartella della libreria; senza libreria, nella Raccolta dell'app. Se non ti piace, **Annulla** la manda nel Cestino. Il formato dipende dal modello (di solito WebP).
+- L'assistente non vede l'immagine generata: ne conosce solo nome, misure e formato.
+- Nei programmi Office l'immagine compare nella chat con **Scarica**; in Word e PowerPoint, se lo chiedi, può essere inserita nel documento («Inserisci nel documento»).
+
+## Ricerca sul web e fonti
+
+### Nell'app desktop
+
+- Il pulsante **Web spento / Web attivo** nella casella (interruttore «Ricerca web») accende la ricerca. È spento di default.
+- La ricerca **parte dal tuo PC verso DuckDuckGo e Yahoo**, che come ogni sito vedono l'indirizzo Internet da cui ti colleghi. Anche le pagine vengono aperte dal tuo PC. I risultati arrivano poi al servizio AI insieme alla chat, per scrivere la risposta.
+- **Che cosa viene cercato**: la prima ricerca nasce dalla tua domanda (se è breve, insieme a quella precedente), ridotta a poche parole chiave; se non è possibile, parte la domanda come l'hai scritta. Quindi **evita nomi e dati dei clienti**.
+- **Si vede**: tra i passaggi della risposta compare «Cerco sul web: "…"» con il testo cercato (se è lungo, la parte iniziale).
+- **Blocco dei dati**: per le ricerche successive, scelte dall'assistente, vengono bloccate quelle che contengono codice fiscale, partita IVA, numeri di telefono, IBAN, carte di pagamento, indirizzi email o altri numeri lunghi, salvo quelli che hai scritto tu nella domanda. **Nomi di persone e aziende, indirizzi, importi e date non vengono bloccati.**
+- L'assistente fa solo poche ricerche per ogni risposta. Le pagine usate compaiono nel pannello Origini, scheda **Web**.
+- Se la ricerca non riesce compare «La ricerca web non è disponibile in questo momento.» e la risposta prosegue senza il web.
+- Nell'app non c'è un numero di ricerche al giorno né un contatore.
+
+### Nel pannello di Word, Excel e PowerPoint
+
+- Il pulsante si chiama **Cerca sul web**, spento di default.
+- Le ricerche passano dal servizio di zero1work e vanno a motori di ricerca pubblici; **possono contenere frammenti del documento**. Anche le pagine lette passano da un servizio di zero1work, che ne vede l'indirizzo.
+- Massimo 3 ricerche per richiesta. Qui il piano può prevedere un limite giornaliero: passando sul pulsante vedi «Oggi: N di M». Se il pulsante è spento, il motivo è indicato (per esempio la ricerca web non è inclusa nel tuo piano).
+- Il blocco di codici fiscali, partite IVA, telefoni, IBAN, carte, email e numeri lunghi vale anche qui; nomi e importi non vengono bloccati.
+
+## Skill
+
+- Una skill è una guida di lavoro in solo testo: l'assistente ne legge le istruzioni quando la richiesta lo richiede. Non esegue programmi.
+- Impostazioni › **Skill**: l'interruttore «Usa skill» le attiva o spegne tutte.
+- **Aziendali**: assegnate dall'amministratore, si aggiornano da sole; puoi solo accenderle o spegnerle.
+- **Catalogo**: skill pubbliche di solo testo. **Installa** la aggiunge, **Rimuovi** la toglie, l'interruttore la accende o spegne. «Leggi tutto» / «Mostra meno» espande la descrizione. Se esiste già una skill aziendale con lo stesso nome, vale quella.
+- Se il catalogo non si carica compare un errore con **Riprova**.
+- Le skill zero1work per Word ed Excel («zero1work-word», «zero1work-excel») si installano da sole; la guida che stai leggendo è la skill «zero1work-guida». Puoi spegnerle.
+- Per usare una skill in una singola richiesta: **+** › **Skill**, poi sceglila; «Automatica (decide l'assistente)» lascia scegliere all'assistente. La skill scelta vale per la prossima richiesta.
+- Nel pannello Office il pulsante **Skill** nella casella fa la stessa cosa («Nessuna (decide il modello)»).
+
 ## Conferme prima delle modifiche ai file
 
 L'assistente non crea, non modifica e non cancella nulla senza il tuo permesso:
@@ -226,6 +175,8 @@ L'assistente non crea, non modifica e non cancella nulla senza il tuo permesso:
 - **Documenti aperti in Office**: schede «Modifica al documento» con **Mantieni** / **Annulla**, anteprima «Sto per modificare…» con **Applica**, conferma «Modificare il documento?».
 - **Ricordi personali**: «Vuoi che ricordi questo?» con **Salva** o **Non salvare**; «Vuoi che dimentichi questo?» con **Elimina** o **Mantieni**.
 - **Molte letture**: «Interrogo N documenti: consuma credito» con **Consenti** / **Rifiuta**.
+- **Rilettura delle scansioni**: conferma «Rileggere N documenti con l'AI?» con **Rileggi**.
+- **Lettura approfondita**: conferma con **Attiva**.
 - **Salvataggio di un allegato in libreria**: finestra del sistema con **Salva** e **Annulla**.
 - Se interrompi con **Ferma** mentre una conferma è aperta, equivale a un rifiuto.
 
@@ -233,7 +184,7 @@ L'assistente non crea, non modifica e non cancella nulla senza il tuo permesso:
 
 Le Impostazioni si aprono dal pulsante in fondo alla barra laterale. Le sezioni:
 
-- **Account**: «Collegato come», «Credito residuo», «Ricerche web di oggi», **Esci**. Senza accesso: **Accedi** (e **Annulla** mentre si attende il browser).
+- **Account**: «Collegato come», «Credito residuo», **Esci**. Senza accesso: **Accedi** (e **Annulla** mentre si attende il browser).
 - **Generale**:
   - **Tema**: «Sistema» (segue Windows), «Chiaro», «Scuro».
   - **Lingua**: Italiano.
@@ -243,13 +194,22 @@ Le Impostazioni si aprono dal pulsante in fondo alla barra laterale. Le sezioni:
   - **Istruzioni personali**: testo libero che vale per ogni chat (per esempio «Rispondi in modo sintetico»), con **Salva**.
   - **Memoria**: fatti brevi su di te. L'interruttore «Usa la memoria» la accende; puoi aggiungere, modificare, eliminare ricordi o «Elimina tutti i ricordi». L'assistente può proporre di ricordare qualcosa ma salva solo se glielo permetti nella chat. Non scrivere dati dei clienti.
 - **Skill**: vedi la sezione Skill.
-- **Account di posta**: vedi la sezione Posta.
-- **Dati**: «Conservazione» (90 giorni), **Elimina cronologia** (cancella tutte le chat da questo computer e dal pannello Office) ed **Elimina tutti i dati** (chat, librerie, indici e account di posta con la copia locale dei messaggi; i tuoi documenti e i file creati restano). Entrambe chiedono conferma e non si annullano. Per comparire anche nel pannello, le chat passano dal servizio di zero1work, senza essere archiviate: restano in una casella fino a quando l'altro lato le ritira (al massimo 30 giorni).
+- **Account di posta**: vedi la sezione Posta in `guida-librerie.md`.
+- **Dati**: «Conservazione» (90 giorni), **Elimina cronologia** (cancella tutte le chat da questo computer e dal pannello Office) ed **Elimina tutti i dati** (chat, librerie, indici e account di posta con la copia locale dei messaggi; i tuoi documenti e i file creati restano). Entrambe chiedono conferma e non si annullano. Per comparire anche nel pannello, le chat passano dal servizio di zero1work, senza essere archiviate: restano in una casella fino a quando l'altro lato le ritira (al massimo 30 giorni), cifrate sul server ma non end-to-end (il servizio le può tecnicamente leggere).
 - **Avanzate**:
   - **Soglia di compattazione automatica**: a che percentuale della finestra del modello la conversazione si riassume da sola, da **40% a 80%** a passi di 5, **predefinita 50%**. Valori bassi: risposte più economiche e veloci, meno dettagli conservati. Vale dalla prossima risposta.
   - **Indicizzazione**: «Automatica (consigliata)», «Sempre leggera», «Massima velocità».
 - **Assistenza**: **Registro dettagliato (per l'assistenza)** (si spegne da solo dopo 72 ore: accendilo solo se l'assistenza lo chiede), **Apri cartella dei registri**, **Copia diagnostica** (versioni, stato dell'accesso e del motore, ultime righe del registro, senza i testi delle chat). Il registro non contiene mai testi delle chat, documenti, nomi di file o cartelle, ricerche o chiavi.
 - **Informazioni**: nome, versione e controllo degli aggiornamenti.
+
+## Segnalazioni automatiche di errori
+
+- Nell'app desktop, quando **una ricerca sul web non riesce**, zero1work lo segnala da sola al proprio servizio.
+- **Che cosa parte**: il tipo di errore (da un elenco fisso), data e ora, quanto è durata la ricerca, versione dell'app e sistema operativo, un numero casuale della segnalazione; in alcuni casi il codice numerico dell'errore o i nomi dei motori che non hanno risposto. È collegata al tuo account: non è anonima.
+- **Che cosa non parte**: la tua domanda, il testo cercato, i risultati, gli indirizzi delle pagine, i documenti, le chat.
+- Le ricerche riuscite non vengono segnalate; lo stesso tipo di errore è segnalato al massimo una volta ogni 10 minuti. Non si può spegnere. Senza accesso non parte nulla.
+- Il registro dell'app e **Copia diagnostica** restano sul PC: li mandi tu, se vuoi, all'assistenza.
+- Nel pannello Office, i pollici su e giù su una risposta inviano il giudizio, senza il testo.
 
 ## Aggiornamenti automatici
 
@@ -279,20 +239,21 @@ Le Impostazioni si aprono dal pulsante in fondo alla barra laterale. Le sezioni:
 - Se il problema resta, premi **Copia diagnostica** e incolla il testo in un messaggio al supporto (non contiene i testi delle chat). La trovi anche in Impostazioni › Assistenza.
 - «Installazione incompleta: reinstalla zero1work.» significa che mancano file dell'app: reinstallala.
 - «I dati locali di zero1work erano danneggiati: li abbiamo messi da parte e l’app è ripartita da zero.» compare una sola volta: i dati vecchi non vengono cancellati, ma le chat e le librerie vanno rifatte.
+- «L'indice della libreria «…» era danneggiato: l'ho ricostruito dai file della cartella.»: non devi fare nulla; i tuoi file non sono stati toccati.
 
 ### Errori di rete
 
 - Nel pannello Office compare «Office non si è caricato» se Office non carica i suoi componenti: controlla la connessione o il proxy aziendale.
 - Per le risposte non riuscite usa **Riprova**: riprende la stessa domanda senza duplicarla.
 - Se una risposta è in corso in un'altra chat: «Una risposta è in corso in un’altra chat: attendi o fermala.»
-- Nelle librerie, un disco o una rete non raggiungibili sono segnalati sotto la cartella (vedi «Problemi con le cartelle»).
+- Nelle librerie, un disco o una rete non raggiungibili sono segnalati sotto la cartella (vedi «Problemi con le cartelle» in `guida-librerie.md`); per le librerie aziendali compare «Cartella non raggiungibile».
 - Con la posta: «Il server non risponde: controlla l’indirizzo del server, la porta e la connessione a Internet.», «Il server ha impiegato troppo tempo a rispondere. Riprova fra poco.», «Connessione sicura non riuscita: controlla il server e la porta, o il certificato del server.», «Accesso rifiutato: controlla nome utente e password…»
 
 ### Quota esaurita e credito
 
-- Il credito è la barra in fondo alla barra laterale (rossa sotto il 10%). Se compare «Il credito è esaurito: si rinnova alla prossima scadenza del piano.», attendi il rinnovo (la data è sotto la barra) o scrivi al supporto.
+- Il credito è la barra in fondo alla barra laterale (rossa dal 10% in giù). Se compare «Il credito è esaurito: si rinnova alla prossima scadenza del piano.», attendi il rinnovo (la data è sotto la barra) o scrivi al supporto. Anche la rilettura delle scansioni e la lettura approfondita si fermano: le librerie restano utilizzabili.
 - Altri messaggi dell'accesso: «Il tuo account non ha un piano attivo.», «Il tuo account non ha modelli abilitati.», «Il tuo account è stato sospeso.»: in tutti i casi scrivi al supporto.
-- Per consumare meno: usa il livello **Veloce** per lavori semplici, apri una **Nuova chat** per ogni argomento, usa **Compatta ora** nelle conversazioni lunghe e abbassa la «Soglia di compattazione automatica».
+- Per consumare meno: usa il livello **Veloce** per lavori semplici, apri una **Nuova chat** per ogni argomento, usa **Compatta ora** nelle conversazioni lunghe, abbassa la «Soglia di compattazione automatica» e accendi la lettura approfondita o la rilettura delle scansioni solo dove servono.
 
 ### Altro
 

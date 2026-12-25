@@ -6,6 +6,17 @@
 
 # Novità di zero1work
 
+## 0.15.0
+
+- Librerie aziendali: l'amministratore può darti librerie pronte, in sola lettura.
+- Nelle librerie puoi aggiungere file singoli e archivi di Outlook (.pst).
+- Nuovo elenco dei documenti di una libreria: filtri, ricerca, «Togli», «Rimetti» e «Sostituisci», senza toccare i tuoi file.
+- «Rileggi con AI» per le scansioni: parte solo se confermi, invia le immagini delle pagine al servizio e consuma credito. I punti [incerto] vanno controllati sull'originale.
+- Lettura approfondita per libreria, spenta di partenza: elenchi più completi, invia il testo dei documenti e consuma credito.
+- Nei piani che lo prevedono puoi scegliere direttamente il modello, al posto del livello.
+- La ricerca web dell'app parte dal tuo PC verso DuckDuckGo e Yahoo, mostra che cosa cerca e non ha più il limite giornaliero.
+- Se una ricerca web non riesce, l'app segnala da sola il tipo di errore, senza la tua domanda né i tuoi documenti.
+
 ## 0.14.1
 
 - Il catalogo delle skill è ora firmato e verificato: le skill che installi arrivano da una fonte controllata.
