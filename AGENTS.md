@@ -6,11 +6,10 @@ Catalogo pubblico delle skill letto dall'app desktop di zero1code. Ogni modifica
 
 Prima di aggiungere, modificare o togliere una skill di zero1work (`zero1work-*`) leggi [REGOLE-ZERO1WORK.md](REGOLE-ZERO1WORK.md).
 
-## Skill e comunicazione — NON NEGOZIABILE
+## Skill
 
-- Invoca con il tool Skill le skill pertinenti PRIMA di iniziare, non a posteriori: UI → `ui-ux-pro-max`; codice → `ponytail lite`; nessuna copre il task → `find-skills`. A fine task elenca le skill usate ("nessuna" richiede motivo).
-- Comunicazione: `caveman` ultra, italiano per le spiegazioni, inglese per identificatori e commenti di codice, zero filler.
-- Se esiste `graphify-out/`, per architettura, flussi e impatto interroga prima il grafo (`graphify query "..."`); Grep/Read solo per confermare.
+Valgono le regole globali di Marco (`~/.claude/CLAUDE.md`); qui solo ciò che è specifico del progetto.
+UI → `ui-ux-pro-max`; codice → `ponytail lite`.
 
 ## Git
 
