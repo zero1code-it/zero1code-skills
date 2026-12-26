@@ -63,6 +63,67 @@ export function parseDefaultFor(raw) {
   return { value: list }
 }
 
+/** `metadata.useFor`: optional JSON list of the file types the app loads the guide for by itself. Returns {value} or {error}. */
+const USE_FOR = ['word', 'excel', 'powerpoint']
+export function parseUseFor(raw) {
+  if (raw === undefined) return {}
+  let list
+  try { list = JSON.parse(raw) } catch { list = undefined }
+  if (!Array.isArray(list) || list.length === 0 || !list.every((x) => USE_FOR.includes(x)) || new Set(list).size !== list.length) {
+    return { error: `metadata.useFor must be a non-empty JSON list of distinct values among ${USE_FOR.join(', ')}` }
+  }
+  return { value: list }
+}
+
+/** `metadata.label`: optional readable name shown to the user (the app writes «Consulto la <label>»). Returns {value} or {error}. */
+export function parseLabel(raw) {
+  if (raw === undefined) return {}
+  if (typeof raw !== 'string' || raw.length < 3 || raw.length > 40 || /[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(raw)) {
+    return { error: 'metadata.label must be one line of 3 to 40 characters without control characters' }
+  }
+  return { value: raw }
+}
+
+// Rules for the skills zero1work loads by itself (defaultFor "zero1work"): explained in REGOLE-ZERO1WORK.md.
+const ASSISTANT = 'zero1work'
+const Z_NAME = /^zero1work-[a-z0-9]+(-[a-z0-9]+)*$/
+const Z_TEXT = /\.(md|txt)$/
+const Z_MAX_SKILLS = 8
+const Z_MAX_DESCRIPTION = 300
+const Z_MAX_GUIDE = 10_000 // SKILL.md of a skill with useFor: it travels every time such a file is created or edited
+const Z_MAX_TEXT = 30_000 // beyond this the Office panel cuts the text
+const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
+
+function zero1workErrors(name, meta, dir, files) {
+  const errors = []
+  if (!Z_NAME.test(name)) errors.push('a zero1work skill must be named zero1work-<topic>')
+  const other = files.filter((f) => !Z_TEXT.test(f.path) || f.path.startsWith('scripts/')).map((f) => f.path)
+  if (other.length) errors.push(`a zero1work skill holds only .md/.txt files and no scripts: ${other.join(', ')}`)
+  if (meta.metadata?.label === undefined) errors.push('metadata.label is required for a zero1work skill')
+  if (!SEMVER.test(meta.metadata?.version ?? '')) errors.push('metadata.version (semver, e.g. 1.0.0) is required for a zero1work skill')
+  const description = meta.description ?? ''
+  if (!description.startsWith('Usala quando')) errors.push('the description of a zero1work skill must start with «Usala quando»')
+  if (description.length > Z_MAX_DESCRIPTION) errors.push(`the description is ${description.length} characters, max ${Z_MAX_DESCRIPTION}`)
+  for (const f of files.filter((f) => Z_TEXT.test(f.path))) {
+    const length = readFileSync(join(dir, f.path), 'utf8').replace(/\r\n/g, '\n').length
+    const max = f.path === 'SKILL.md' && meta.metadata?.useFor !== undefined ? Z_MAX_GUIDE : Z_MAX_TEXT
+    if (length > max) errors.push(`${f.path} is ${length} characters, max ${max}`)
+  }
+  return errors
+}
+
+/** Rules across the zero1work skills: how many there are, one guide per file type. */
+function zero1workSetErrors(skills) {
+  const mine = skills.filter((s) => s.defaultFor?.includes(ASSISTANT))
+  const errors = []
+  if (mine.length > Z_MAX_SKILLS) errors.push(`zero1work: ${mine.length} skills with defaultFor "zero1work", max ${Z_MAX_SKILLS}`)
+  for (const type of USE_FOR) {
+    const names = mine.filter((s) => s.useFor?.includes(type)).map((s) => s.name)
+    if (names.length > 1) errors.push(`zero1work: only one skill can have useFor "${type}": ${names.join(', ')}`)
+  }
+  return errors
+}
+
 /** Shape errors of catalog.json `hostedCopies` (see scripts/sync-skills.mjs). */
 export function copyErrors(copies, root) {
   const errors = []
@@ -118,18 +179,27 @@ export function hosted(root, hostedGroups = {}, defaultSkills = [], hostedCopies
     if (!meta.license) fail('license is required')
     const defaultFor = parseDefaultFor(meta.metadata?.defaultFor)
     if (defaultFor.error) fail(defaultFor.error)
+    const useFor = parseUseFor(meta.metadata?.useFor)
+    if (useFor.error) fail(useFor.error)
+    const label = parseLabel(meta.metadata?.label)
+    if (label.error) fail(label.error)
     const files = walk(dir).sort().map((p) => {
       const bytes = readFileSync(p)
       return { path: relative(dir, p).split(sep).join('/'), size: bytes.length, sha256: sha256(bytes) }
     })
+    if (defaultFor.value?.includes(ASSISTANT)) zero1workErrors(name, meta, dir, files).forEach(fail)
     if (files.length > MAX_FILES) fail(`more than ${MAX_FILES} files`)
     if (files.reduce((n, f) => n + f.size, 0) > MAX_BYTES) fail(`larger than ${MAX_BYTES} bytes`)
     skills.push({
       name, description: meta.description ?? '', license: meta.license ?? '', category: meta.metadata?.category ?? '',
       author: meta.metadata?.author ?? '', groups: [...(name in hostedCopies ? [] : [OWN_GROUP]), ...(hostedGroups[name] ?? [])],
-      hasScripts: hasScripts(files.map((f) => f.path)), ...(defaultSkills.includes(name) ? { default: true } : {}), ...(defaultFor.value ? { defaultFor: defaultFor.value } : {}), files,
+      hasScripts: hasScripts(files.map((f) => f.path)), ...(defaultSkills.includes(name) ? { default: true } : {}), ...(defaultFor.value ? { defaultFor: defaultFor.value } : {}),
+      // zero1work: the app compares `version` with the copy it ships, and `useFor` is always explicit ([] = no file type)
+      ...(defaultFor.value?.includes(ASSISTANT) ? { version: meta.metadata?.version ?? '', useFor: useFor.value ?? [] } : useFor.value ? { useFor: useFor.value } : {}),
+      ...(label.value ? { label: label.value } : {}), files,
     })
   }
+  errors.push(...zero1workSetErrors(skills))
   for (const name of Object.keys(hostedCopies)) if (!names.includes(name)) errors.push(`hostedCopies: ${name} is not a skill hosted in skills/`)
   for (const name of defaultSkills) if (!names.includes(name)) errors.push(`defaultSkills: ${name} is not a skill hosted in skills/`)
   return { errors, skills }

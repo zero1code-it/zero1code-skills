@@ -1,12 +1,8 @@
 ---
 name: zero1work-excel
 description: >
-  Come lavorare bene sui fogli Excel: analizzare e pulire dati, creare tabelle strutturate, scrivere formule robuste
-  (riferimenti, XLOOKUP o INDICE+CONFRONTA, niente valori fissi), applicare formati numerici e date italiane, scegliere
-  grafici adatti, impostare convalide e formattazione condizionale, controllare gli errori (#N/D, #DIV/0!, #RIF!) e
-  spiegare i risultati. Da usare quando l'utente lavora su una cartella Excel o chiede di creare un file Excel (budget,
-  listino, report, tracker, riepilogo, tabella pivot), di sistemare dati, scrivere o correggere una formula, fare un
-  grafico o capire cosa dicono i numeri. Mai funzioni esterne o di rete; non inventa dati.
+  Usala quando si crea o modifica un foglio Excel (.xlsx) o si lavora sui suoi dati: pulizia, tabelle, formule, errori
+  come #N/D, formati, grafici, tabelle pivot, budget, listini, o per spiegare che cosa dicono i numeri.
 license: MIT
 metadata:
   category: Office
@@ -14,7 +10,9 @@ metadata:
   summary: "Buone pratiche per Excel: dati puliti, tabelle, formule robuste, formati italiani, grafici, convalide e controllo errori."
   groups: ["zero1work", "Office e documenti"]
   defaultFor: ["zero1work"]
-  version: "1.0.0"
+  version: "1.1.0"
+  label: "guida per Excel"
+  useFor: ["excel"]
 ---
 
 # Fogli Excel
@@ -132,8 +130,8 @@ formule → formatta. Scrivere formule con `write_range` ammette solo funzioni s
 la formula invece di insistere. Indirizzi in formato A1 con il nome del foglio quando serve (`Vendite!A1:E200`).
 
 **App desktop che crea un file Excel** (`create_document`, tipo «excel»): il contenuto è markdown; ogni foglio è una tabella
-markdown preceduta da `## Nome foglio` (oppure testo CSV con `;`). Il file ottenuto contiene **solo valori**: il testo che
-comincia con `=`, `+`, `-` o `@` resta testo, quindi **non scrivere formule**; metti nel foglio i valori già calcolati
-(controllandoli) e, se servono formule vive, di' che l'utente può aggiungerle aprendo il file in Excel. Scrivi i numeri nelle
-tabelle in italiano (`1.234,56`), intestazioni chiare e brevi, un foglio per tabella, niente celle unite, totali in una riga
-dichiarata. Valgono tutti i principi su dati puliti, intestazioni, coerenza e assenza di dati inventati.
+markdown preceduta da `## Nome foglio` (oppure testo CSV con `;`). Una formula si scrive solo con il prefisso `f=`, nomi di
+funzione inglesi e virgola come separatore (`f=SUM(B2:B10)`); una cella che comincia con `=` resta testo. Scrivi i numeri
+nelle tabelle in italiano (`1.234,56`), intestazioni chiare e brevi, un foglio per tabella, niente celle unite, totali in
+una riga dichiarata. Per grafici, formati o modifiche a un file esistente usa, se disponibili, gli strumenti sul file (con
+`document`). Valgono tutti i principi su dati puliti, intestazioni, coerenza e assenza di dati inventati.

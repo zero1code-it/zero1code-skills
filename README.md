@@ -1,6 +1,7 @@
 # zero1code-skills
 
-Catalogo delle skill di zero1code. L'app desktop legge `index.json` e installa le skill scelte dall'utente.
+Catalogo delle skill di zero1code. L'app desktop di zero1code legge `index.json` e installa le skill scelte dall'utente. In zero1work
+invece le skill sono gestite da noi e non si scelgono: vedi [REGOLE-ZERO1WORK.md](REGOLE-ZERO1WORK.md).
 
 Pubblico in lettura. Solo i collaboratori dell'organizzazione scrivono su `main`.
 
@@ -133,7 +134,14 @@ Campo facoltativo nel frontmatter di una skill ospitata: `metadata.defaultFor: [
 minuscole, cifre e `-`, da 1 a 8, senza doppioni). `build-index.mjs` lo valida e lo copia nell'indice come `defaultFor`;
 un valore non valido è un errore. Indica quali assistenti dell'app (es. `zero1work`, il pannello in Word ed Excel) la
 caricano di default; le skill senza il campo non cambiano. Lo schema resta 2: i client che non conoscono il campo lo ignorano.
-Le due skill `zero1work-word` e `zero1work-excel` sono solo testo (nessuno script) e usano `defaultFor: ["zero1work"]`.
+
+Per zero1work ci sono due campi in più, anch'essi facoltativi e copiati nell'indice: `metadata.useFor` (tipi di file per cui il
+programma carica da solo la guida: `word`, `excel`, `powerpoint`) e `metadata.label` (nome mostrato all'utente). Le skill
+`zero1work-word`, `zero1work-excel`, `zero1work-powerpoint` e `zero1work-guida` usano `defaultFor: ["zero1work"]`, sono solo
+testo e l'utente non le sceglie né le spegne. Per queste voci l'indice porta sempre `version` e `useFor` (`[]` se non sono
+la guida di un tipo di file): l'app usa la voce del catalogo al posto della copia che ha dentro solo se la sua `version` non
+è più vecchia, e un catalogo con almeno una voce zero1work con `version` è autorevole (una skill che non elenca più non si
+usa). Regole, limiti e controlli: [REGOLE-ZERO1WORK.md](REGOLE-ZERO1WORK.md).
 
 ## Controlli
 
@@ -143,6 +151,6 @@ dell'installazione; rivedi ogni script prima di aggiungere la voce.
 
 ## Formato di `index.json` (schema 2)
 
-`{ schema: 2, skills: [{ name, description, license, category, author, groups, hasScripts, default?, defaultFor?, files: [{ path, size, sha256, url? }], source?, repo?, ref?, path? }] }`.
+`{ schema: 2, skills: [{ name, description, license, category, author, groups, hasScripts, default?, defaultFor?, version?, useFor?, label?, files: [{ path, size, sha256, url? }], source?, repo?, ref?, path? }] }`.
 `url` è presente per i riferimenti ed è sempre un URL `raw.githubusercontent.com` con commit completo; l'app rifiuta
 qualsiasi altro host.

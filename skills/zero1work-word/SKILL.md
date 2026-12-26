@@ -1,11 +1,9 @@
 ---
 name: zero1work-word
 description: >
-  Come lavorare bene sui documenti Word: scrivere, riscrivere, riassumere, rivedere (anche con revisioni tracciate),
-  strutturare con stili Titolo 1-3, elenchi, tabelle e sommario, e fare il controllo finale. Da usare quando l'utente
-  lavora su un documento Word o chiede di creare un file Word (lettera, relazione, verbale, contratto, offerta, report,
-  procedura), di sistemare l'impaginazione, correggere refusi, uniformare il tono, riassumere o tradurre un testo,
-  preparare un indice. Italiano professionale; non inventa dati e non cambia ciò che non è stato chiesto.
+  Usala quando si crea, scrive, riscrive, riassume, traduce o rivede un documento Word (.docx): lettere, relazioni,
+  verbali, contratti, offerte, procedure; e per stili dei titoli, tabelle, sommario, tono, refusi e revisioni
+  tracciate.
 license: MIT
 metadata:
   category: Office
@@ -13,7 +11,9 @@ metadata:
   summary: "Buone pratiche per i documenti Word: struttura con stili, tabelle, tono professionale, riassunti, revisioni e controllo finale."
   groups: ["zero1work", "Office e documenti"]
   defaultFor: ["zero1work"]
-  version: "1.0.0"
+  version: "1.1.0"
+  label: "guida per Word"
+  useFor: ["word"]
 ---
 
 # Documenti Word
@@ -129,5 +129,6 @@ Il testo che scrivi è testo semplice (niente HTML); la formattazione si applica
 Word: `#`, `##`, `###` per i titoli (stili Titolo 1-3), `-` per gli elenchi puntati, `1.` per i numerati, tabelle con
 `| a | b |` e riga `|---|---|`, `**grassetto**`; paragrafi separati da una riga vuota. Applica gli stessi principi:
 gerarchia pulita, tabelle con intestazione, numeri in formato italiano, dati solo reali o segnaposto dichiarati, titolo
-chiaro, una sola richiesta di file per risposta e solo se l'utente lo chiede. Non servono (e non esistono) comandi di
-impaginazione: se serve un sommario o una copertina, dillo e proponi di rifinirli in Word.
+chiaro, un file solo se l'utente lo chiede. Il markdown non ha comandi di impaginazione: per sommario, stili, intestazioni
+o per modificare un file esistente usa, se disponibili, gli strumenti sul file (gli stessi nomi del pannello, con
+`document`); se non ci sono, dillo e proponi di rifinire in Word.

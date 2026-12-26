@@ -1,13 +1,13 @@
 ---
-versione: 0.15.0
-aggiornata: 2026-12-25
+versione: 1.0.0
+aggiornata: 2026-12-26
 ---
 
 # Guida a zero1work
 
 zero1work è l'assistente AI della tua azienda per ricerca, analisi, documenti e Office. Ha due parti che lavorano insieme:
 
-- **l'app desktop**: chat, librerie di documenti, ricerca sul web, creazione di file, skill e impostazioni;
+- **l'app desktop**: chat, librerie di documenti, ricerca sul web, creazione di file e impostazioni;
 - **il pannello Office**: un pannello laterale dentro Word, Excel e PowerPoint, che lavora sul documento aperto.
 
 Le tue chat sono salvate su questo computer. Questa guida è anche quella che usa l'assistente: puoi chiedergli «Come si fa…?».
@@ -16,7 +16,7 @@ Supporto: **supporto@zero1code.it**
 
 Le novità di ogni versione sono nel file delle novità, nella stessa cartella di questa guida.
 
-Librerie e cartelle (anche aziendali), scansioni, lettura approfondita, documenti lunghi e posta sono in `guida-librerie.md`, nella stessa cartella.
+Librerie e cartelle, scansioni, lettura approfondita, documenti lunghi e posta sono in `guida-librerie.md`, nella stessa cartella.
 
 ## Accesso e account
 
@@ -24,8 +24,8 @@ Librerie e cartelle (anche aziendali), scansioni, lettura approfondita, document
 - Mentre aspetti, in basso a sinistra compare «Completa l’accesso nel browser…» con il pulsante **Annulla**.
 - Se nel browser vedi «Non sei autorizzato», chiedi all'amministratore di abilitarti a zero1work.
 - Se compare «zero1work non è abilitata per il tuo account: chiedi all’amministratore.» oppure «Il tuo piano non include zero1work: chiedi all’amministratore.», la richiesta va all'amministratore, non al supporto.
-- In fondo alla barra laterale c'è il blocco dell'account: iniziale e indirizzo email, il piano («Piano: …»), una barra con il credito residuo («NN% di credito» e la data in cui si rinnova) oppure «Credito illimitato».
-- Sotto il blocco trovi **Impostazioni** e la versione («zero1work v…»).
+- In fondo alla barra laterale trovi **Impostazioni**; sotto c'è il blocco dell'account: iniziale e indirizzo email, il piano («Piano: …»), una barra con il credito residuo («NN% di credito» e la data in cui si rinnova) oppure «Credito illimitato».
+- Per ultima, in fondo, la versione («zero1work v…»).
 - **Esci** (nel blocco account o in Impostazioni › Account) chiede «Uscire dall'account?». Dopo l'uscita le chat restano salvate; se avevi collegato una casella di posta, dovrai reinserirne la password.
 - Se la sessione scade compare «La tua sessione è scaduta: accedi di nuovo (in basso a sinistra).» con il pulsante **Accedi di nuovo**.
 - Se non hai ancora fatto l'accesso e provi a scrivere: «Accedi per fare domande: usa il pulsante «Accedi» in basso a sinistra.»
@@ -69,7 +69,7 @@ Librerie e cartelle (anche aziendali), scansioni, lettura approfondita, document
 
 ## Livelli di modello e costo
 
-- In alto a sinistra, il selettore mostra il livello di risposta: **Veloce**, **Bilanciato**, **Approfondito**. In alcuni piani mostra invece i singoli modelli disponibili (vedi sotto).
+- Nel riquadro del messaggio, in basso a destra accanto al pulsante di invio, il selettore mostra il livello di risposta: **Veloce**, **Bilanciato**, **Approfondito**. In alcuni piani mostra invece i singoli modelli disponibili (vedi sotto).
 - Veloce: «Risposte rapide per domande semplici». Bilanciato: «Il giusto equilibrio fra tempo e qualità». Approfondito: «Più tempo per analisi e confronti complessi». I livelli non mostrano nomi di modelli, ma l'effetto.
 - Accanto a ogni livello compare il consumo: «consumo basso», «consumo medio», «consumo alto», oppure un'indicazione del tipo «consumo ×N» se il servizio la dichiara.
 - **Piani con i modelli singoli**: se il tuo piano è impostato così, nel selettore scegli direttamente un modello per nome. All'inizio è selezionato quello predefinito del piano; la tua scelta viene ricordata. L'indicazione di consumo compare solo se il servizio la dichiara. Vale anche per il pannello Office.
@@ -83,7 +83,9 @@ Librerie e cartelle (anche aziendali), scansioni, lettura approfondita, document
 
 ### Programmi rilevati
 
-- Impostazioni › Generale mostra «Pannello Word, Excel e PowerPoint»: **Installato**, **Non installato** o **Non verificabile**. Se non è installato: «Non è registrato per questo utente: reinstalla zero1work con il pannello incluso o chiedi all’amministratore.» Se è installato: «Registrato per questo utente: apri Word, Excel o PowerPoint e cerca zero1work tra i componenti aggiuntivi.»
+- Il pannello si installa dall'app. Nella schermata iniziale, in alto a destra, c'è il pulsante **Installa estensione Office**: compare solo se il pannello non è già installato e sul PC c'è Word, Excel o PowerPoint.
+- In alternativa: Impostazioni › Generale, «Pannello Word, Excel e PowerPoint», con **Installa** o **Rimuovi**. Lo stato è **Installato**, **Non installato**, **Non disponibile** (questa copia non contiene il componente: aggiorna zero1work o chiedi all'amministratore) o **Non verificabile**.
+- Dopo avere installato o rimosso, **chiudi e riapri Word, Excel e PowerPoint**: zero1work si trova nella scheda Home. L'installazione vale solo per il tuo utente di Windows; se le regole dell'azienda la bloccano, l'app lo dice.
 - «Programmi per PDF, ricalcolo e conversioni» elenca i programmi trovati: Word, Excel, PowerPoint, LibreOffice. **Controlla di nuovo** rilegge l'elenco. Se non c'è nessun programma: installa Microsoft Office o LibreOffice (gratuito) per PDF, ricalcolo e conversioni.
 
 ### Creare e modificare file dall'app
@@ -97,15 +99,15 @@ Librerie e cartelle (anche aziendali), scansioni, lettura approfondita, document
 
 ### Il pannello Office in Word, Excel e PowerPoint
 
-- Si apre dalla scheda Home di Word, Excel o PowerPoint (componenti aggiuntivi › zero1work). Funziona solo con Office desktop su Windows.
+- Si apre dalla scheda Home di Word, Excel o PowerPoint (pulsante zero1work). Funziona solo con Office desktop su Windows.
 - Il primo accesso mostra «Benvenuto in zero1work per …». Due modi: **Accedi con l’app zero1work** (consigliato) o **Accedi con il browser**.
 - **Abbinamento con l'app**: il pannello mostra un codice e apre l'app. Nell'app compare un avviso «Consenti»/«Rifiuta»: consenti **solo** se il codice è uguale a quello mostrato nel pannello; se non l'hai chiesto tu, scegli **Rifiuta**. Devi aver fatto l'accesso nell'app. Se l'abbinamento non è disponibile: «L’accesso con l’app non è ancora disponibile: usa il browser.»
 - La casella del pannello ha due modalità: **Modifica** (può scrivere nel documento) e **Solo chat** (risponde senza toccare il documento).
 - La riga «Allego: …» indica cosa parte con la richiesta (per esempio una selezione di N parole): la **X** («Non allegare la selezione») la esclude; **Includi** la rimette. L'assistente può comunque leggere il documento: ogni lettura compare come passo nella conversazione.
-- Pulsanti nella casella: **Cerca sul web**, **Skill**, **Allega file** (in PowerPoint **Allega presentazione**), **Richieste pronte**, **Ferma**, **Invia**.
+- Pulsanti nella casella: **Cerca sul web**, **Allega file** (in PowerPoint **Allega presentazione**), **Richieste pronte**, **Ferma**, **Invia**.
 - Sotto la casella: il **Livello** (menu), il credito («Credito NN%» o «Senza limite») e l'**Account** (indirizzo ed **Esci**).
 - In alto: scudo **Protezione dei dati** (cosa succede ai dati), **Continua sull'app desktop**, **Nuova chat** e il menu «…» con **Nuova chat**, **Compatta ora**, **Esporta chat**, **Cronologia**, **Impostazioni**, **Esci**. In Word il menu ha anche **Modifiche come revisioni**.
-- Impostazioni del pannello: «Usa skill», «Soglia di compattazione automatica», «Cronologia» (**Cancella cronologia**), «Assistenza» («Registro dettagliato», **Copia diagnostica**, **Cancella registro**) e «Cosa viene inviato».
+- Impostazioni del pannello: «Soglia di compattazione automatica», «Cronologia» (**Cancella cronologia**), «Assistenza» («Registro dettagliato», **Copia diagnostica**, **Cancella registro**) e «Cosa viene inviato».
 - **Cronologia** raggruppa le chat per data, si cerca per titolo («Cerca per titolo») e si elimina con conferma.
 
 ### Modifiche nel documento: Mantieni e Annulla
@@ -115,7 +117,7 @@ Librerie e cartelle (anche aziendali), scansioni, lettura approfondita, document
 - Gli annullamenti sopravvivono alla chiusura del pannello per un po' di tempo, quando Office dà l'indirizzo del file: riaprendo il pannello sul documento compaiono come «Modifiche di una sessione precedente».
 - Per le modifiche grandi compare prima «Sto per modificare: …» con **Applica** e **Annulla**: non è stato ancora scritto nulla. Le modifiche piccole partono subito.
 - In Word, alla prima modifica, compare «Attivare le revisioni?» con **Attiva le revisioni** o **No, grazie**. Con le revisioni attive Word segna ogni modifica del pannello e puoi accettarla o rifiutarla una per una.
-- Dopo che l'assistente ha letto contenuti esterni (pagine web, skill) compare «Modificare il documento?» con **Consenti** / **Non ora**: una sola conferma per risposta.
+- Dopo che l'assistente ha letto contenuti esterni (per esempio pagine web) compare «Modificare il documento?» con **Consenti** / **Non ora**: una sola conferma per risposta.
 
 ## Allegati
 
@@ -156,16 +158,9 @@ Librerie e cartelle (anche aziendali), scansioni, lettura approfondita, document
 - Massimo 3 ricerche per richiesta. Qui il piano può prevedere un limite giornaliero: passando sul pulsante vedi «Oggi: N di M». Se il pulsante è spento, il motivo è indicato (per esempio la ricerca web non è inclusa nel tuo piano).
 - Il blocco di codici fiscali, partite IVA, telefoni, IBAN, carte, email e numeri lunghi vale anche qui; nomi e importi non vengono bloccati.
 
-## Skill
+## Guide dell'assistente
 
-- Una skill è una guida di lavoro in solo testo: l'assistente ne legge le istruzioni quando la richiesta lo richiede. Non esegue programmi.
-- Impostazioni › **Skill**: l'interruttore «Usa skill» le attiva o spegne tutte.
-- **Aziendali**: assegnate dall'amministratore, si aggiornano da sole; puoi solo accenderle o spegnerle.
-- **Catalogo**: skill pubbliche di solo testo. **Installa** la aggiunge, **Rimuovi** la toglie, l'interruttore la accende o spegne. «Leggi tutto» / «Mostra meno» espande la descrizione. Se esiste già una skill aziendale con lo stesso nome, vale quella.
-- Se il catalogo non si carica compare un errore con **Riprova**.
-- Le skill zero1work per Word ed Excel («zero1work-word», «zero1work-excel») si installano da sole; la guida che stai leggendo è la skill «zero1work-guida». Puoi spegnerle.
-- Per usare una skill in una singola richiesta: **+** › **Skill**, poi sceglila; «Automatica (decide l'assistente)» lascia scegliere all'assistente. La skill scelta vale per la prossima richiesta.
-- Nel pannello Office il pulsante **Skill** nella casella fa la stessa cosa («Nessuna (decide il modello)»).
+L'assistente usa da solo guide interne (per esempio su come lavorare su Word, Excel e PowerPoint) e quelle preparate dalla tua azienda: non c'è nulla da scegliere, installare o accendere.
 
 ## Conferme prima delle modifiche ai file
 
@@ -182,7 +177,7 @@ L'assistente non crea, non modifica e non cancella nulla senza il tuo permesso:
 
 ## Impostazioni
 
-Le Impostazioni si aprono dal pulsante in fondo alla barra laterale. Le sezioni:
+Le Impostazioni si aprono dal pulsante **Impostazioni** nella barra laterale, sopra il tuo account. Le sezioni:
 
 - **Account**: «Collegato come», «Credito residuo», **Esci**. Senza accesso: **Accedi** (e **Annulla** mentre si attende il browser).
 - **Generale**:
@@ -193,7 +188,6 @@ Le Impostazioni si aprono dal pulsante in fondo alla barra laterale. Le sezioni:
 - **Personalizzazione**:
   - **Istruzioni personali**: testo libero che vale per ogni chat (per esempio «Rispondi in modo sintetico»), con **Salva**.
   - **Memoria**: fatti brevi su di te. L'interruttore «Usa la memoria» la accende; puoi aggiungere, modificare, eliminare ricordi o «Elimina tutti i ricordi». L'assistente può proporre di ricordare qualcosa ma salva solo se glielo permetti nella chat. Non scrivere dati dei clienti.
-- **Skill**: vedi la sezione Skill.
 - **Account di posta**: vedi la sezione Posta in `guida-librerie.md`.
 - **Dati**: «Conservazione» (90 giorni), **Elimina cronologia** (cancella tutte le chat da questo computer e dal pannello Office) ed **Elimina tutti i dati** (chat, librerie, indici e account di posta con la copia locale dei messaggi; i tuoi documenti e i file creati restano). Entrambe chiedono conferma e non si annullano. Per comparire anche nel pannello, le chat passano dal servizio di zero1work, senza essere archiviate: restano in una casella fino a quando l'altro lato le ritira (al massimo 30 giorni), cifrate sul server ma non end-to-end (il servizio le può tecnicamente leggere).
 - **Avanzate**:
@@ -218,7 +212,7 @@ Le Impostazioni si aprono dal pulsante in fondo alla barra laterale. Le sezioni:
 - Impostazioni › Informazioni mostra la versione e «Ultimo controllo aggiornamenti riuscito». **Controlla aggiornamenti** avvia un controllo subito, con l'esito: «Controllo in corso…», «Scaricamento… N%», «Sei aggiornato.», «Pronto: si installa alla chiusura.»
 - Se il controllo non riesce: «Non sono riuscito a controllare gli aggiornamenti: verifica la connessione e riprova.» Se l'installazione non parte: «Non sono riuscito ad avviare l’aggiornamento. Riprova più tardi.»
 - Alcune versioni non hanno gli aggiornamenti automatici: «Aggiornamenti automatici non attivi in questa versione.»
-- Anche l'elenco delle skill del catalogo è firmato e verificato prima dell'uso.
+- Anche le guide interne dell'assistente sono firmate e verificate prima dell'uso.
 
 ## Scorciatoie da tastiera
 
@@ -246,7 +240,7 @@ Le Impostazioni si aprono dal pulsante in fondo alla barra laterale. Le sezioni:
 - Nel pannello Office compare «Office non si è caricato» se Office non carica i suoi componenti: controlla la connessione o il proxy aziendale.
 - Per le risposte non riuscite usa **Riprova**: riprende la stessa domanda senza duplicarla.
 - Se una risposta è in corso in un'altra chat: «Una risposta è in corso in un’altra chat: attendi o fermala.»
-- Nelle librerie, un disco o una rete non raggiungibili sono segnalati sotto la cartella (vedi «Problemi con le cartelle» in `guida-librerie.md`); per le librerie aziendali compare «Cartella non raggiungibile».
+- Nelle librerie, un disco o una rete non raggiungibili sono segnalati sotto la cartella (vedi «Problemi con le cartelle» in `guida-librerie.md`).
 - Con la posta: «Il server non risponde: controlla l’indirizzo del server, la porta e la connessione a Internet.», «Il server ha impiegato troppo tempo a rispondere. Riprova fra poco.», «Connessione sicura non riuscita: controlla il server e la porta, o il certificato del server.», «Accesso rifiutato: controlla nome utente e password…»
 
 ### Quota esaurita e credito

@@ -4,6 +4,8 @@ Regole per qualunque agente di coding in questo repo. `CLAUDE.md` importa solo q
 
 Catalogo pubblico delle skill letto dall'app desktop di zero1code. Ogni modifica a una skill ricostruisce `index.json` (`node scripts/build-index.mjs`) nello stesso commit; i test (`node --test "scripts/*.test.mjs"`) devono passare.
 
+Prima di aggiungere, modificare o togliere una skill di zero1work (`zero1work-*`) leggi [REGOLE-ZERO1WORK.md](REGOLE-ZERO1WORK.md).
+
 ## Skill e comunicazione — NON NEGOZIABILE
 
 - Invoca con il tool Skill le skill pertinenti PRIMA di iniziare, non a posteriori: UI → `ui-ux-pro-max`; codice → `ponytail lite`; nessuna copre il task → `find-skills`. A fine task elenca le skill usate ("nessuna" richiede motivo).

@@ -1,6 +1,6 @@
 // node --test
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
@@ -42,13 +42,13 @@ test('default skills are marked, and a default that is not hosted here is an err
 
 test('metadata.defaultFor is validated and copied into the index', () => {
   const root = mkdtempSync(join(tmpdir(), 'skills-'))
-  skill(root, 'ok', 'name: ok\ndescription: Does.\nlicense: MIT\nmetadata:\n  defaultFor: ["zero1work"]')
+  skill(root, 'ok', 'name: ok\ndescription: Does.\nlicense: MIT\nmetadata:\n  defaultFor: ["other-app"]')
   skill(root, 'plain', 'name: plain\ndescription: Does.\nlicense: MIT')
   const { errors, skills } = hosted(root)
   assert.deepEqual(errors, [])
-  assert.deepEqual(skills.find((s) => s.name === 'ok').defaultFor, ['zero1work'])
+  assert.deepEqual(skills.find((s) => s.name === 'ok').defaultFor, ['other-app'])
   assert.equal('defaultFor' in skills.find((s) => s.name === 'plain'), false)
-  for (const bad of ['zero1work', '[]', '[1]', '["Zero 1"]', '["a","a"]']) {
+  for (const bad of ['other-app', '[]', '[1]', '["Zero 1"]', '["a","a"]']) {
     const r = mkdtempSync(join(tmpdir(), 'skills-'))
     skill(r, 'bad', `name: bad\ndescription: Does.\nlicense: MIT\nmetadata:\n  defaultFor: ${bad}`)
     assert.equal(hosted(r).errors.length, 1, bad)
@@ -117,4 +117,74 @@ test('hosted copies do not get the own group and are validated', () => {
   assert.deepEqual(r.skills[0].groups, ['Sviluppo web'])
   assert.match(hosted(root, {}, [], { copy: { ...ok.copy, ref: 'x', edits: [{ file: 'SKILL.md', from: 1 }] } }).errors.join(), /ref must be[\s\S]*edits must be/)
   assert.deepEqual(hosted(root, {}, [], { gone: ok.copy }).errors, ['hostedCopies: gone is not a skill hosted in skills/'])
+})
+
+const zero1work = ({ name = 'zero1work-word', description = 'Usala quando serve.', label = 'guida per Word', version = '1.0.0', useFor = '["word"]' } = {}) =>
+  [`name: ${name}`, `description: ${description}`, 'license: MIT', 'metadata:', '  defaultFor: ["zero1work"]',
+    ...(label === null ? [] : [`  label: "${label}"`]), ...(version === null ? [] : [`  version: "${version}"`]), ...(useFor === null ? [] : [`  useFor: ${useFor}`])].join('\n')
+
+const zErrors = (front, extra = {}, name = 'zero1work-word') => {
+  const root = mkdtempSync(join(tmpdir(), 'skills-'))
+  skill(root, name, front, extra)
+  return hosted(root).errors
+}
+
+test('a well formed zero1work skill passes; useFor and label are copied into the index', () => {
+  const root = mkdtempSync(join(tmpdir(), 'skills-'))
+  skill(root, 'zero1work-word', zero1work(), { 'references/a.md': 'x', 'b.txt': 'y' })
+  const { errors, skills } = hosted(root)
+  assert.deepEqual(errors, [])
+  assert.deepEqual(skills[0].useFor, ['word'])
+  assert.equal(skills[0].version, '1.0.0')
+  assert.equal(skills[0].label, 'guida per Word')
+  assert.match(render(skills), /"schema": 2/)
+  // useFor is always explicit for zero1work, also when the frontmatter leaves it out
+  const other = mkdtempSync(join(tmpdir(), 'skills-'))
+  skill(other, 'zero1work-word', zero1work({ useFor: null }))
+  assert.deepEqual(hosted(other).skills[0].useFor, [])
+})
+
+test('useFor and label are validated on any skill', () => {
+  for (const bad of ['word', '[]', '["pdf"]', '["word","word"]']) {
+    const errors = zErrors(`name: a\ndescription: Does.\nlicense: MIT\nmetadata:\n  useFor: ${bad}`, {}, 'a')
+    assert.equal(errors.length, 1, bad)
+    assert.match(errors[0], /useFor/)
+  }
+  for (const bad of ['ab', 'x'.repeat(41), 'guida\u0007 Word']) {
+    assert.match(zErrors(zero1work({ label: bad })).join(), /label must be/, JSON.stringify(bad))
+  }
+})
+
+test('every rule of a zero1work skill is enforced', () => {
+  assert.match(zErrors(zero1work({ name: 'other' }), {}, 'other').join(), /zero1work-<topic>/)
+  assert.match(zErrors(zero1work(), { 'data.json': '{}' }).join(), /only \.md\/\.txt/)
+  assert.match(zErrors(zero1work(), { 'scripts/a.md': 'x' }).join(), /no scripts/)
+  assert.match(zErrors(zero1work({ label: null })).join(), /label is required/)
+  assert.match(zErrors(zero1work({ version: null })).join(), /version \(semver/)
+  assert.match(zErrors(zero1work({ version: '1.0' })).join(), /version \(semver/)
+  for (const v of ['1.0.0-beta', '1.0.0+1', 'v1.0.0']) assert.match(zErrors(zero1work({ version: v })).join(), /version \(semver/, v)
+  assert.match(zErrors(zero1work({ description: 'Quando serve.' })).join(), /must start with/)
+  assert.deepEqual(zErrors(zero1work({ description: 'Usala quando '.padEnd(300, 'a') })), [])
+  assert.match(zErrors(zero1work({ description: 'Usala quando '.padEnd(301, 'a') })).join(), /301 characters, max 300/)
+  // folded description: counted after the lines are joined
+  assert.match(zErrors(zero1work({ description: `>\n  Usala quando ${'a'.repeat(150)}\n  ${'b'.repeat(150)}` })).join(), /max 300/)
+  assert.match(zErrors(zero1work(), { 'SKILL.md': `---\n${zero1work()}\n---\n${'a'.repeat(10_000)}` }).join(), /SKILL\.md is \d+ characters, max 10000/)
+  assert.deepEqual(zErrors(zero1work({ useFor: null }), { 'SKILL.md': `---\n${zero1work({ useFor: null })}\n---\n${'a'.repeat(10_000)}` }), [])
+  assert.match(zErrors(zero1work(), { 'references/a.md': 'a'.repeat(30_001) }).join(), /a\.md is 30001 characters, max 30000/)
+})
+
+test('at most one zero1work guide per file type and at most 8 zero1work skills', () => {
+  const root = mkdtempSync(join(tmpdir(), 'skills-'))
+  skill(root, 'zero1work-word', zero1work())
+  skill(root, 'zero1work-due', zero1work({ name: 'zero1work-due' }))
+  assert.match(hosted(root).errors.join(), /only one skill can have useFor "word": zero1work-due, zero1work-word/)
+  const many = mkdtempSync(join(tmpdir(), 'skills-'))
+  for (let i = 1; i <= 9; i++) skill(many, `zero1work-s${i}`, zero1work({ name: `zero1work-s${i}`, useFor: null }))
+  assert.match(hosted(many).errors.join(), /9 skills with defaultFor "zero1work", max 8/)
+})
+
+test('the skills of this repository follow the rules', () => {
+  const root = join(import.meta.dirname, '..')
+  const catalog = JSON.parse(readFileSync(join(root, 'catalog.json'), 'utf8'))
+  assert.deepEqual(hosted(root, catalog.hostedGroups, catalog.defaultSkills, catalog.hostedCopies).errors, [])
 })
