@@ -18,9 +18,9 @@
     "semantic_hash": ""
   },
   "catalog.json": {
-    "mtime": 1797866382.8477008,
-    "seen": 1797867588.6757915,
-    "ast_hash": "925522d776b3a9b09a9be9fdeae8c7e1",
+    "mtime": 1798244316.589389,
+    "seen": 1798251823.9447868,
+    "ast_hash": "a2eb3abb45621a253dd2feadba9280eb",
     "semantic_hash": ""
   },
   "index.json": {
@@ -30,15 +30,15 @@
     "semantic_hash": ""
   },
   "scripts/build-index.mjs": {
-    "mtime": 1796816022.380694,
-    "seen": 1797297596.8802872,
-    "ast_hash": "8be8f17ea2d980f4e7fc9f2d6a0f4cf1",
+    "mtime": 1798248135.5720065,
+    "seen": 1798251823.9447978,
+    "ast_hash": "91b2acba334c75b2354e30064713c1cc",
     "semantic_hash": ""
   },
   "scripts/build-index.test.mjs": {
-    "mtime": 1796816198.3614507,
-    "seen": 1797297596.8802886,
-    "ast_hash": "96cb737f1eaeeb02196fc78eb48270ea",
+    "mtime": 1798248135.6160412,
+    "seen": 1798251823.9448009,
+    "ast_hash": "e4aaa53ca272dc9dd16b9f2eb20e7cc8",
     "semantic_hash": ""
   },
   "scripts/check-upstream.mjs": {
@@ -210,9 +210,9 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1797875977.836928,
-    "seen": 1797875988.521262,
-    "ast_hash": "7ff818de1cec28b08037eb489ffb0dce",
+    "mtime": 1798244385.4250653,
+    "seen": 1798251823.9448636,
+    "ast_hash": "b47fb6d85b869c977b47e7886cf87379",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -222,9 +222,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797855568.9192708,
-    "seen": 1797860120.982808,
-    "ast_hash": "7480d9e2ce55e55b37dbfd2a4dab4c44",
+    "mtime": 1798247077.8102016,
+    "seen": 1798251823.944866,
+    "ast_hash": "b3a327d49607298526972e66e1ab6895",
     "semantic_hash": ""
   },
   "own/zero1code-security-review/infrastructure/kubernetes.md": {
@@ -498,44 +498,44 @@
     "semantic_hash": ""
   },
   "skills/zero1work-excel/SKILL.md": {
-    "mtime": 1796816137.7315655,
-    "seen": 1797297596.8803704,
-    "ast_hash": "61ce0d4941b55566ed46fe2006de1204",
+    "mtime": 1798244316.588386,
+    "seen": 1798251823.9449265,
+    "ast_hash": "349b3ab43340f54b55594c69b8bb6c6a",
     "semantic_hash": ""
   },
   "skills/zero1work-excel/references/formule.md": {
-    "mtime": 1796816137.7626495,
-    "seen": 1797297596.8803716,
+    "mtime": 1798244310.9366224,
+    "seen": 1798251823.9449277,
     "ast_hash": "fd7794a1bcfc42a937a140fdcf427143",
     "semantic_hash": ""
   },
   "skills/zero1work-excel/references/grafici-e-spiegazione.md": {
-    "mtime": 1796816137.824136,
-    "seen": 1797297596.8803725,
+    "mtime": 1798244310.944912,
+    "seen": 1798251823.9449291,
     "ast_hash": "f6bc0169ac66fb4a06ca0f3f4068994d",
     "semantic_hash": ""
   },
   "skills/zero1work-excel/references/pulizia-e-analisi.md": {
-    "mtime": 1796816137.7930825,
-    "seen": 1797297596.8803747,
+    "mtime": 1798244310.953976,
+    "seen": 1798251823.94493,
     "ast_hash": "7c5dca8db6f4cde38228d940c6f6e0d8",
     "semantic_hash": ""
   },
   "skills/zero1work-word/SKILL.md": {
-    "mtime": 1796816075.5508678,
-    "seen": 1797297596.8803759,
-    "ast_hash": "07321f93ecf7fe6f92d0b9a8882dc5b6",
+    "mtime": 1798244316.5712855,
+    "seen": 1798251823.9449396,
+    "ast_hash": "5b7e48e9240c3ea68c7699dfa06d8466",
     "semantic_hash": ""
   },
   "skills/zero1work-word/references/revisione-e-controllo.md": {
-    "mtime": 1796816075.6204329,
-    "seen": 1797297596.880377,
+    "mtime": 1798244310.9626617,
+    "seen": 1798251823.9449408,
     "ast_hash": "d516498d82da6fe328e708ea1682fa1d",
     "semantic_hash": ""
   },
   "skills/zero1work-word/references/scrittura-italiano.md": {
-    "mtime": 1796816075.588712,
-    "seen": 1797297596.880378,
+    "mtime": 1798244310.9717288,
+    "seen": 1798251823.9449418,
     "ast_hash": "afa5a912af55ead1175c440320de1a9f",
     "semantic_hash": ""
   },
@@ -552,27 +552,51 @@
     "semantic_hash": ""
   },
   "skills/zero1work-guida/SKILL.md": {
-    "mtime": 1798223456.2505667,
-    "seen": 1798241817.4880235,
-    "ast_hash": "149d0a4bfcca862e1f156924d61d5d1b",
+    "mtime": 1798244316.6174252,
+    "seen": 1798251823.944931,
+    "ast_hash": "3396c27967ddae1d70868981853490ac",
     "semantic_hash": ""
   },
   "skills/zero1work-guida/guida.md": {
-    "mtime": 1798223462.3844178,
-    "seen": 1798241817.488031,
-    "ast_hash": "69c096fd74092a6acf67d750f14a9c2c",
+    "mtime": 1798244316.7188642,
+    "seen": 1798251823.9449332,
+    "ast_hash": "cc42b86583509ddd5930965e61f6fbb6",
     "semantic_hash": ""
   },
   "skills/zero1work-guida/novita.md": {
-    "mtime": 1798223456.2505667,
-    "seen": 1798241817.4880333,
-    "ast_hash": "966b848bf274d5215ba38f36a30ef360",
+    "mtime": 1798244316.7580504,
+    "seen": 1798251823.9449344,
+    "ast_hash": "3ead2df2bf8eb0cd17ecc00064b9b587",
     "semantic_hash": ""
   },
   "skills/zero1work-guida/guida-librerie.md": {
-    "mtime": 1798223456.2505667,
-    "seen": 1798241817.488027,
-    "ast_hash": "45289248873beab1ade09703c88ed0a9",
+    "mtime": 1798244316.7580504,
+    "seen": 1798251823.944932,
+    "ast_hash": "307a114750ad83b3993b56eb45758f08",
+    "semantic_hash": ""
+  },
+  "REGOLE-ZERO1WORK.md": {
+    "mtime": 1798248191.5908701,
+    "seen": 1798251823.9448676,
+    "ast_hash": "0fd0944dd4c21d706ffc5677128174a3",
+    "semantic_hash": ""
+  },
+  "skills/zero1work-powerpoint/SKILL.md": {
+    "mtime": 1798244385.0690682,
+    "seen": 1798251823.9449358,
+    "ast_hash": "cc6befc2dbc93149c1b0bbed09ce2068",
+    "semantic_hash": ""
+  },
+  "skills/zero1work-powerpoint/references/controllo-finale.md": {
+    "mtime": 1798244385.140975,
+    "seen": 1798251823.944937,
+    "ast_hash": "5b5e42379c1fd8e82701efc719eadd49",
+    "semantic_hash": ""
+  },
+  "skills/zero1work-powerpoint/references/struttura-e-scalette.md": {
+    "mtime": 1798244385.1047392,
+    "seen": 1798251823.9449382,
+    "ast_hash": "736006a4d6dab10867b86cbd59c0b487",
     "semantic_hash": ""
   }
 }

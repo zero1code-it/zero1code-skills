@@ -45,7 +45,7 @@
   "43": "Cross-Site Request Forgery (CSRF) Prevention Reference",
   "44": "sync-skills.test.mjs",
   "45": "Injection Prevention Reference",
-  "46": "zero1code-docx/scripts/describe.py",
+  "46": "argparse",
   "47": "build-index.mjs",
   "48": "updates",
   "49": "sign-index.mjs",
@@ -62,7 +62,7 @@
   "60": "zero1code-skills",
   "61": "Documenti Word",
   "62": "Formule robuste",
-  "63": "shutil",
+  "63": "sys",
   "64": "Novità di zero1work",
   "65": "Creating a skill",
   "66": "test_pdf.py",
@@ -73,9 +73,12 @@
   "71": "Pulizia e analisi dei dati",
   "72": "Italian cases: signatures, PEC, invoices",
   "73": "Grafici e spiegazione dei risultati",
-  "74": "AGENTS.md — zero1code-skills",
+  "74": "zero1code-pptx/scripts/describe.py",
   "75": "zero1code-guida/SKILL.md",
   "76": "CLAUDE.md",
+  "77": "build-index.test.mjs",
+  "78": "replace_text.py",
   "79": "argparse",
-  "80": "check-upstream.mjs"
+  "80": "Scalette per scopo",
+  "81": "Controllo finale della presentazione"
 }
