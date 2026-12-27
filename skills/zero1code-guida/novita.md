@@ -9,6 +9,7 @@
 ## 1.8.0
 
 - **Uso del computer (sperimentale)**: l'agente può lavorare al posto tuo nelle app di Windows, usando mouse e tastiera. Si attiva da Plugin → «Uso del computer»; ogni app la autorizzi tu.
+- **Skill per i documenti rinnovate**: Word, Excel, PowerPoint e PDF creano e modificano i file meglio.
 - **Fix e interventi di performance**.
 
 ## 1.7.1
