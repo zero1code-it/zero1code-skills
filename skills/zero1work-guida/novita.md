@@ -6,9 +6,9 @@
 
 # Novità di zero1work
 
-## 1.0.0
+## 1.0.1
 
-- Per documenti più elaborati l'assistente può scrivere ed eseguire un piccolo programma in un ambiente isolato, senza Internet e solo su copie dei file; valgono le stesse conferme degli altri file.
+- Per documenti più elaborati l'assistente può scrivere ed eseguire un piccolo programma sul tuo PC, anche con Office; per il file creato valgono le stesse conferme degli altri file.
 - Puoi consentire la creazione dei file nuovi in Risultati con «Consenti per questa chat», fino alla chiusura dell'app; la scheda del file ha «Anteprima», «Apri» e un menu con le altre azioni.
 - Le citazioni sono numeri, uno per documento, con un riquadro che mostra pagine e brani; il pannello a destra ha le schede «Anteprima» e «Origini».
 - Nelle librerie i file letti in parte sono distinti da quelli non letti, con «Rileggi con AI» per le scansioni.

@@ -38,7 +38,7 @@ Pubblico in lettura. Solo i collaboratori dell'organizzazione scrivono su `main`
 da zero dalla documentazione pubblica delle librerie (non derivano da altre skill). Ognuna ha script di controllo
 (`describe.py --check`), aiuti per ciò che le librerie non fanno (`helpers.py`) e, dove serve, modifiche tracciate
 (`track.py`), ricalcolo delle formule (`recalc.py`), compilazione di modelli (`replace_text.py`) e anteprima
-(`render.py`, richiede LibreOffice). I test Python sono in `tests/` (`python -m unittest discover -s tests`).
+(`render.py`, richiede LibreOffice). I test Python sono in `tests/` (uno per volta, `python -m unittest tests/test_docx.py`: le skill hanno moduli con lo stesso nome).
 
 ## Aggiungere una skill nostra
 

@@ -129,7 +129,7 @@ jobs:
           test -z "$(git status --porcelain)"
           python -m pip install --require-hashes --no-deps -r .github/requirements.txt
           env -u GITHUB_TOKEN node --test "scripts/*.test.mjs"
-          env -u GITHUB_TOKEN python -m unittest discover -s tests
+          for t in tests/test_*.py; do env -u GITHUB_TOKEN python -m unittest "$t" || exit 1; done
           node scripts/build-index.mjs --check
           node scripts/sign-index.mjs verify index.json keys/skills-index-public-key.pem
           auth=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)
