@@ -38,11 +38,12 @@ Pubblico in lettura. Solo i collaboratori dell'organizzazione scrivono su `main`
 da zero dalla documentazione pubblica delle librerie (non derivano da altre skill). Ognuna ha script di controllo
 (`describe.py --check`), aiuti per ciò che le librerie non fanno (`helpers.py`) e, dove serve, modifiche tracciate
 (`track.py`), ricalcolo delle formule (`recalc.py`), compilazione di modelli (`replace_text.py`) e anteprima
-(`render.py`, richiede LibreOffice). I test Python sono in `tests/` (uno per volta, `python -m unittest tests/test_docx.py`: le skill hanno moduli con lo stesso nome).
+(`render.py`, con Microsoft Office su Windows o con LibreOffice). In `xlsx` il ricalcolo usa Excel (`excel.py`) o LibreOffice (`recalc.py`);
+l'aggiunta di righe e colonne (`append-row`, `append-column`) richiede Excel su Windows e, se una formula è dubbia, elenca le scelte senza salvare. I test Python sono in `tests/` (uno per volta, `python -m unittest tests/test_docx.py`: le skill hanno moduli con lo stesso nome).
 
 ## Aggiungere una skill nostra
 
-1. Crea `skills/<nome>/SKILL.md` (nome = cartella: minuscole, cifre, `.`, `_`, `-`).
+1. Crea `skills/<nome>/SKILL.md` (nome = cartella: minuscole, cifre e trattini singoli, massimo 64 caratteri; con altri caratteri l'agente di zero1code scarta la skill).
 2. Frontmatter obbligatorio:
 
    ```yaml
@@ -63,7 +64,8 @@ da zero dalla documentazione pubblica delle librerie (non derivano da altre skil
    richiesta); `metadata.summary` è la riga che l'app mostra alla persona nel pannello Skill; `metadata.groups` (al
    massimo 5, uguali a quelli di `hostedGroups`) serve all'app per le skill già installate.
 
-3. `node scripts/build-index.mjs` rigenera `index.json`; committalo con la skill.
+3. `node scripts/build-index.mjs` rigenera `index.json`; firmalo e committalo con la skill. I file di testo hanno fine riga LF: con CRLF il generatore si
+   ferma, perché gli sha256 non corrisponderebbero ai file scaricati.
 
 **Versione**: `metadata.version` (`x.y.z`) è obbligatoria per le skill scritte da noi e finisce nell'indice come `version`.
 A ogni modifica del contenuto va aumentata: PATCH per correzioni, MINOR per novità, MAJOR se cambia il modo di usarla. Il
