@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "index.json": {
-    "mtime": 1798398238.8971334,
-    "seen": 1798398249.8814056,
-    "ast_hash": "b955546185dcf90693ac2b8026fd4b7e",
+    "mtime": 1798400066.0837796,
+    "seen": 1798400353.279933,
+    "ast_hash": "21355c46e2f0b886b3d1fb29e0028fe2",
     "semantic_hash": ""
   },
   "scripts/build-index.mjs": {
@@ -126,9 +126,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798379816.642692,
-    "seen": 1798390347.703774,
-    "ast_hash": "54c6d69402bf7bb7925f45998bf41cb6",
+    "mtime": 1798398618.411225,
+    "seen": 1798400353.2799907,
+    "ast_hash": "f7155e1625dd96e07872bdfa03ba37ee",
     "semantic_hash": ""
   },
   "skills/zero1code-guida/SKILL.md": {
@@ -162,27 +162,27 @@
     "semantic_hash": ""
   },
   "skills/zero1work-guida/SKILL.md": {
-    "mtime": 1798390232.00535,
-    "seen": 1798390347.7038703,
-    "ast_hash": "c763f5b796938c7e44f58b6d8e621219",
+    "mtime": 1798398529.3509386,
+    "seen": 1798400353.2800834,
+    "ast_hash": "1c898124672e4c8c5e1fde5fa4b8ef79",
     "semantic_hash": ""
   },
   "skills/zero1work-guida/guida.md": {
-    "mtime": 1798390231.957271,
-    "seen": 1798390347.7038727,
-    "ast_hash": "6f8deff404f7849e7ac2c3dfe5640fa6",
+    "mtime": 1798398529.3509386,
+    "seen": 1798400353.2800865,
+    "ast_hash": "2e2706016d78405751d42a7ed7de1657",
     "semantic_hash": ""
   },
   "skills/zero1work-guida/novita.md": {
-    "mtime": 1798390241.302496,
-    "seen": 1798390347.7038739,
-    "ast_hash": "80c1cb42f68ddc51ea9c4340d8d1a009",
+    "mtime": 1798398529.3529453,
+    "seen": 1798400353.2800877,
+    "ast_hash": "a863c71f602f55e185cdda9a4132a909",
     "semantic_hash": ""
   },
   "skills/zero1work-guida/guida-librerie.md": {
-    "mtime": 1798390231.9363172,
-    "seen": 1798390347.7038713,
-    "ast_hash": "305062c52367440327c2da6f27368b8b",
+    "mtime": 1798398529.3509386,
+    "seen": 1798400353.280085,
+    "ast_hash": "80b51ad1dc90ce5c21dbb9563bb92048",
     "semantic_hash": ""
   },
   "REGOLE-ZERO1WORK.md": {

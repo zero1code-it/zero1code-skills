@@ -1,17 +1,17 @@
 # Graph Report - zero1code-skills  (2026-12-27)
 
 ## Corpus Check
-- 127 files · ~253,144 words
+- 127 files · ~253,261 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 15 file(s) not represented in the graph (top: (none) 13, .sig 1, .0 1)
 
 ## Summary
-- 3545 nodes · 6031 edges · 177 communities (142 shown, 35 thin omitted)
+- 3546 nodes · 6032 edges · 171 communities (135 shown, 36 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 119 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c893cfd5`
+- Built from commit: `0a825f5c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -111,14 +111,14 @@
 - add_bar_chart
 - DocxSecondReview
 - replace_text.py
-- set_text
+- _name
 - DocxFourthReview
 - .state
-- examine
+- check.yml
 - add_chart
 - style
 - inline
-- main
+- copy
 - Block
 - compare
 - Fogli Excel
@@ -136,27 +136,23 @@
 - Refused
 - upstream.yml
 - Documenti PDF
-- check
-- refs.py
+- Job
+- readers
 - explained
 - Excel workbooks with openpyxl (and pandas for analysis) (beta)
 - Formule robuste
 - add_field
 - graphify reference: extra exports and benchmark
-- low_contrast
 - Creating a skill
-- split_reference
 - plan
 - Process
 - Document types
 - Scrittura professionale in italiano
-- _resolve
+- _line_copy
 - PageCount
 - Revisione e controllo finale
 - layout
 - missing_glyphs
-- content_changes
-- part_changes
 - Scalette per scopo
 - Editing an existing workbook
 - graphify reference: query, path, explain
@@ -170,8 +166,6 @@
 - Italian cases: signatures, PEC, invoices
 - OCR, hard tables, conversion to PDF
 - Design choices
-- compare
-- _shapes
 - Grafici e spiegazione dei risultati
 - Doc
 - graphify reference: add a URL and watch a folder
@@ -213,22 +207,22 @@
 ## Import Cycles
 - None detected.
 
-## Communities (177 total, 35 thin omitted)
+## Communities (171 total, 36 thin omitted)
 
 ### Community 0 - "pptx/scripts/helpers.py"
-Cohesion: 0.06
-Nodes (19): add_bullets(), add_picture_fit(), add_table(), add_textbox(), _as_presentation(), _border(), _chart_props(), _column() (+11 more)
+Cohesion: 0.05
+Nodes (24): add_bullets(), add_footer(), add_picture_fit(), add_table(), add_textbox(), _as_presentation(), _border(), _chart_props() (+16 more)
 
 ### Community 1 - "make_form.py"
 Cohesion: 0.14
 Nodes (4): build(), check_keys(), contrast(), Theme
 
 ### Community 2 - "revisions.py"
-Cohesion: 0.06
-Nodes (44): _clean_fields(), context(), keep(), reject(), revised(), walk(), _clean_part(), _code_runs() (+36 more)
+Cohesion: 0.10
+Nodes (26): _blocks(), _comments(), _drop(), _is_revision(), _join(), _key(), _links(), load() (+18 more)
 
 ### Community 3 - "pptx_slides.py"
-Cohesion: 0.12
+Cohesion: 0.13
 Nodes (28): _whole(), agenda(), _area(), _box(), chart_slide(), closing(), _common(), comparison() (+20 more)
 
 ### Community 4 - "C# / .NET Security Patterns"
@@ -272,8 +266,8 @@ Cohesion: 0.04
 Nodes (44): ABAP Command Injection (Dynamic Code Generation), ABAP Security Patterns, Authorization check without effect, Back Doors and Obscured Code, Check Context, Check Context, Check Context, Check Context (+36 more)
 
 ### Community 14 - "pptx/scripts/render.py"
-Cohesion: 0.08
-Nodes (19): find_program(), find_soffice(), glob_escape(), has_user_window(), is_svg(), Job, layout_deck(), _local_css() (+11 more)
+Cohesion: 0.11
+Nodes (17): find_soffice(), glob_escape(), has_user_window(), is_svg(), layout_deck(), _local_css(), low_integrity(), main() (+9 more)
 
 ### Community 15 - "Tracker"
 Cohesion: 0.07
@@ -284,8 +278,8 @@ Cohesion: 0.06
 Nodes (32): Accesso, account e credito, Aggiornamenti, Archiviare e ripristinare una chat, Aree di lavoro, Attività di automazione, Ciclo dell'agente, Comandi principali, Conversazioni lunghe e «Compatta ora» (+24 more)
 
 ### Community 17 - "excel.py"
-Cohesion: 0.09
-Nodes (20): available(), check_formula(), column_number(), fail(), _job(), low_integrity(), main(), planner() (+12 more)
+Cohesion: 0.10
+Nodes (17): available(), check_formula(), column_number(), fail(), _job(), low_integrity(), main(), powershell() (+9 more)
 
 ### Community 18 - "Security Misconfiguration Reference"
 Cohesion: 0.05
@@ -356,8 +350,8 @@ Cohesion: 0.09
 Nodes (15): attached(), _bound(), context(), _control_filled(), _drop_breaks(), elsewhere(), _field_content(), _first_copy() (+7 more)
 
 ### Community 37 - "add_slide"
-Cohesion: 0.08
-Nodes (19): add_footer(), add_slide(), _common_transition(), duplicate_slide(), _find_layout(), _inherited_props(), move_slide(), new_deck() (+11 more)
+Cohesion: 0.07
+Nodes (24): add_slide(), add_table_row(), _cannot_copy(), shapes(), _common_transition(), delete_slide(), duplicate_slide(), _find_layout() (+16 more)
 
 ### Community 38 - "comments.py"
 Cohesion: 0.11
@@ -404,8 +398,8 @@ Cohesion: 0.12
 Nodes (15): patterns, patterns, prefix, default-days, actions, ci-python, interval, updates (+7 more)
 
 ### Community 49 - "check.yml"
-Cohesion: 0.09
-Nodes (22): runs-on, steps, timeout-minutes, concurrency, cancel-in-progress, group, jobs, check (+14 more)
+Cohesion: 0.17
+Nodes (12): runs-on, steps, timeout-minutes, jobs, check, run, uses, with (+4 more)
 
 ### Community 50 - "run"
 Cohesion: 0.14
@@ -452,8 +446,8 @@ Cohesion: 0.07
 Nodes (26): Angular, Content Security Policy (CSP), Cross-Site Scripting (XSS) Prevention Reference, CSS Context, Dangerous Sources, Django/Jinja2, DOM-based XSS Prevention, Framework-Specific Considerations (+18 more)
 
 ### Community 64 - "Novità di zero1work"
-Cohesion: 0.29
-Nodes (6): 0.12.0, 0.13.0, 0.14.0, 0.14.1, 1.0.1, Novità di zero1work
+Cohesion: 0.25
+Nodes (7): 0.12.0, 0.13.0, 0.14.0, 0.14.1, 1.0.1, 1.0.2, Novità di zero1work
 
 ### Community 65 - "What You Must Do When Invoked"
 Cohesion: 0.08
@@ -461,7 +455,7 @@ Nodes (25): For /graphify add and --watch, For /graphify query, For the commit h
 
 ### Community 66 - "sys"
 Cohesion: 0.09
-Nodes (9): main(), main(), main(), find_soffice(), main(), montage(), output_folder(), to_pdf() (+1 more)
+Nodes (9): main(), find_program(), main(), find_soffice(), main(), montage(), output_folder(), to_pdf() (+1 more)
 
 ### Community 67 - "File Security Reference"
 Cohesion: 0.08
@@ -496,12 +490,12 @@ Cohesion: 0.24
 Nodes (6): catalog, files, REF, skill(), withVersion(), zErrors()
 
 ### Community 78 - "pptx/scripts/describe.py"
-Cohesion: 0.15
-Nodes (6): chart_values(), _digest(), _number(), package_texts(), unfilled(), _xlsx_strings()
+Cohesion: 0.04
+Nodes (51): alternate_content(), backdrop(), _chain(), chart_defects(), chart_titles(), chart_values(), check(), examine() (+43 more)
 
 ### Community 79 - "docx/scripts/render.py"
 Cohesion: 0.06
-Nodes (30): _attr(), authors(), _chunks(), Fields, find_soffice(), form_fields(), has_visible_window(), has_word() (+22 more)
+Nodes (31): _attr(), authors(), _chunks(), Fields, find_soffice(), form_fields(), has_visible_window(), has_word() (+23 more)
 
 ### Community 80 - "Business Logic Security Reference"
 Cohesion: 0.08
@@ -516,7 +510,7 @@ Cohesion: 0.09
 Nodes (22): 1. GET Requests for State Changes, 1. Synchronizer Token Pattern, 2. CORS Misconfiguration, 2. Double Submit Cookie Pattern (Stateless), 3. SameSite Cookie Attribute, 3. Token in URL, 4. Custom Request Headers, Attack Scenario (+14 more)
 
 ### Community 83 - "pptx_theme.py"
-Cohesion: 0.20
+Cohesion: 0.19
 Nodes (15): apply_theme(), contrast(), _csld(), _emu(), _fill(), _footers(), _layouts(), level() (+7 more)
 
 ### Community 84 - "element"
@@ -552,8 +546,8 @@ Cohesion: 0.13
 Nodes (4): build(), check_printed(), front_matter(), Heading
 
 ### Community 97 - "add_bar_chart"
-Cohesion: 0.12
-Nodes (11): Add a row to a table, Add a slide in the deck's own style, Change text without losing formatting, Duplicate, reorder, remove, Editing recipes, Translate, Update a native chart, add_bar_chart() (+3 more)
+Cohesion: 0.15
+Nodes (10): Add a row to a table, Add a slide in the deck's own style, Change text without losing formatting, Duplicate, reorder, remove, Editing recipes, Translate, Update a native chart, add_bar_chart() (+2 more)
 
 ### Community 98 - "DocxSecondReview"
 Cohesion: 0.23
@@ -563,13 +557,13 @@ Nodes (4): control(), DocxSecondReview, paragraphs(), problems()
 Cohesion: 0.18
 Nodes (6): glued(), main(), occurrences(), paragraphs(), replace_in_paragraph(), replace_in_runs()
 
-### Community 100 - "set_text"
-Cohesion: 0.15
-Nodes (9): add_table_row(), _cannot_copy(), shapes(), delete_slide(), _forget_titles(), _local(), _set_run(), set_text() (+1 more)
+### Community 100 - "_name"
+Cohesion: 0.19
+Nodes (14): _clean_fields(), context(), keep(), reject(), revised(), walk(), _clean_part(), _code_runs() (+6 more)
 
-### Community 103 - "examine"
+### Community 103 - "check.yml"
 Cohesion: 0.18
-Nodes (10): _chain(), chart_defects(), examine(), estimated_overflow(), _first(), has_alt(), inches(), _props() (+2 more)
+Nodes (10): concurrency, cancel-in-progress, group, name, on, pull_request, push, permissions (+2 more)
 
 ### Community 104 - "add_chart"
 Cohesion: 0.18
@@ -579,13 +573,13 @@ Nodes (9): add_chart(), _contrast_on_white(), _distance(), _line(), _mix(), seri
 Cohesion: 0.23
 Nodes (10): _add_num(), apply_theme(), _find_style(), _font(), _new_num(), numbered(), _numbering(), _restart_num() (+2 more)
 
-### Community 107 - "main"
-Cohesion: 0.17
-Nodes (9): describe(), frames_of(), main(), not_checked(), notes_text(), package_problems(), signed(), text_changes() (+1 more)
+### Community 107 - "copy"
+Cohesion: 0.28
+Nodes (4): _copy_run(), _replace_code(), _restore_fields(), text_of()
 
 ### Community 109 - "compare"
-Cohesion: 0.18
-Nodes (7): check_new_line(), compare(), now_at(), shown(), _equal(), move_address(), _same()
+Cohesion: 0.13
+Nodes (12): show_pending(), _cells(), check_new_line(), compare(), now_at(), shown(), _covers(), _equal() (+4 more)
 
 ### Community 110 - "Fogli Excel"
 Cohesion: 0.15
@@ -628,8 +622,8 @@ Cohesion: 0.22
 Nodes (6): autofit_columns(), cell_length(), col_width(), _even_cards(), px(), shown_length()
 
 ### Community 123 - "Refused"
-Cohesion: 0.22
-Nodes (5): _line_copy(), Refused, _retoken(), _structured(), _tokens()
+Cohesion: 0.40
+Nodes (3): Refused, _retoken(), _tokens()
 
 ### Community 124 - "upstream.yml"
 Cohesion: 0.20
@@ -639,17 +633,13 @@ Nodes (9): concurrency, cancel-in-progress, group, name, on, schedule, workflow_
 Cohesion: 0.20
 Nodes (9): 1. Scegli la strada giusta, 2. Leggere e riassumere, 3. Creare un PDF, 4. Pagine: unire, dividere, riordinare, 5. Moduli, 6. Limiti da dire chiaramente, 7. Strumenti, 8. Controllo finale (+1 more)
 
-### Community 126 - "check"
-Cohesion: 0.24
-Nodes (7): alternate_content(), check(), _inventory(), is_picture(), overlaps(), theme_of(), walk()
-
-### Community 127 - "refs.py"
-Cohesion: 0.27
-Nodes (5): code_of(), _filled(), first_data_line(), scan(), volatile_cells()
+### Community 127 - "readers"
+Cohesion: 0.25
+Nodes (6): code_of(), readers(), add(), judge(), scan(), volatile_cells()
 
 ### Community 128 - "explained"
 Cohesion: 0.24
-Nodes (7): _address(), _evaluate(), explained(), readers(), add(), judge(), _references()
+Nodes (6): _address(), _boxes(), _evaluate(), explained(), _operands(), _references()
 
 ### Community 129 - "Excel workbooks with openpyxl (and pandas for analysis) (beta)"
 Cohesion: 0.20
@@ -663,21 +653,13 @@ Nodes (9): Casi limite, Formule robuste, Funzioni utili, Funzioni vietate (mai s
 Cohesion: 0.22
 Nodes (8): graphify reference: extra exports and benchmark, Step 6b - Wiki (only if --wiki flag), Step 7 - Neo4j export (only if --neo4j or --neo4j-push flag), Step 7a - FalkorDB export (only if --falkordb or --falkordb-push flag), Step 7b - SVG export (only if --svg flag), Step 7c - GraphML export (only if --graphml flag), Step 7d - MCP server (only if --mcp flag), Step 8 - Token reduction benchmark (only if total_words > 5000)
 
-### Community 133 - "low_contrast"
-Cohesion: 0.25
-Nodes (5): backdrop(), colour_of(), contrast(), _inside(), low_contrast()
-
 ### Community 134 - "Creating a skill"
 Cohesion: 0.22
 Nodes (8): 1. Understand the task (ask, don't guess), 2. Write the description first, 3. Propose summary, author, groups and version, 4. Write the body, 5. Save it, 6. Test it with the user, Creating a skill, Improving an existing skill
 
-### Community 135 - "split_reference"
-Cohesion: 0.25
-Nodes (5): block_of(), _cells(), _covers(), _part(), split_reference()
-
 ### Community 136 - "plan"
-Cohesion: 0.36
-Nodes (6): move(), plan(), area(), settle(), verdict(), _text()
+Cohesion: 0.20
+Nodes (10): planner(), block_of(), _filled(), first_data_line(), move(), plan(), area(), settle() (+2 more)
 
 ### Community 137 - "Process"
 Cohesion: 0.25
@@ -691,9 +673,9 @@ Nodes (6): Charts, Document types, Look and document types, Tables, Themes, add_
 Cohesion: 0.25
 Nodes (7): Documenti tipici, Forme tipiche da controllare, Frasi, Registro e tono, Scrittura professionale in italiano, Terminologia, Traduzione
 
-### Community 140 - "_resolve"
-Cohesion: 0.29
-Nodes (4): _boxes(), _name_target(), _operands(), _resolve()
+### Community 140 - "_line_copy"
+Cohesion: 0.24
+Nodes (5): _line_copy(), _name_target(), _resolve(), split_reference(), _structured()
 
 ### Community 143 - "Revisione e controllo finale"
 Cohesion: 0.29
@@ -706,14 +688,6 @@ Nodes (7): layout(), foot(), height_of(), radio_rows(), room(), text(), widget()
 ### Community 145 - "missing_glyphs"
 Cohesion: 0.29
 Nodes (4): missing_glyphs(), paint(), fit(), paint_text()
-
-### Community 146 - "content_changes"
-Cohesion: 0.29
-Nodes (3): chart_titles(), content_changes(), _meaning()
-
-### Community 147 - "part_changes"
-Cohesion: 0.33
-Nodes (4): _kind(), part_changes(), contents(), _parts()
 
 ### Community 148 - "Scalette per scopo"
 Cohesion: 0.29
@@ -759,14 +733,6 @@ Nodes (4): Conversion to PDF, OCR, hard tables, conversion to PDF, Scanned PDFs,
 Cohesion: 0.40
 Nodes (4): Design choices, One visual element per slide, serving the message, The user's template, Theme by subject
 
-### Community 161 - "compare"
-Cohesion: 0.40
-Nodes (4): compare(), _moved(), _shape_changes(), inch()
-
-### Community 162 - "_shapes"
-Cohesion: 0.40
-Nodes (3): _links(), _paragraphs(), _shapes()
-
 ### Community 163 - "Grafici e spiegazione dei risultati"
 Cohesion: 0.40
 Nodes (4): Grafici e spiegazione dei risultati, Preparazione, Quale grafico, Spiegare un grafico o una tabella
@@ -784,22 +750,22 @@ Cohesion: 0.50
 Nodes (3): Designed PDFs with make_pdf.py, Front matter, Types (`--type`, or `type:` in the front matter)
 
 ## Knowledge Gaps
-- **35 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **36 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `PdfTests` connect `PdfTests` to `run`, `sys`, `skipIf`, `.raw_form`, `.tool`, `.fill_both_ways`, `.test_no_library_starts_a_program_planted_in_the_current_folder`?**
-  _High betweenness centrality (0.024) - this node is a cross-community bridge._
-- **Should `pptx/scripts/helpers.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.06462585034013606 - nodes in this community are weakly interconnected._
 - **Why does `PptxScripts` connect `PptxScripts` to `pptx/scripts/helpers.py`?**
-  _High betweenness centrality (0.022) - this node is a cross-community bridge._
+  _High betweenness centrality (0.020) - this node is a cross-community bridge._
+- **Should `pptx/scripts/helpers.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.05084745762711865 - nodes in this community are weakly interconnected._
+- **Why does `run()` connect `PptxScripts` to `pptx/scripts/helpers.py`, `sys`?**
+  _High betweenness centrality (0.017) - this node is a cross-community bridge._
 - **Should `make_form.py` be split into smaller, more focused modules?**
   _Cohesion score 0.14166666666666666 - nodes in this community are weakly interconnected._
-- **Why does `run()` connect `run` to `PdfTests`, `sys`, `skipIf`, `.raw_form`, `.tool`, `.fill_both_ways`?**
-  _High betweenness centrality (0.021) - this node is a cross-community bridge._
+- **Why does `XlsxScripts` connect `XlsxScripts` to `run`, `sys`, `.rewrite`, `skipUnless`, `.state`?**
+  _High betweenness centrality (0.016) - this node is a cross-community bridge._
 - **Should `revisions.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.058385093167701865 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.10452961672473868 - nodes in this community are weakly interconnected._
 - **Should `pptx_slides.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.12329931972789115 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.1276595744680851 - nodes in this community are weakly interconnected._
