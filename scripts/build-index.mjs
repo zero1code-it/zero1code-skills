@@ -209,6 +209,8 @@ export function hosted(root, hostedGroups = {}, defaultSkills = [], hostedCopies
     if (label.error) fail(label.error)
     const files = walk(dir).sort().map((p) => {
       const bytes = readFileSync(p)
+      // Git stores LF (.gitattributes): with CRLF here the sha256 would not match what users download.
+      if (!bytes.includes(0) && bytes.includes('\r\n')) fail(`${relative(dir, p)}: CRLF line endings, use LF`)
       return { path: relative(dir, p).split(sep).join('/'), size: bytes.length, sha256: sha256(bytes) }
     })
     if (defaultFor.value?.includes(ASSISTANT)) zero1workErrors(name, meta, dir, files).forEach(fail)

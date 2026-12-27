@@ -233,48 +233,48 @@
         },
         {
           "path": "SKILL.md",
-          "size": 9639,
-          "sha256": "a7865f05021ae38593aa689330250de2907dd67561cda6b675af08c62f16c9f0"
+          "size": 9495,
+          "sha256": "7a850262c4a508c2c5ed496ea4452ff8d9688cba2243be2e2aad27fc6a307426"
         },
         {
           "path": "references/design.md",
-          "size": 2454,
-          "sha256": "0ff404dc6994ee63816fd6590822746df29991cc95b3e24261c38c34dc68e15f"
+          "size": 2414,
+          "sha256": "3d8a66ee42b3791ff985cf41de970fcc47adfa3f185e33ff8605c0c31f523f9b"
         },
         {
           "path": "references/editing.md",
-          "size": 2604,
-          "sha256": "4c95eec51c2b9f03ed6fa01ef0d5b0689bd70e87114db68e0412073fe926a1b1"
+          "size": 2547,
+          "sha256": "a911cd5a0f89d2710887f4cfb62192067916290a1ff85b75127b717731a14348"
         },
         {
           "path": "scripts/comments.py",
-          "size": 10521,
-          "sha256": "04484b03ed4d544088a7aca166b1e51477fb3235c0ab1b5adff9c0ed3c7a5f85"
+          "size": 10265,
+          "sha256": "53a1bedbbd3752c7d75d0170156048a0211f745ac65d00dc2981179de586f3a2"
         },
         {
           "path": "scripts/describe.py",
-          "size": 18149,
-          "sha256": "86f842c09ae29a1415bdbbd8379cf02ee7959ad2b36815e54da4dfcd370ea481"
+          "size": 17795,
+          "sha256": "658d6f5c1842dc98c9136aceeb349690f855121f067506b546d9a7c624eee899"
         },
         {
           "path": "scripts/helpers.py",
-          "size": 56509,
-          "sha256": "6e29f9a458179bb25d0b58e18276dd88fd05bd2e4cb07e6e31a1ea8186493685"
+          "size": 55253,
+          "sha256": "a8a53f979a93a0f0540c01d4986b3fd61e9709d499c6ce8625584b531c51a957"
         },
         {
           "path": "scripts/render.py",
-          "size": 61793,
-          "sha256": "d217aa7364e8fe42129382bdfa7f3ed0d5f08874ea901b6d16dba9e102756353"
+          "size": 60557,
+          "sha256": "db5646471b15efbbb6f530795ae9597f0db6c58cf2e99c0dd7233ee0bd35eb46"
         },
         {
           "path": "scripts/revisions.py",
-          "size": 21835,
-          "sha256": "e75574e18a024c1652471959829f8a008b6ee782e771a87eb07149ce92045cda"
+          "size": 21367,
+          "sha256": "156640fddb9a152ab634fd5d016e3bc1b034be6829b38ca1c732bfeb07114595"
         },
         {
           "path": "scripts/track.py",
-          "size": 24875,
-          "sha256": "32eb56689bf927dd0a28d2cd80532714f46bd6100d2bca49cd0bba6c120abded"
+          "size": 24367,
+          "sha256": "a9fbf1bef3e30e94a362fc6af5313d21e81745758a38078f9cf29c7ad535c6d3"
         },
         {
           "path": "zero1work/guida.md",
@@ -1275,43 +1275,43 @@
         },
         {
           "path": "references/design.md",
-          "size": 1125,
-          "sha256": "d84049f7ea18b482f53f876e5defaa08a8448dd073fb78e4fff1c3722725a9fe"
+          "size": 1100,
+          "sha256": "4e08b0da5bc06502b0ba90e69d2ceebf89cc72f1f20bf5da29633a9f86a04d58"
         },
         {
           "path": "references/recipes.md",
-          "size": 3348,
-          "sha256": "7ff8624088e46ddada8c857e87f09ebc4fd0d7ba8c67792a844436cad597f544"
+          "size": 3287,
+          "sha256": "12640fb2f10cd5b7d67447cfa89facbf6ad1caceaba0489be38c80b6e0c37b6e"
         },
         {
           "path": "scripts/describe.py",
-          "size": 52015,
-          "sha256": "faa52f1949c395deb0cc043000b9fcbb77548237ba47fffa3214895ca04303b6"
+          "size": 51027,
+          "sha256": "449b1f80f0c8e208e6c550e947f489bc240b18be74edc547a3ea661a317f5d34"
         },
         {
           "path": "scripts/helpers.py",
-          "size": 49779,
-          "sha256": "375f578808fa6d176731826657e1b4b7d717b34cab45970701ecf5ff44e7afa3"
+          "size": 48819,
+          "sha256": "a1d23e6ae21a07d9dabf67c33e88316a0536b654c899cb3e94b28ff0f2e6ca6f"
         },
         {
           "path": "scripts/pptx_slides.py",
-          "size": 24564,
-          "sha256": "acd83f3ec2949510379cff44b5da497bcdaf3a57319b8d11e0423f344b97d230"
+          "size": 24082,
+          "sha256": "8c5fb9fc4774af1e32fe103a9084038817d8342e57485798e28ebd0f22150e87"
         },
         {
           "path": "scripts/pptx_theme.py",
-          "size": 12586,
-          "sha256": "4822e93052533c03edc5714f499be6af6d74e9a60d20a2d7ebd3f609b25f59af"
+          "size": 12364,
+          "sha256": "01aa35c0c5a75499548af6bce038c7dbc3b189c52744b6b84fb6aa00fc1e1f25"
         },
         {
           "path": "scripts/render.py",
-          "size": 25287,
-          "sha256": "94070db57157d0255954c2fac5ad342ffbbe1adfbdf5904f7ba6b30f116f09a4"
+          "size": 24761,
+          "sha256": "f6cce68a3186dc816d93d2359b9572a9771bb2e2b988e161d839e8269bebf41e"
         },
         {
           "path": "scripts/replace_text.py",
-          "size": 8683,
-          "sha256": "c7849344ed2d7a2147d739843a7270589a08ef629cf6988a1854baf01b46b3e7"
+          "size": 8510,
+          "sha256": "afc85f577a3ea0b24c5b2d414fc5b6aec461a8c4e940b6525278f36ada368142"
         },
         {
           "path": "zero1work/guida.md",

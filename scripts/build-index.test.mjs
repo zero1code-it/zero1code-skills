@@ -250,3 +250,9 @@ test('the skills of this repository follow the rules', () => {
   const catalog = JSON.parse(readFileSync(join(root, 'catalog.json'), 'utf8'))
   assert.deepEqual(hosted(root, catalog.hostedGroups, catalog.defaultSkills, catalog.hostedCopies).errors, [])
 })
+
+test('CRLF files are refused: git publishes LF, so the sha256 would not match', () => {
+  const root = mkdtempSync(join(tmpdir(), 'skills-'))
+  skill(root, 'good', 'name: good\ndescription: x\nlicense: MIT', { 'a.md': 'one\r\ntwo\r\n' })
+  assert.match(hosted(root).errors.join('\n'), /a\.md: CRLF line endings/)
+})
