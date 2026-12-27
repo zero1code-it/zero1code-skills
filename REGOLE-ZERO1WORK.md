@@ -81,7 +81,7 @@ Regole non controllate dal codice (le controlla chi rivede):
 - **Non chiede dati in più** di quelli che il compito richiede.
 - **Non fa inviare dati fuori** (indirizzi, servizi, ricerche con dati dell'utente o dei documenti).
 - **Non promette strumenti che non esistono**: i nomi degli strumenti si verificano sul codice dell'app
-  (`app/src/shared/agent/catalog.ts`), sempre con «se disponibile».
+  (`app/src/shared/agent/catalog.ts` del repo `copilot-agent`), sempre con «se disponibile».
 - **Vale nell'app e nel pannello** di Word, Excel e PowerPoint: dove si comportano in modo diverso, lo dice.
 
 ## Aggiungere, modificare, togliere
