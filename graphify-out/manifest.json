@@ -114,9 +114,9 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1798331286.002158,
-    "seen": 1798378528.2373867,
-    "ast_hash": "d4b1990ce493a0450528310b72eee72f",
+    "mtime": 1798411051.3481722,
+    "seen": 1798411240.310437,
+    "ast_hash": "f440ee46689b6edccdb5f4f95d64406b",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -186,9 +186,9 @@
     "semantic_hash": ""
   },
   "REGOLE-ZERO1WORK.md": {
-    "mtime": 1798372512.3665507,
-    "seen": 1798378528.237391,
-    "ast_hash": "6350ba53458f3993818898ad43353940",
+    "mtime": 1798411051.3481722,
+    "seen": 1798411240.3104417,
+    "ast_hash": "eedf9f551a8706a57ff73da07e38d951",
     "semantic_hash": ""
   },
   "skills/docx/scripts/comments.py": {
