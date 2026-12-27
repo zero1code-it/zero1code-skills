@@ -6,6 +6,11 @@
 
 # Novità di zero1work
 
+## 1.0.2
+
+- Puoi togliere una cartella o una libreria anche mentre l'app la sta aggiornando in silenzio: prima poteva comparire «Indicizzazione in corso: riprova tra poco.».
+- La creazione di documenti elaborati con un piccolo programma è attiva di partenza; l'amministratore può spegnerla.
+
 ## 1.0.1
 
 - Per documenti più elaborati l'assistente può scrivere ed eseguire un piccolo programma sul tuo PC, anche con Office; per il file creato valgono le stesse conferme degli altri file.

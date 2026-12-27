@@ -1,5 +1,5 @@
 ---
-versione: 1.0.1
+versione: 1.0.2
 aggiornata: 2026-12-27
 ---
 
@@ -94,7 +94,7 @@ Librerie e cartelle, scansioni, lettura approfondita, PDF, riordino dei file, ta
 
 - Chiedi all'assistente di creare un documento Word, un foglio Excel, un PDF o una presentazione: prima compare una scheda «Creare un file …?» o «Creare questo file?» con nome file, cartella e un riepilogo; **Consenti** crea il file, **Rifiuta** no.
 - Il file nuovo si salva nella sottocartella «Risultati» di una cartella della libreria. Serve una libreria scelta nella chat.
-- Per file più elaborati l'assistente può scrivere ed eseguire un piccolo programma: tra i passi vedi «Eseguo codice…». Gira sul tuo PC con i tuoi permessi e può usare Office. Di norma lavora su copie, ma il programma parte senza chiederti conferma; il file creato segue le stesse conferme degli altri. Funziona solo nell'app, non nel pannello Office, e può non essere disponibile.
+- Per file più elaborati l'assistente può scrivere ed eseguire un piccolo programma: tra i passi vedi «Eseguo codice…». Gira sul tuo PC con i tuoi permessi e può usare Office. Di norma lavora su copie, ma il programma parte senza chiederti conferma; il file creato segue le stesse conferme degli altri. Funziona solo nell'app, non nel pannello Office, e l'amministratore può spegnerlo.
 - Per cambiare un file esistente compare «Modificare questo file?» con il dettaglio delle modifiche, ancora **Consenti** / **Rifiuta**. Prima di modificarlo l'app salva una **copia di sicurezza** in «Risultati». L'originale resta invece com'è, e la versione modificata diventa un file nuovo in «Risultati», se il file è aperto in Office, se è cambiato nel frattempo o se contiene parti che andrebbero perse (per esempio alcuni fogli Excel con grafici o tabelle pivot).
 - Per i file nuovi la scheda può offrire anche **Consenti per questa chat**: i prossimi file nuovi in «Risultati» si creano senza chiedere (al massimo 5 per risposta), fino alla chiusura dell'app. Non vale per modificare file esistenti e non compare se la risposta o la chat usano contenuti esterni (per esempio web, email o allegati). Per tornare indietro premi **Revoca**.
 - Sulla scheda del file prodotto: **Anteprima** (PDF, .docx, .xlsx, .pptx e immagini; per le pagine dei documenti serve Word o LibreOffice), **Apri** e, nel menu «Altre azioni», **Mostra nella cartella**, **Copia immagine** (solo immagini) e **Annulla la creazione** (il file va nel Cestino; solo se non è stato modificato nel frattempo).

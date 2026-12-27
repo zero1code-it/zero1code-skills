@@ -8,7 +8,7 @@ metadata:
   summary: "Risponde alle domande su come si usa zero1work: app desktop, pannello Office, librerie, ricerca, impostazioni e novità dell'ultima versione."
   groups: ["zero1work", "Agenti e produttività"]
   defaultFor: ["zero1work"]
-  version: "1.0.1"
+  version: "1.0.2"
   label: "guida di zero1work"
 ---
 
