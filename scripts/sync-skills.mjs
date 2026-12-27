@@ -1,4 +1,4 @@
-// Weekly automatic update of third-party skills, with gates. Two kinds of entries in catalog.json:
+// Daily automatic update of third-party skills, with gates. Two kinds of entries in catalog.json:
 //  - `sources[]`: references to the author's files at a pinned `ref`; updating = moving `ref`.
 //  - `hostedCopies{}`: modified copies in skills/<name>/, described as data (folder, excluded files, extra files, text edits);
 //    updating = moving `ref`, then rebuilding the folder with `materialize`.
@@ -6,7 +6,8 @@
 // (upstream-state.json; commit dates are the author's and prove nothing). Not yet seen for 7 days = "in attesa", not blocked.
 // A candidate is applied only if every gate passes; otherwise it is reported as blocked and a human decides. Hard gates:
 // same repository (no rename/transfer) and a fast-forward of the pinned commit (no force-push or switch of the default
-// branch to another history); license files and SKILL.md frontmatter (except description) untouched; no change at all to
+// branch to another history); license files (except font credits added to a NOTICE, see noticeReasons) and SKILL.md
+// frontmatter (except description) untouched; no change at all to
 // scripts or executables (exception: sources with `allowScriptChanges: true`, which still pass every other gate, the
 // suspicious-line check included; never allowed on hostedCopies); no symlinks, submodules, binaries (except images/fonts), invisible Unicode or unsafe paths.
 // Soft gate: no suspicious ADDED line. It is a tripwire, not a guarantee: prose that tells the agent to do harm without
@@ -24,6 +25,7 @@ import { compareSource, githubApi } from './check-upstream.mjs'
 // Same limits and script rule as build-index.mjs (`hasScripts`), plus scripts/ at any depth and git mode 100755.
 const MAX_FILES = 200
 const MAX_BYTES = 5 * 1024 * 1024
+const MAX_LINE = 10_000 // the suspicious-line patterns are quadratic on a crafted line: a longer one blocks unread
 const SCRIPT_EXT = new Set(['.sh', '.ps1', '.bat', '.cmd', '.py', '.js', '.mjs', '.cjs', '.ts'])
 const isScript = (p) => p.startsWith('scripts/') || p.includes('/scripts/') || SCRIPT_EXT.has(p.slice(p.lastIndexOf('.')))
 const LICENSE_NAME = /^(LICEN[CS]E|NOTICE|COPYING|COPYRIGHT|UNLICENSE)/i
@@ -44,10 +46,44 @@ export const SUSPICIOUS = [
   ['decodifica ed esegue', /base64\s+(-d\b|--decode)|FromBase64String/i],
   ['reverse shell', /\b(nc|ncat)\b[^\n]*\s-e\b|\/dev\/tcp\/|bash\s+-i\s*>&/i],
   ['segreti', /(id_rsa|\.ssh\/|\.env\b|api[_-]?key|token|password|credentials)[^\n]{0,60}\b(send|post|upload|exfiltrat\w*)|\b(send|post|upload|exfiltrat\w*)\b[^\n]{0,60}(id_rsa|\.ssh\/|\.env\b|api[_-]?key|token|password|credentials)/i],
-  ['installazione', /\b(npm\s+(i|install)\b|pip3?\s+install\b|npx\s)|\bcurl\b[^\n]*\binstall\b/i],
+  ['installazione', /\b(npm\s+(i|install)\b|pip3?\s+install\b|npx\s|uvx\s|bunx\s|uv\s+(tool\s+(install|upgrade|run)|pip\s+install|add)\b|pipx\s+(install|run|upgrade)\b|(pnpm|yarn|bun)\s+(add|dlx|install)\b)|\bcurl\b[^\n]*\binstall\b/i],
   ['rm -rf', /\brm\s+-\w+\s+(\/|~)(?=\s|$|\*|\/\*)/i],
   ['chmod +x', /\bchmod\s+(-\w+\s+)?\+x\b/i],
 ]
+
+const NOTICE_NAME = /^NOTICE(\.(md|txt))?$/i
+const isNotice = (p) => NOTICE_NAME.test(p.slice(p.lastIndexOf('/') + 1))
+// The only thing an update may add to a NOTICE: whole four-line credits of a font (name and file, link, OFL, copyright).
+// No free text: names are 1-6 capitalized words, the copyright holder is always "The <name> Project Authors".
+const NAME_WORDS = String.raw`[A-Z][A-Za-z]{0,20}(?: [A-Z][A-Za-z]{0,20}){0,5}`
+const FONT_CREDIT = [
+  new RegExp(String.raw`^\*\*(${NAME_WORDS})\*\* \(${'`'}([\w-]{1,60}\.(?:ttf|otf|woff2?))${'`'}\)$`),
+  /^\*\*Original work:\*\* https:\/\/github\.com\/[\w.-]{1,60}\/[\w.-]{1,100}$/,
+  /^\*\*Original license:\*\* SIL Open Font License 1\.1 \(`[\w-]{1,60}-OFL\.txt`\)$/,
+  new RegExp(String.raw`^\*\*Copyright:\*\* (?:19|20)\d\d The (${NAME_WORDS}) Project Authors$`),
+]
+const NOT_A_NAME = /\b(not|no|non\w*|only|must|may|never|cannot|without|except|use|terms?|licen[cs]\w*|commercial\w*|proprietary|restrict\w*|prohibit\w*|forbid\w*|reserved|redistribut\w*|\w*GPL\w*|SSPL|always|follow|read|ignore|run|agents?)\b/i
+/**
+ * Why a changed NOTICE still blocks (empty = only font credits were added): the old lines must all be there, in order, apart
+ * from the count in "ships two fonts" and the year that opens a copyright line; the rest must be whole FONT_CREDIT blocks,
+ * about files the old NOTICE did not mention.
+ */
+function noticeReasons(p, a, b) {
+  const [old, now] = [textOf(a), textOf(b)]
+  if (old === undefined || now === undefined) return [`licenza: ${q(p)} cambiato`]
+  const key = (l) => l.replace(/^((?:\*\*Copyright:\*\*|Copyright(?: \(c\))?) )(?:19|20)\d\d\b/, '$1#')
+    .replace(/\bships (one|two|three|four|five|six|seven|eight|nine|ten) fonts?\b/, 'ships # fonts')
+  const lines = (t) => t.split(/\r?\n/).filter((l) => l.trim())
+  const before = lines(old), after = lines(now)
+  let i = 0
+  for (let n = 0; n < after.length; n++) {
+    if (i < before.length && key(after[n]) === key(before[i])) { i++; continue }
+    const credit = FONT_CREDIT.map((re, k) => re.exec(after[n + k] ?? ''))
+    if (!credit.every(Boolean) || NOT_A_NAME.test(credit[0][1]) || NOT_A_NAME.test(credit[3][1]) || old.includes(credit[0][2])) return [`licenza: ${q(p)} cambiato (riga nuova o riscritta: ${q(after[n].trim())})`]
+    n += FONT_CREDIT.length - 1
+  }
+  return i < before.length ? [`licenza: ${q(p)} cambiato (riga tolta: ${q(before[i].trim())})`] : []
+}
 
 const REF7 = '{ref7}'
 
@@ -138,14 +174,25 @@ function frontmatterKey(bytes) {
 // Third-party text in a reason: one line, no backticks (the report puts reasons in a fenced block).
 const q = (s) => String(s).replace(/[\r\n]+/g, ' ').replace(/`/g, "'").slice(0, 120)
 
+// The near end of a neighbouring line longer than MAX_LINE (whole otherwise): enough to see a phrase split across the two.
+const head = (l) => (l.length > MAX_LINE ? l.slice(0, 200) : l)
+const tail = (l) => (l.length > MAX_LINE ? l.slice(-200) : l)
+
 /**
  * Reasons to block an update, empty = ok. Maps: dest path -> Buffer.
  * opts: licenseFiles; oldModes/newModes (git mode by dest path); oldRaw/newRaw = the files before `edits` (to compare the
  * author's frontmatter, not ours); hosted = the result is committed here (no CR, nothing .gitignore would drop);
+ * notes = an array that receives what passed but belongs in the report (a NOTICE with new attributions);
  * allowScripts = an array (source with allowScriptChanges): script changes are listed in it instead of blocking.
  */
-export function gate(oldFiles, newFiles, { licenseFiles = [], oldModes = new Map(), newModes = new Map(), oldRaw = oldFiles, newRaw = newFiles, hosted = false, allowScripts } = {}) {
+export function gate(oldFiles, newFiles, { licenseFiles = [], oldModes = new Map(), newModes = new Map(), oldRaw = oldFiles, newRaw = newFiles, hosted = false, allowScripts, notes = [] } = {}) {
   const reasons = []
+  // first, and alone: an oversized update is not worth scanning (the patterns are slow on crafted text)
+  if (newFiles.size > MAX_FILES) reasons.push(`più di ${MAX_FILES} file`)
+  if ([...newFiles.values()].reduce((n, b) => n + b.length, 0) > MAX_BYTES) reasons.push(`più di ${MAX_BYTES} byte`)
+  if (reasons.length) return reasons
+  // `zero1work/` in a hosted skill is a guide of ours for another app (build-index.mjs): never from someone else's repository
+  if ([...newFiles.keys()].some((p) => /^zero1work\//i.test(p))) reasons.push('contiene la cartella zero1work/, riservata alle nostre guide')
   if (oldFiles.has('SKILL.md') && !newFiles.has('SKILL.md')) reasons.push('SKILL.md sparito (cartella spostata o rimossa)')
   if (frontmatterKey(oldRaw.get('SKILL.md')) !== frontmatterKey(newRaw.get('SKILL.md'))) reasons.push('frontmatter di SKILL.md cambiato (licenza, strumenti, modello o altro oltre a description e metadati)')
   const isLicense = (p) => licenseFiles.includes(p) || LICENSE_NAME.test(p.slice(p.lastIndexOf('/') + 1))
@@ -153,7 +200,11 @@ export function gate(oldFiles, newFiles, { licenseFiles = [], oldModes = new Map
     const a = oldFiles.get(p), b = newFiles.get(p)
     const what = !b ? 'rimosso' : !a ? 'aggiunto' : !a.equals(b) ? 'cambiato' : oldModes.get(p) !== newModes.get(p) ? 'modo cambiato' : ''
     if (!what) continue
-    if (isLicense(p)) reasons.push(`licenza: ${q(p)} ${what}`)
+    if (isLicense(p)) {
+      const why = what === 'cambiato' && isNotice(p) ? noticeReasons(p, a, b) : [`licenza: ${q(p)} ${what}`]
+      reasons.push(...why)
+      if (!why.length) notes.push(`${q(p)}: attribuzioni aggiunte`)
+    }
     // Any change to a script or an executable blocks: content, presence or mode (a new 100755 bit included).
     if (isScript(p) || oldModes.get(p) === '100755' || newModes.get(p) === '100755') {
       const msg = `script o eseguibile ${what}: ${q(p)}${newModes.get(p) === '100755' ? ' (100755)' : ''}`
@@ -171,17 +222,16 @@ export function gate(oldFiles, newFiles, { licenseFiles = [], oldModes = new Map
     const clean = now.map((l) => normalize(l.replace(EMOJI_ZWJ, '$1')))
     for (let i = 0; i < now.length; i++) {
       if (!added[i]) continue
+      if (now[i].length > MAX_LINE) { reasons.push(`riga aggiunta troppo lunga (${now[i].length} caratteri) in ${q(p)}:${i + 1}`); continue }
       if (INVISIBLE.test(now[i].replace(EMOJI_ZWJ, '$1'))) reasons.push(`caratteri invisibili (zero-width, bidi o tag Unicode) in ${q(p)}:${i + 1}`)
       for (const [label, re] of SUSPICIOUS) {
         // the line alone, then joined with an adjacent one (a phrase or command wrapped over two lines)
         if (re.test(clean[i])) reasons.push(`riga aggiunta sospetta (${label}) in ${q(p)}:${i + 1}: ${q(now[i].trim())}`)
-        else if (i + 1 < now.length && !re.test(clean[i + 1]) && re.test(`${clean[i]} ${clean[i + 1]}`)) reasons.push(`righe aggiunte sospette (${label}) in ${q(p)}:${i + 1}-${i + 2}: ${q(`${now[i].trim()} ${now[i + 1].trim()}`)}`)
-        else if (i > 0 && !added[i - 1] && !re.test(clean[i - 1]) && re.test(`${clean[i - 1]} ${clean[i]}`)) reasons.push(`righe aggiunte sospette (${label}) in ${q(p)}:${i}-${i + 1}: ${q(`${now[i - 1].trim()} ${now[i].trim()}`)}`)
+        else if (i + 1 < now.length && !re.test(head(clean[i + 1])) && re.test(`${clean[i]} ${head(clean[i + 1])}`)) reasons.push(`righe aggiunte sospette (${label}) in ${q(p)}:${i + 1}-${i + 2}: ${q(`${now[i].trim()} ${now[i + 1].trim()}`)}`)
+        else if (i > 0 && !added[i - 1] && !re.test(tail(clean[i - 1])) && re.test(`${tail(clean[i - 1])} ${clean[i]}`)) reasons.push(`righe aggiunte sospette (${label}) in ${q(p)}:${i}-${i + 1}: ${q(`${now[i - 1].trim()} ${now[i].trim()}`)}`)
       }
     }
   }
-  if (newFiles.size > MAX_FILES) reasons.push(`più di ${MAX_FILES} file`)
-  if ([...newFiles.values()].reduce((n, b) => n + b.length, 0) > MAX_BYTES) reasons.push(`più di ${MAX_BYTES} byte`)
   return reasons
 }
 
@@ -228,13 +278,13 @@ async function review(repo, from, to, entry, api, fetchFile, { hosted = false, a
     const oldFiles = materialize({ ...entry, ref: from }, a.files)
     let newFiles, sameRef
     try { newFiles = materialize({ ...entry, ref: to }, b.files); sameRef = materialize({ ...entry, ref: from }, b.files) } catch (error) { return { reasons: [`non si applica al nuovo commit: ${q(error.message)}`] } }
-    const opts = { licenseFiles: Object.keys(entry.extraFiles ?? {}), oldModes: destModes(entry, a.modes), newModes: destModes(entry, b.modes), hosted, allowScripts: allowScripts ? [] : undefined }
+    const opts = { licenseFiles: Object.keys(entry.extraFiles ?? {}), oldModes: destModes(entry, a.modes), newModes: destModes(entry, b.modes), hosted, allowScripts: allowScripts ? [] : undefined, notes: [] }
     if (entry.edits?.length) Object.assign(opts, { oldRaw: materialize({ ...entry, edits: [] }, a.files), newRaw: materialize({ ...entry, edits: [] }, b.files) })
     const reasons = gate(oldFiles, newFiles, opts)
     // `same` ignores {ref7}: a commit elsewhere in the repo must not rewrite only the attribution line.
     const same = oldFiles.size === sameRef.size && [...sameRef].every(([p, bytes]) => oldFiles.get(p)?.equals(bytes)) &&
       [...opts.newModes].every(([p, m]) => opts.oldModes.get(p) === m)
-    return { reasons, newFiles, same, scripts: opts.allowScripts ?? [] }
+    return { reasons, newFiles, same, scripts: opts.allowScripts ?? [], notes: opts.notes }
   } catch (error) { return { reasons: [q(error.message)] } }
 }
 
@@ -314,17 +364,25 @@ export async function planUpdates(catalog, api, fetchFile, { state = {}, now = n
   const apply = [], blocked = [], waiting = []
   const repos = [...new Set([...(catalog.sources ?? []).map((s) => s.repo), ...Object.values(catalog.hostedCopies ?? {}).map((c) => c.repo)])]
   const infos = new Map()
+  // `followReleases` on a source: its "head" is the commit of the latest published release, not the default branch (a skill
+  // that documents a program must not describe commands users cannot install yet). Every other rule is the same.
+  const releases = new Set((catalog.sources ?? []).filter((s) => s.followReleases === true).map((s) => s.repo))
   const headOf = (repo) => {
     if (!infos.has(repo)) infos.set(repo, (async () => {
       const info = await api(`repos/${repo}`)
       if (info === undefined) return { error: 'repository non trovato (rimosso o rinominato)' }
-      const head = await api(`repos/${repo}/commits/${encodeURIComponent(info.default_branch)}`)
+      const tag = releases.has(repo) ? (await api(`repos/${repo}/releases/latest`))?.tag_name : undefined
+      if (releases.has(repo) && !tag) return { error: 'nessun rilascio pubblicato (followReleases)' }
+      const head = await api(`repos/${repo}/commits/${encodeURIComponent(tag ?? info.default_branch)}`)
+      if (!head?.sha) return { error: `commit di testa non trovato${tag ? ` per il rilascio ${q(tag)}` : ''}` }
       return { sha: head.sha, fullName: info.full_name, archived: info.archived === true }
     })().catch((error) => ({ error: `controllo fallito: ${q(error.message)}` })))
     return infos.get(repo)
   }
+  // releases are observed under their own key: a commit seen as the head of the branch was never a release
+  const key = (repo) => (releases.has(repo) ? `${repo}#releases` : repo)
   const heads = {}
-  for (const repo of repos) { const h = await headOf(repo); if (h.sha) heads[repo] = h.sha }
+  for (const repo of repos) { const h = await headOf(repo); if (h.sha) heads[key(repo)] = h.sha }
   const newState = observe(state, heads, now)
   // Common to sources and copies: unusable head, history gates, then the candidate (or: nothing to do / waiting).
   const target = async (base, repo, ref, relevant) => {
@@ -333,10 +391,10 @@ export async function planUpdates(catalog, api, fetchFile, { state = {}, now = n
     if (head.sha === ref) return
     const reasons = [...(head.archived ? ['repository archiviato'] : []), ...await historyReasons(repo, head.fullName, ref, head.sha, api)]
     if (reasons.length) return void blocked.push({ ...base, to: head.sha, reasons })
-    const to = await pickCandidate(repo, ref, head.sha, newState[repo] ?? [], now, api)
+    const to = await pickCandidate(repo, ref, head.sha, newState[key(repo)] ?? [], now, api)
     if (to) return to
     if (await relevant(head.sha)) { // something that matters is on the head, but we have not seen it for 7 days yet
-      const seen = newState[repo].find((o) => o.sha === head.sha).seen
+      const seen = newState[key(repo)].find((o) => o.sha === head.sha).seen
       waiting.push({ ...base, to: head.sha, seen, eligible: new Date(Date.parse(seen) + WAIT_DAYS * DAY).toISOString() })
     }
   }
@@ -345,7 +403,7 @@ export async function planUpdates(catalog, api, fetchFile, { state = {}, now = n
     const notes = []
     for (const [label, entry] of entries) notes.push(...(await retracted(repo, base.from, to, head, entry, api, fetchFile)).map((m) => label + m))
     if (!notes.length) return false
-    const seen = newState[repo].find((o) => o.sha === head).seen
+    const seen = newState[key(repo)].find((o) => o.sha === head).seen
     waiting.push({ ...base, to: head, seen, eligible: new Date(Date.parse(seen) + WAIT_DAYS * DAY).toISOString(), notes })
     return true
   }
@@ -359,19 +417,23 @@ export async function planUpdates(catalog, api, fetchFile, { state = {}, now = n
       const r = await compareSource(source, api, to)
       if (r.error) { blocked.push({ ...base, reasons: [r.error] }); continue }
       if (!moved(r)) continue
-      const reasons = [...r.removed.map((n) => `skill ${n}: cartella sparita`), ...r.license.map((l) => `licenza: ${l}`)]
-      const scripts = []
+      // a changed NOTICE is judged on its text by gate, which sees the license files of every reviewed skill
+      const notice = r.license.filter((l) => l.endsWith(' cambiato') && isNotice(l.slice(0, -' cambiato'.length)))
+      const reasons = [...r.removed.map((n) => `skill ${n}: cartella sparita`), ...r.license.filter((l) => !notice.includes(l)).map((l) => `licenza: ${l}`)]
+      const names = r.behind.length || !notice.length ? r.behind.map((x) => x.name) : source.skills.map((x) => x.name)
+      const scripts = [], notes = new Set() // every skill of a source sees the same NOTICE: listed once
       if (!reasons.length) {
-        for (const { name } of r.behind) {
+        for (const name of names) {
           const skill = source.skills.find((x) => x.name === name)
           const res = await review(repo, ref, to, referenceEntry(source, skill), api, fetchFile, { allowScripts: source.allowScriptChanges === true })
           reasons.push(...res.reasons.map((m) => `${name}: ${m}`))
-          scripts.push(...res.scripts.map((m) => `${name}: ${m}`))
+          scripts.push(...(res.scripts ?? []).map((m) => `${name}: ${m}`))
+          for (const m of res.notes ?? []) notes.add(m)
         }
       }
       if (reasons.length) blocked.push({ ...base, to, reasons })
-      else if (!await takenBack(base, repo, to, r.behind.map(({ name }) => [`${name}: `, referenceEntry(source, source.skills.find((x) => x.name === name))])))
-        apply.push({ ...base, to, skills: r.behind.map((b) => b.name), scripts })
+      else if (!await takenBack(base, repo, to, names.map((name) => [`${name}: `, referenceEntry(source, source.skills.find((x) => x.name === name))])))
+        apply.push({ ...base, to, skills: names, scripts, notes: [...notes] })
     } catch (error) { blocked.push({ ...base, reasons: [`controllo fallito: ${q(error.message)}`] }) }
   }
   for (const [name, copy] of Object.entries(catalog.hostedCopies ?? {})) {
@@ -382,7 +444,7 @@ export async function planUpdates(catalog, api, fetchFile, { state = {}, now = n
       const res = await review(copy.repo, copy.ref, to, copy, api, fetchFile, { hosted: true })
       if (res.same && !res.reasons.length) continue // folder and extra files untouched: nothing to update
       if (res.reasons.length) blocked.push({ ...base, to, reasons: res.reasons })
-      else if (!await takenBack(base, copy.repo, to, [['', copy]])) apply.push({ ...base, to, files: res.newFiles })
+      else if (!await takenBack(base, copy.repo, to, [['', copy]])) apply.push({ ...base, to, files: res.newFiles, notes: res.notes })
     } catch (error) { blocked.push({ ...base, reasons: [`controllo fallito: ${q(error.message)}`] }) }
   }
   return { apply, blocked, waiting, state: newState }
@@ -397,6 +459,7 @@ export function report({ apply, blocked, waiting = [] }, date = new Date().toISO
   if (apply.length) {
     out.push('## Aggiornate', '')
     for (const x of apply) out.push(`- \`${x.name}\`${x.skills ? ` (${x.skills.join(', ')})` : ''}: ${link(x)}`)
+    for (const x of apply) for (const m of x.notes ?? []) out.push(`- \`${x.name}\` ${m.replace(/[\r\n`]+/g, ' ')}`)
     out.push('')
     const scripts = apply.flatMap((x) => (x.scripts ?? []).map((m) => `- \`${x.name}\` ${m.replace(/[\r\n`]+/g, ' ')}`))
     if (scripts.length) out.push('## Script cambiati (sorgenti con eccezione `allowScriptChanges`)', '', ...scripts, '')

@@ -6,20 +6,51 @@ indice (nome e descrizione di ogni skill) e decide se aprirla.
 
 ## Che cosa entra, e chi decide
 
-- Entrano le skill di questo catalogo con `metadata.defaultFor` che contiene `zero1work`, più le skill aziendali.
+- Entrano le guide nella sottocartella `zero1work/` di una skill (`docx`, `xlsx`, `pptx`, `pdf`), le skill di questo catalogo
+  con `metadata.defaultFor` che contiene `zero1work` (`zero1work-guida`) e le skill aziendali.
+- Le skill `docx`, `xlsx`, `pptx` e `pdf` sono **uniche per tutte le app**: dove zero1work può eseguire codice (`run_code`) usa
+  `SKILL.md`, `references/` e `scripts/` come zero1code; dove non può (vedi «Esecuzione degli script») vale la guida nella
+  sottocartella `zero1work/`.
 - **Catalogo nostro**: decide zero1code (ultima parola e firma: Marco). Si cambia con un commit in questo repository.
 - **Skill aziendali**: le gestisce l'amministratore dell'azienda dal gateway, non stanno qui. Se hanno lo stesso nome di
   una nostra, **vincono le aziendali**: ne ereditano `useFor` e `label`, il programma le carica al nostro posto, ma restano
   contenuto esterno (l'utente legge «Consulto una guida aziendale» e una scrittura chiede conferma).
+  Se ne usano solo i testi, da `SKILL.md`: gli script si eseguono solo se vengono da questo catalogo firmato, quindi una skill
+  aziendale `docx` che cita script propri qui non li può lanciare.
+
+## Esecuzione degli script
+
+Gli script di `scripts/` girano in zero1work dentro un isolamento. Chi scrive o modifica una skill deve rispettarne i limiti:
+
+- **Si usano** solo `SKILL.md`, `references/*.md|txt`, `scripts/*.py` e la licenza.
+- **Chiamata**: `run_code` con `skill`, `script` e `args`, oppure con `code` (mai `code` e `script` insieme; `args` solo con
+  `script`). Con `code` gli script della skill si importano per nome.
+- **Limiti**: un solo processo (niente sottoprocessi, quindi niente Office o LibreOffice dagli script), niente rete, niente
+  installazione di pacchetti, 60 secondi, 1,5 GB di memoria, 400 MB scritti, 2.000 file, scrittura solo nella cartella di lavoro.
+- **Consegna** (`deliver`): al massimo 5 file, solo `.docx`, `.xlsx`, `.pptx`, `.pdf`, `.csv`; immagini da guardare (`show`): al
+  massimo 3, `.png` o `.jpg`. Con uscita diversa da 0 non si consegna nulla, ma i file restano e si possono consegnare dopo.
+  Il nome consegnato è quello del file nella cartella di lavoro. Per correggere si cancella il file con `code` e lo si riscrive
+  con lo stesso nome (gli script non sovrascrivono): la nuova consegna sostituisce la bozza.
+- **Rifiutati alla consegna**: macro, oggetti e collegamenti esterni nei file Office, parti ripetute, link diversi da `http`,
+  `https`, `mailto`, `tel` e `#` (anche relativi), CSV con `sep=` o con celle che Excel eseguirebbe. Il PDF consegnato viene
+  riscritto dall'app; un PDF con firma digitale viene rifiutato, un campo firma vuoto va bene.
+- **Resa e ricalcolo** li fanno gli strumenti dell'app, non gli script della skill.
+- **Lo strumento può mancare**: spento dall'amministratore, pannello Office, librerie in sola lettura. Per questo la guida
+  `zero1work/` resta obbligatoria e deve bastare da sola.
 
 ## Versione e ritiro
 
-- L'indice porta `version` e `useFor` di ogni skill zero1work. L'app include una copia delle skill: la voce del catalogo
-  vince sulla copia omonima solo se la sua `version` è uguale o più alta (confronto numerico). Una voce senza `version` è di
-  vecchia generazione e non vince mai.
-- Un catalogo valido con almeno una voce zero1work con `version` è **autorevole**: una skill inclusa nell'app che non
-  compare più non si usa (anche dopo un cambio di account, dal primo catalogo letto). Finché il catalogo non è mai stato
-  letto, è illeggibile o è vecchio, valgono le copie incluse.
+- L'app **non include copie** delle skill: le scarica dal catalogo firmato, all'avvio e ogni 15 minuti. Senza rete usa quelle
+  già scaricate; senza un catalogo mai letto non ne ha.
+- **Che cosa fa scaricare**: gli sha256 dei file (guida, `SKILL.md`, `references/`, `scripts/`, licenza). Una modifica dei soli
+  script arriva quindi senza una nuova versione dell'app.
+- **`version` è obbligatoria**, nella forma `x.y.z`: quella della guida in `guides.zero1work`, quella della voce per le skill
+  senza guida (`zero1work-guida`). Se manca, zero1work non usa la skill. Il generatore rifiuta l'indice se il contenuto cambia
+  senza un numero più alto di quello pubblicato (vedi README).
+- **`zero1work-guida` ha sempre la versione dell'app**: `SKILL.md`, `guida.md` e `guida-librerie.md` riportano lo stesso
+  numero, che si alza solo insieme a un rilascio dell'app (il suo script di pubblicazione si ferma se sono diversi). Una
+  correzione della guida già pubblicata esce quindi con la versione successiva dell'app.
+- Una skill che non è più nel catalogo non si usa più.
 
 ## Campi e limiti
 
@@ -28,20 +59,19 @@ CI).
 
 | Regola | Perché |
 |---|---|
-| Ospitata in `skills/`, nome `zero1work-<argomento>` | Arriva a tutti: deve essere nostra e riconoscibile. |
-| Solo file `.md` e `.txt`, nessuno script né cartella `scripts/` | Le guide si leggono, non si eseguono; il pannello Office scarta le skill con script. |
+| Ospitata in `skills/`: `<formato>/zero1work/guida.md`, oppure una skill `zero1work-<argomento>` | Arriva a tutti: deve essere nostra e riconoscibile. |
+| Solo file `.md` e `.txt`, nessuno script (nella sottocartella `zero1work/` o nella skill `zero1work-*`) | Queste guide servono proprio quando il codice non si può eseguire. |
 | `metadata.label`: 3-40 caratteri, una riga | È il nome che l'utente legge: «Consulto la guida per Word». |
-| `metadata.useFor` (facoltativo): lista tra `word`, `excel`, `powerpoint`; **una sola skill per valore** | È la guida che il programma carica da solo: due guide per lo stesso file si contraddirebbero. |
+| `metadata.useFor` (facoltativo): lista tra `word`, `excel`, `powerpoint`, `pdf`; **una sola skill per valore** | È la guida che il programma carica da solo: due guide per lo stesso file si contraddirebbero. |
 | `description` che comincia con «Usala quando», al massimo 300 caratteri (con gli a capo uniti) | È tutto ciò che il modello vede per scegliere. Nelle prove vedeva solo i primi 150 caratteri, e per Word ed Excel il «quando» stava oltre: il caso d'uso va detto subito. |
-| `SKILL.md` di una skill con `useFor`: al massimo 10.000 caratteri | Viaggia a ogni creazione o modifica di un file: pesa su tempi e consumo. |
+| `guida.md` (o `SKILL.md`) con `useFor`: al massimo 10.000 caratteri | Viaggia a ogni creazione o modifica di un file: pesa su tempi e consumo. |
 | Ogni altro file di testo: al massimo 30.000 caratteri | Oltre, il pannello Office lo taglia. |
-| Al massimo 8 skill con `defaultFor` `zero1work` | Più l'indice è lungo, peggio sceglie: con 20 skill molto peggio che con 3. |
-| `metadata.version` nella sola forma numerica `x.y.z` (`1.0.0`), senza suffissi | Si vede che cosa è cambiato. |
+| Al massimo 8 tra guide e skill per zero1work | Più l'indice è lungo, peggio sceglie: con 20 skill molto peggio che con 3. |
+| `metadata.version` nella sola forma numerica `x.y.z` (`1.0.0`), senza suffissi, più alta di quella pubblicata se il contenuto cambia | L'app capisce che c'è una versione nuova. |
 
 Regole non controllate dal codice (le controlla chi rivede):
 
 - la descrizione usa frasi concrete su quando serve e non si sovrappone a quelle delle altre skill;
-- la versione aumenta a ogni modifica della skill;
 - le regole di contenuto qui sotto.
 
 ## Contenuto
@@ -56,12 +86,17 @@ Regole non controllate dal codice (le controlla chi rivede):
 
 ## Aggiungere, modificare, togliere
 
-- **Aggiungere**: `skills/zero1work-<argomento>/SKILL.md` con `name`, `description`, `license: MIT` e, in `metadata`,
+- **Aggiungere** la guida di un formato: `skills/<formato>/zero1work/guida.md` con `description` e, in `metadata`, `label`,
+  `version`, `useFor`; i riferimenti in `zero1work/references/`, citati come `references/<file>.md`. Non deve nominare script,
+  Python o comandi.
+- **Aggiungere** un'altra skill: `skills/zero1work-<argomento>/SKILL.md` con `name`, `description`, `license: MIT` e, in `metadata`,
   `defaultFor: ["zero1work"]`, `label`, `version`, `useFor` se è la guida di un tipo di file; i gruppi in `hostedGroups`
   di `catalog.json`.
+- Le skill copiate da terzi (`hostedCopies`) **non possono** avere una sottocartella `zero1work/`: si aggiornano da sole e il loro
+  autore scriverebbe una guida nostra. Il generatore e l'aggiornamento automatico la rifiutano.
 - **Modificare**: cambia i file e aumenta `version`.
-- **Togliere**: cancella la cartella e la sua voce in `hostedGroups`. Al primo catalogo letto l'app smette di usarla, anche
-  se ne ha una copia dentro (vedi «Versione e ritiro»).
+- **Togliere**: cancella la sottocartella `zero1work/`, oppure la cartella della skill e la sua voce in `hostedGroups`. Al primo catalogo
+  letto l'app smette di usarla.
 
 ## Controllo prima di pubblicare
 
@@ -80,11 +115,8 @@ con tutti i controlli sopra e un push deciso, non automatico.
 **Catalogo pubblicato e firmato subito prima dell'app, uscite ravvicinate**: è un passo obbligatorio, perché la guida
 cambia anche a chi ha ancora la versione vecchia dell'app.
 
-L'app include anche una **copia di partenza** delle skill (per il primo avvio e senza rete): si rigenera a ogni rilascio
-con lo script `app/scripts/bundle-skills.mjs` del repository dell'app.
-
 ## Tornare indietro
 
 `git revert` del commit, poi `node scripts/build-index.mjs`, firma e push: è una nuova pubblicazione, con gli stessi
 controlli (test e firma sempre; `version` non va abbassata per le skill che restano, si pubblica il contenuto precedente
-con un numero più alto). La copia di partenza dentro l'app si corregge solo con un nuovo rilascio dell'app.
+con un numero più alto).

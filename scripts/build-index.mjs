@@ -5,6 +5,7 @@
 //    verifies size and sha256, and places the repository's license files next to the skill.
 // Usage: node scripts/build-index.mjs            rebuild everything (network; GITHUB_TOKEN raises the API limit)
 //        node scripts/build-index.mjs --check    offline: index.json still matches skills/ and catalog.json
+import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, relative, resolve, sep } from 'node:path'
@@ -64,7 +65,7 @@ export function parseDefaultFor(raw) {
 }
 
 /** `metadata.useFor`: optional JSON list of the file types the app loads the guide for by itself. Returns {value} or {error}. */
-const USE_FOR = ['word', 'excel', 'powerpoint']
+const USE_FOR = ['word', 'excel', 'powerpoint', 'pdf']
 export function parseUseFor(raw) {
   if (raw === undefined) return {}
   let list
@@ -92,31 +93,53 @@ const Z_MAX_SKILLS = 8
 const Z_MAX_DESCRIPTION = 300
 const Z_MAX_GUIDE = 10_000 // SKILL.md of a skill with useFor: it travels every time such a file is created or edited
 const Z_MAX_TEXT = 30_000 // beyond this the Office panel cuts the text
+// Guide for zero1work inside a skill made for a coding agent (docx, pdf...): only this folder, text only, is for zero1work.
+const GUIDE_DIR = 'zero1work/'
+const GUIDE = `${GUIDE_DIR}guida.md`
 const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
 
-function zero1workErrors(name, meta, dir, files) {
+function zero1workErrors(name, meta, dir, files, main = 'SKILL.md') {
   const errors = []
-  if (!Z_NAME.test(name)) errors.push('a zero1work skill must be named zero1work-<topic>')
-  const other = files.filter((f) => !Z_TEXT.test(f.path) || f.path.startsWith('scripts/')).map((f) => f.path)
+  if (main !== GUIDE && !Z_NAME.test(name)) errors.push('a zero1work skill must be named zero1work-<topic>')
+  const other = files.filter((f) => !Z_TEXT.test(f.path) || /(^|\/)scripts\//i.test(f.path)).map((f) => f.path)
   if (other.length) errors.push(`a zero1work skill holds only .md/.txt files and no scripts: ${other.join(', ')}`)
   if (meta.metadata?.label === undefined) errors.push('metadata.label is required for a zero1work skill')
-  if (!SEMVER.test(meta.metadata?.version ?? '')) errors.push('metadata.version (semver, e.g. 1.0.0) is required for a zero1work skill')
-  const description = meta.description ?? ''
+  if (main === GUIDE && !SEMVER.test(meta.metadata?.version ?? '')) errors.push('metadata.version (semver, e.g. 1.0.0) is required for a zero1work skill')
+  const description = typeof meta.description === 'string' ? meta.description : ''
   if (!description.startsWith('Usala quando')) errors.push('the description of a zero1work skill must start with «Usala quando»')
   if (description.length > Z_MAX_DESCRIPTION) errors.push(`the description is ${description.length} characters, max ${Z_MAX_DESCRIPTION}`)
   for (const f of files.filter((f) => Z_TEXT.test(f.path))) {
-    const length = readFileSync(join(dir, f.path), 'utf8').replace(/\r\n/g, '\n').length
-    const max = f.path === 'SKILL.md' && meta.metadata?.useFor !== undefined ? Z_MAX_GUIDE : Z_MAX_TEXT
+    let text
+    try { text = new TextDecoder('utf-8', { fatal: true }).decode(readFileSync(join(dir, f.path))) } catch { errors.push(`${f.path} is not valid UTF-8`); continue }
+    const length = text.replace(/\r\n/g, '\n').length
+    const max = f.path === main && meta.metadata?.useFor !== undefined ? Z_MAX_GUIDE : Z_MAX_TEXT
     if (length > max) errors.push(`${f.path} is ${length} characters, max ${max}`)
   }
   return errors
 }
 
+/** The zero1work guide of a skill (`zero1work/guida.md` + text references), or undefined. Problems go to `fail`. */
+function zero1workGuide(name, dir, files, fail, copy) {
+  const own = files.filter((f) => f.path.toLowerCase().startsWith(GUIDE_DIR))
+  if (!own.length) return undefined
+  // a copy follows someone else's repository by itself: its author must never be able to write a guide of ours
+  if (copy) { fail(`${GUIDE_DIR} is not allowed in a copy of a third-party skill`); return undefined }
+  if (own.some((f) => !f.path.startsWith(GUIDE_DIR))) { fail(`the folder must be named exactly ${GUIDE_DIR}`); return undefined }
+  // the app shows guida.md as SKILL.md: a second one would make it drop the guide
+  if (own.some((f) => f.path.toLowerCase() === `${GUIDE_DIR}skill.md`)) { fail(`${GUIDE_DIR}SKILL.md is not allowed: the guide is ${GUIDE}`); return undefined }
+  if (!own.some((f) => f.path === GUIDE)) { fail(`${GUIDE} missing`); return undefined }
+  const meta = frontmatter(readFileSync(join(dir, GUIDE), 'utf8')) ?? {}
+  const useFor = parseUseFor(meta.metadata?.useFor)
+  const label = parseLabel(meta.metadata?.label)
+  for (const e of [useFor.error, label.error, ...zero1workErrors(name, meta, dir, own, GUIDE)]) if (e) fail(`${GUIDE_DIR} ${e}`)
+  return { path: GUIDE, description: meta.description ?? '', version: meta.metadata?.version ?? '', useFor: useFor.value ?? [], label: label.value ?? '' }
+}
+
 /** Rules across the zero1work skills: how many there are, one guide per file type. */
 function zero1workSetErrors(skills) {
-  const mine = skills.filter((s) => s.defaultFor?.includes(ASSISTANT))
+  const mine = skills.flatMap((s) => [...(s.defaultFor?.includes(ASSISTANT) ? [s] : []), ...(s.guides?.[ASSISTANT] ? [{ name: s.name, ...s.guides[ASSISTANT] }] : [])])
   const errors = []
-  if (mine.length > Z_MAX_SKILLS) errors.push(`zero1work: ${mine.length} skills with defaultFor "zero1work", max ${Z_MAX_SKILLS}`)
+  if (mine.length > Z_MAX_SKILLS) errors.push(`zero1work: ${mine.length} skills or guides for zero1work, max ${Z_MAX_SKILLS}`)
   for (const type of USE_FOR) {
     const names = mine.filter((s) => s.useFor?.includes(type)).map((s) => s.name)
     if (names.length > 1) errors.push(`zero1work: only one skill can have useFor "${type}": ${names.join(', ')}`)
@@ -177,6 +200,7 @@ export function hosted(root, hostedGroups = {}, defaultSkills = [], hostedCopies
     if (meta.name !== name) fail(`frontmatter name "${meta.name}" must equal the folder name`)
     if (!meta.description) fail('description is required')
     if (!meta.license) fail('license is required')
+    if (!(name in hostedCopies) && !SEMVER.test(meta.metadata?.version ?? '')) fail('metadata.version (semver, e.g. 1.0.0) is required for our own skills')
     const defaultFor = parseDefaultFor(meta.metadata?.defaultFor)
     if (defaultFor.error) fail(defaultFor.error)
     const useFor = parseUseFor(meta.metadata?.useFor)
@@ -188,15 +212,19 @@ export function hosted(root, hostedGroups = {}, defaultSkills = [], hostedCopies
       return { path: relative(dir, p).split(sep).join('/'), size: bytes.length, sha256: sha256(bytes) }
     })
     if (defaultFor.value?.includes(ASSISTANT)) zero1workErrors(name, meta, dir, files).forEach(fail)
+    const guide = zero1workGuide(name, dir, files, fail, name in hostedCopies)
+    if (guide && defaultFor.value?.includes(ASSISTANT)) fail(`use either defaultFor "${ASSISTANT}" or ${GUIDE}, not both`)
     if (files.length > MAX_FILES) fail(`more than ${MAX_FILES} files`)
     if (files.reduce((n, f) => n + f.size, 0) > MAX_BYTES) fail(`larger than ${MAX_BYTES} bytes`)
     skills.push({
       name, description: meta.description ?? '', license: meta.license ?? '', category: meta.metadata?.category ?? '',
       author: meta.metadata?.author ?? '', groups: [...(name in hostedCopies ? [] : [OWN_GROUP]), ...(hostedGroups[name] ?? [])],
       hasScripts: hasScripts(files.map((f) => f.path)), ...(defaultSkills.includes(name) ? { default: true } : {}), ...(defaultFor.value ? { defaultFor: defaultFor.value } : {}),
-      // zero1work: the app compares `version` with the copy it ships, and `useFor` is always explicit ([] = no file type)
-      ...(defaultFor.value?.includes(ASSISTANT) ? { version: meta.metadata?.version ?? '', useFor: useFor.value ?? [] } : useFor.value ? { useFor: useFor.value } : {}),
-      ...(label.value ? { label: label.value } : {}), files,
+      // our own skills carry a version, so an app can tell a newer one (a copy of someone else's work is identified by its commit)
+      ...(name in hostedCopies ? {} : { version: meta.metadata?.version ?? '' }),
+      // zero1work: `useFor` is always explicit ([] = no file type)
+      ...(defaultFor.value?.includes(ASSISTANT) ? { useFor: useFor.value ?? [] } : useFor.value ? { useFor: useFor.value } : {}),
+      ...(label.value ? { label: label.value } : {}), ...(guide ? { guides: { [ASSISTANT]: guide } } : {}), files,
     })
   }
   errors.push(...zero1workSetErrors(skills))
@@ -281,6 +309,35 @@ export async function external(catalog, { fetchImpl = fetch, token } = {}) {
   return { errors, skills }
 }
 
+const newer = (a, b) => {
+  const [x, y] = [a, b].map((v) => v.split('.').map(Number))
+  const i = x.findIndex((n, k) => n !== y[k])
+  return i >= 0 && x[i] > y[i]
+}
+
+/** Our own skills (and their zero1work guide) whose content differs from the published index must have a higher version. */
+export function versionErrors(skills, published) {
+  const errors = []
+  const hashes = (files) => JSON.stringify(files.map((f) => [f.path, f.sha256]).sort((a, b) => cmp(a[0], b[0])))
+  for (const s of skills) {
+    const old = published.skills.find((p) => p.name === s.name && p.repo === undefined)
+    if (!old) continue
+    const guideFiles = (e) => e.files.filter((f) => f.path.startsWith(GUIDE_DIR))
+    for (const [what, now, was, a, b] of [
+      ['', s.version, old.version, s.files, old.files],
+      [` (${GUIDE})`, s.guides?.[ASSISTANT]?.version, old.guides?.[ASSISTANT]?.version, guideFiles(s), guideFiles(old)],
+    ]) {
+      if (now && was && hashes(a) !== hashes(b) && !newer(now, was)) errors.push(`skills/${s.name}${what}: content changed, metadata.version must be higher than the published ${was}`)
+    }
+  }
+  return errors
+}
+
+/** The index users have now (origin/main as last fetched), or undefined outside a clone. */
+function publishedIndex(root) {
+  try { return JSON.parse(execFileSync('git', ['-C', root, 'show', 'origin/main:index.json'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] })) } catch { return undefined }
+}
+
 export function render(skills) {
   const names = new Set()
   for (const s of skills) { if (names.has(s.name)) throw new Error(`duplicate skill name ${s.name}`); names.add(s.name) }
@@ -316,7 +373,9 @@ if (process.argv[1]?.endsWith('build-index.mjs')) { // CLI only; the tests impor
     const catalog = readCatalog(root)
     const h = hosted(root, catalog.hostedGroups, catalog.defaultSkills, catalog.hostedCopies)
     const e = await external(catalog, { token: process.env.GITHUB_TOKEN })
-    const errors = [...h.errors, ...e.errors]
+    const published = publishedIndex(root)
+    if (!published) console.warn('origin/main:index.json not readable: versions not compared with the published ones')
+    const errors = [...h.errors, ...e.errors, ...(published ? versionErrors(h.skills, published) : [])]
     if (errors.length) { console.error(errors.join('\n')); process.exit(1) }
     writeFileSync(file, render([...h.skills, ...e.skills]))
     console.log(`index.json: ${h.skills.length} hosted, ${e.skills.length} external`)

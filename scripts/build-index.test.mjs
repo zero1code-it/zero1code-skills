@@ -4,9 +4,13 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { check, external, hosted, render } from './build-index.mjs'
+import { check, external, hosted, render, versionErrors } from './build-index.mjs'
 
+// a version is added when the test says nothing about it (the zero1work fixtures set their own)
+const withVersion = (front) => /zero1work|version:/.test(front) ? front
+  : front.includes('metadata:\n') ? front.replace('metadata:\n', 'metadata:\n  version: 1.0.0\n') : `${front}\nmetadata:\n  version: 1.0.0`
 const skill = (root, name, front, extra = {}) => {
+  front = withVersion(front)
   const dir = join(root, 'skills', name)
   mkdirSync(dir, { recursive: true })
   writeFileSync(join(dir, 'SKILL.md'), `---\n${front}\n---\nBody\n`)
@@ -145,7 +149,7 @@ test('a well formed zero1work skill passes; useFor and label are copied into the
 })
 
 test('useFor and label are validated on any skill', () => {
-  for (const bad of ['word', '[]', '["pdf"]', '["word","word"]']) {
+  for (const bad of ['word', '[]', '["txt"]', '["word","word"]']) {
     const errors = zErrors(`name: a\ndescription: Does.\nlicense: MIT\nmetadata:\n  useFor: ${bad}`, {}, 'a')
     assert.equal(errors.length, 1, bad)
     assert.match(errors[0], /useFor/)
@@ -180,7 +184,65 @@ test('at most one zero1work guide per file type and at most 8 zero1work skills',
   assert.match(hosted(root).errors.join(), /only one skill can have useFor "word": zero1work-due, zero1work-word/)
   const many = mkdtempSync(join(tmpdir(), 'skills-'))
   for (let i = 1; i <= 9; i++) skill(many, `zero1work-s${i}`, zero1work({ name: `zero1work-s${i}`, useFor: null }))
-  assert.match(hosted(many).errors.join(), /9 skills with defaultFor "zero1work", max 8/)
+  assert.match(hosted(many).errors.join(), /9 skills or guides for zero1work, max 8/)
+})
+
+test('a skill with scripts can carry a text-only zero1work guide', () => {
+  const guide = (o) => `---\n${zero1work(o).replace(/^(name|license|  defaultFor).*\n/gm, '')}\n---\nx`
+  const build = (files) => {
+    const root = mkdtempSync(join(tmpdir(), 'skills-'))
+    skill(root, 'pdf', 'name: pdf\ndescription: Does.\nlicense: MIT', { 'scripts/a.py': 'x', ...files })
+    return { root, ...hosted(root) }
+  }
+  const ok = build({ 'zero1work/guida.md': guide({ useFor: '["pdf"]', label: 'guida per i PDF' }), 'zero1work/references/a.md': 'x' })
+  assert.deepEqual(ok.errors, [])
+  assert.equal(ok.skills[0].hasScripts, true)
+  assert.equal(ok.skills[0].defaultFor, undefined)
+  assert.deepEqual(ok.skills[0].guides, { zero1work: { path: 'zero1work/guida.md', description: 'Usala quando serve.', version: '1.0.0', useFor: ['pdf'], label: 'guida per i PDF' } })
+  assert.match(build({ 'zero1work/a.md': 'x' }).errors.join(), /guida\.md missing/)
+  assert.match(build({ 'zero1work/guida.md': guide(), 'zero1work/run.py': 'x' }).errors.join(), /only \.md\/\.txt/)
+  assert.match(build({ 'zero1work/guida.md': guide({ version: null }) }).errors.join(), /version \(semver/)
+  assert.match(build({ 'zero1work/guida.md': guide() + 'a'.repeat(10_000) }).errors.join(), /guida\.md is \d+ characters, max 10000/)
+  assert.match(build({ 'zero1work/guida.md': guide(), 'zero1work/skill.md': 'x' }).errors.join(), /SKILL\.md is not allowed/)
+  assert.match(build({ 'Zero1work/guida.md': guide() }).errors.join(), /named exactly/)
+  assert.match(build({ 'zero1work/guida.md': guide(), 'zero1work/scripts/a.md': 'x' }).errors.join(), /no scripts/)
+  assert.match(build({ 'zero1work/guida.md': guide(), 'zero1work/a.md': Buffer.from([0xff, 0xfe]) }).errors.join(), /not valid UTF-8/)
+  // the author of a copied skill cannot publish a guide of ours through the automatic update
+  const copy = { pdf: { repo: 'a/b', ref: REF, path: 'p', license: 'MIT', exclude: [], extraFiles: {}, edits: [] } }
+  const theirs = hosted(ok.root, {}, [], copy)
+  assert.match(theirs.errors.join(), /not allowed in a copy/)
+  assert.equal(theirs.skills[0].guides, undefined)
+  // a guide and a zero1work-* skill cannot both claim a file type
+  skill(ok.root, 'zero1work-due', zero1work({ name: 'zero1work-due', useFor: '["pdf"]' }))
+  assert.match(hosted(ok.root).errors.join(), /only one skill can have useFor "pdf": pdf, zero1work-due/)
+})
+
+test('our own skills need a version, higher than the published one when the content changes', () => {
+  const root = mkdtempSync(join(tmpdir(), 'skills-'))
+  const put = (version, body = 'x', guide = '1.0.0', text = 'g') => {
+    skill(root, 'pdf', `name: pdf\ndescription: Does.\nlicense: MIT\nmetadata:\n  version: ${version}`, {
+      'scripts/a.py': body, 'zero1work/guida.md': `---\n${zero1work({ version: guide, useFor: '["pdf"]' }).replace(/^(name|license|  defaultFor).*\n/gm, '')}\n---\n${text}` })
+    return hosted(root)
+  }
+  for (const bad of ['1.0', 'v1.0.0', '1.0.0-beta']) assert.match(put(bad).errors.join(), /version \(semver/, bad)
+  const published = put('1.9.0')
+  assert.deepEqual(published.errors, [])
+  assert.equal(published.skills[0].version, '1.9.0')
+  const errors = (...a) => versionErrors(put(...a).skills, published)
+  assert.deepEqual(errors('1.9.0'), [])
+  assert.match(errors('1.9.0', 'y').join(), /must be higher than the published 1\.9\.0/)
+  assert.equal(errors('1.8.9', 'y').length, 1)
+  assert.deepEqual(errors('1.10.0', 'y'), []) // numeric, not alphabetical
+  assert.match(errors('2.0.0', 'x', '1.0.0', 'new').join(), /guida\.md.*higher than the published 1\.0\.0/)
+  assert.deepEqual(errors('2.0.0', 'x', '1.0.1', 'new'), [])
+  // published before versions existed, or a skill that is new
+  assert.deepEqual(versionErrors(put('1.0.0', 'y').skills, { skills: [{ name: 'pdf', files: [] }] }), [])
+  assert.deepEqual(versionErrors(put('1.0.0', 'y').skills, { skills: [] }), [])
+  // a copy of someone else's work follows its commit: no version
+  const copy = { good: { repo: 'a/b', ref: REF, path: 'p', license: 'MIT', exclude: [], extraFiles: {}, edits: [] } }
+  const r = mkdtempSync(join(tmpdir(), 'skills-'))
+  skill(r, 'good', 'name: good\ndescription: Does.\nlicense: MIT')
+  assert.equal('version' in hosted(r, {}, [], copy).skills[0], false)
 })
 
 test('the skills of this repository follow the rules', () => {

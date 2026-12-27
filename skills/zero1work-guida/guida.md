@@ -1,6 +1,6 @@
 ---
 versione: 1.0.0
-aggiornata: 2026-12-26
+aggiornata: 2026-12-27
 ---
 
 # Guida a zero1work
@@ -16,7 +16,7 @@ Supporto: **supporto@zero1code.it**
 
 Le novità di ogni versione sono nel file delle novità, nella stessa cartella di questa guida.
 
-Librerie e cartelle, scansioni, lettura approfondita, documenti lunghi e posta sono in `guida-librerie.md`, nella stessa cartella.
+Librerie e cartelle, scansioni, lettura approfondita, PDF, riordino dei file, tabelle, documenti lunghi e posta sono in `guida-librerie.md`, nella stessa cartella.
 
 ## Accesso e account
 
@@ -62,9 +62,11 @@ Librerie e cartelle, scansioni, lettura approfondita, documenti lunghi e posta s
 
 ### Origini e citazioni
 
-- Le risposte che usano i tuoi documenti, il web o la posta riportano piccole etichette con nome del documento e pagina («· p. 4»). Il clic mostra le fonti del gruppo; «Vedi in Origini» apre il pannello.
-- Il pulsante **Origini · N citate** sotto la risposta (o il pulsante in alto a destra) apre il pannello **Origini**: schede **Documenti**, **Web** e, se ci sono, **Posta**. Le fonti sono divise in «Citate» e «Altro consultato»; «Mostra le fonti di tutta la chat» allarga alla conversazione intera.
-- Per un documento: **Apri il documento · p. N** lo apre alla pagina citata e **Mostra nella cartella** lo evidenzia in Esplora file. Se il file è stato spostato: «Non riesco ad aprire il documento: forse è stato spostato o eliminato. Aggiorna la libreria.»
+- Nelle risposte che usano i tuoi documenti, il web o la posta compaiono piccoli numeri, **uno per documento**. Clic, Invio o passaggio del mouse aprono un riquadro con nome, pagine citate in quel punto e brani, con **Vedi in Origini** e, per i documenti, **Apri**.
+- Sotto la risposta una riga riassume le fonti (per esempio «1 documento citato» o «3 fonti citate», con i nomi): il clic apre il pannello a destra su **Origini**. Il pulsante in alto a destra («Apri Origini») mostra quelle di tutta la chat; **Mostra le fonti di tutta la chat** fa lo stesso da una singola risposta.
+- In **Origini** ci sono le schede **Documenti**, **Web** e, se ci sono, **Posta**, con le fonti divise in «Citate» e «Altro consultato».
+- Quando apri l'anteprima di un file, il pannello ha due schede: **Anteprima** (il file, una pagina alla volta) e **Origini**. La larghezza si cambia trascinando il bordo.
+- Accanto a un documento le icone **Apri il documento** e **Mostra nella cartella**. Se il file è stato spostato: «Non riesco ad aprire il documento: forse è stato spostato o eliminato. Aggiorna la libreria.»
 - Per la posta compaiono oggetto, mittente, data e un'anteprima («Mostra l’anteprima»).
 
 ## Livelli di modello e costo
@@ -90,12 +92,16 @@ Librerie e cartelle, scansioni, lettura approfondita, documenti lunghi e posta s
 
 ### Creare e modificare file dall'app
 
-- Chiedi all'assistente di creare un documento Word, un foglio Excel, un PDF o una presentazione: prima compare una scheda «Creare un file …?» con nome file, cartella e un riepilogo; **Consenti** crea il file, **Rifiuta** no.
+- Chiedi all'assistente di creare un documento Word, un foglio Excel, un PDF o una presentazione: prima compare una scheda «Creare un file …?» o «Creare questo file?» con nome file, cartella e un riepilogo; **Consenti** crea il file, **Rifiuta** no.
 - Il file nuovo si salva nella sottocartella «Risultati» di una cartella della libreria. Serve una libreria scelta nella chat.
-- Per cambiare un file esistente compare «Modificare questo file?» con il dettaglio delle modifiche, ancora **Consenti** / **Rifiuta**.
-- Sulla scheda del file prodotto: **Apri**, **Mostra nella cartella**, **Annulla** (il file va nel Cestino; solo se non è stato modificato nel frattempo).
+- Per file più elaborati l'assistente può scrivere ed eseguire un piccolo programma: tra i passi vedi «Eseguo codice in un ambiente isolato…». Il programma lavora su copie, senza Internet e senza accesso agli altri tuoi file; il file creato segue le stesse conferme degli altri. Funziona solo nell'app, non nel pannello Office, e può non essere disponibile.
+- Per cambiare un file esistente compare «Modificare questo file?» con il dettaglio delle modifiche, ancora **Consenti** / **Rifiuta**. Prima di modificarlo l'app salva una **copia di sicurezza** in «Risultati». L'originale resta invece com'è, e la versione modificata diventa un file nuovo in «Risultati», se il file è aperto in Office, se è cambiato nel frattempo o se contiene parti che andrebbero perse (per esempio alcuni fogli Excel con grafici o tabelle pivot).
+- Per i file nuovi la scheda può offrire anche **Consenti per questa chat**: i prossimi file nuovi in «Risultati» si creano senza chiedere (al massimo 5 per risposta), fino alla chiusura dell'app. Non vale per modificare file esistenti e non compare se la risposta o la chat usano contenuti esterni (per esempio web, email o allegati). Per tornare indietro premi **Revoca**.
+- Sulla scheda del file prodotto: **Anteprima** (PDF, .docx, .xlsx, .pptx e immagini; per le pagine dei documenti serve Word o LibreOffice), **Apri** e, nel menu «Altre azioni», **Mostra nella cartella**, **Copia immagine** (solo immagini) e **Annulla la creazione** (il file va nel Cestino; solo se non è stato modificato nel frattempo).
 - La pagina **Raccolta** elenca i file preparati dall'assistente («Output», «Recenti», ricerca «Cerca», vista elenco o griglia) e ha i pulsanti «Documento Word», «Foglio Excel», «Documento PDF» per partire da una richiesta già scritta.
 - La pagina **Richieste** raccoglie modelli di richiesta pronti, per categoria («Tutte», «Analizza», «Scrivi», «Riepiloga», «Salvate»): **Usa questa richiesta** la porta nella casella, il segnalibro la salva.
+
+PDF (unire, dividere, compilare moduli), riordino di file e cartelle e calcoli sulle tabelle sono in `guida-librerie.md`, sezione «PDF, file e tabelle».
 
 ### Il pannello Office in Word, Excel e PowerPoint
 
@@ -117,7 +123,7 @@ Librerie e cartelle, scansioni, lettura approfondita, documenti lunghi e posta s
 - Gli annullamenti sopravvivono alla chiusura del pannello per un po' di tempo, quando Office dà l'indirizzo del file: riaprendo il pannello sul documento compaiono come «Modifiche di una sessione precedente».
 - Per le modifiche grandi compare prima «Sto per modificare: …» con **Applica** e **Annulla**: non è stato ancora scritto nulla. Le modifiche piccole partono subito.
 - In Word, alla prima modifica, compare «Attivare le revisioni?» con **Attiva le revisioni** o **No, grazie**. Con le revisioni attive Word segna ogni modifica del pannello e puoi accettarla o rifiutarla una per una.
-- Dopo che l'assistente ha letto contenuti esterni (per esempio pagine web) compare «Modificare il documento?» con **Consenti** / **Non ora**: una sola conferma per risposta.
+- Dopo che l'assistente ha letto contenuti esterni (per esempio pagine web) compare «Modificare il documento?» (in PowerPoint «Modificare la presentazione?») con **Consenti** / **Non ora**: una sola conferma per risposta.
 
 ## Allegati
 
@@ -134,7 +140,7 @@ Librerie e cartelle, scansioni, lettura approfondita, documenti lunghi e posta s
 - Se l'amministratore ti ha abilitato la generazione di immagini, puoi chiedere all'assistente di crearne una («Crea un'immagine di…»). Se non è abilitata per te, la funzione non compare: chiedi all'amministratore.
 - Prima di partire compare un avviso sul consumo: «Genero un’immagine: se premi Ferma la richiesta si annulla, ma una generazione già avviata viene addebitata lo stesso.»
 - Al massimo 3 generazioni per richiesta. L'assistente non ritenta da solo dopo un errore: ti chiede se vuoi riprovare. Può richiedere un paio di minuti. Ogni generazione consuma credito.
-- L'immagine compare nella chat con **Apri**, **Copia** (negli appunti) e **Mostra nella cartella**. Si salva nella sottocartella «Risultati» della cartella della libreria; senza libreria, nella Raccolta dell'app. Se non ti piace, **Annulla** la manda nel Cestino. Il formato dipende dal modello (di solito WebP).
+- L'immagine compare nella chat con la sua scheda (**Anteprima**, **Apri** e, nel menu, **Mostra nella cartella**, **Copia immagine**, **Annulla la creazione**, che la manda nel Cestino). Si salva nella sottocartella «Risultati» della cartella della libreria; senza libreria, nella Raccolta dell'app. Il formato dipende dal modello (di solito WebP).
 - L'assistente non vede l'immagine generata: ne conosce solo nome, misure e formato.
 - Nei programmi Office l'immagine compare nella chat con **Scarica**; in Word e PowerPoint, se lo chiedi, può essere inserita nel documento («Inserisci nel documento»).
 
@@ -147,7 +153,7 @@ Librerie e cartelle, scansioni, lettura approfondita, documenti lunghi e posta s
 - **Che cosa viene cercato**: la prima ricerca nasce dalla tua domanda (se è breve, insieme a quella precedente), ridotta a poche parole chiave; se non è possibile, parte la domanda come l'hai scritta. Quindi **evita nomi e dati dei clienti**.
 - **Si vede**: tra i passaggi della risposta compare «Cerco sul web: "…"» con il testo cercato (se è lungo, la parte iniziale).
 - **Blocco dei dati**: per le ricerche successive, scelte dall'assistente, vengono bloccate quelle che contengono codice fiscale, partita IVA, numeri di telefono, IBAN, carte di pagamento, indirizzi email o altri numeri lunghi, salvo quelli che hai scritto tu nella domanda. **Nomi di persone e aziende, indirizzi, importi e date non vengono bloccati.**
-- L'assistente fa solo poche ricerche per ogni risposta. Le pagine usate compaiono nel pannello Origini, scheda **Web**.
+- L'assistente fa al massimo 3 ricerche per ogni risposta. Le pagine usate compaiono nel pannello Origini, scheda **Web**.
 - Se la ricerca non riesce compare «La ricerca web non è disponibile in questo momento.» e la risposta prosegue senza il web.
 - Nell'app non c'è un numero di ricerche al giorno né un contatore.
 
@@ -160,14 +166,15 @@ Librerie e cartelle, scansioni, lettura approfondita, documenti lunghi e posta s
 
 ## Guide dell'assistente
 
-L'assistente usa da solo guide interne (per esempio su come lavorare su Word, Excel e PowerPoint) e quelle preparate dalla tua azienda: non c'è nulla da scegliere, installare o accendere.
+L'assistente usa da solo guide interne (per esempio su come lavorare su Word, Excel e PowerPoint) e quelle preparate dalla tua azienda: non c'è nulla da scegliere, installare o accendere. L'app le scarica da sola da Internet, ne verifica la firma, le tiene aggiornate e le conserva sul PC: dopo la prima volta funzionano anche senza connessione. Se compare «Guida per questo tipo di file non disponibile: procedo senza», l'assistente lavora lo stesso, ma il risultato può essere meno curato: controlla la connessione, l'app riprova alla domanda successiva.
 
 ## Conferme prima delle modifiche ai file
 
 L'assistente non crea, non modifica e non cancella nulla senza il tuo permesso:
 
-- **File dell'app**: scheda «Creare un file …?» o «Modificare questo file?» con **Consenti** e **Rifiuta**. Se non rispondi in tempo: «Scaduta: nessuna modifica fatta».
-- **Documenti aperti in Office**: schede «Modifica al documento» con **Mantieni** / **Annulla**, anteprima «Sto per modificare…» con **Applica**, conferma «Modificare il documento?».
+- **File dell'app**: scheda «Creare un file …?», «Creare questo file?» o «Modificare questo file?» con **Consenti** e **Rifiuta** (per i file nuovi anche **Consenti per questa chat**). Se non rispondi in tempo: «Scaduta: nessuna modifica fatta».
+- **Operazioni su file e cartelle**: «Eseguire queste operazioni sui file?» e, per tornare indietro, «Annullare le operazioni sui file appena fatte?».
+- **Documenti aperti in Office**: schede «Modifica al documento» con **Mantieni** / **Annulla**, anteprima «Sto per modificare…» con **Applica**, conferma «Modificare il documento?» (in PowerPoint «Modificare la presentazione?»).
 - **Ricordi personali**: «Vuoi che ricordi questo?» con **Salva** o **Non salvare**; «Vuoi che dimentichi questo?» con **Elimina** o **Mantieni**.
 - **Molte letture**: «Interrogo N documenti: consuma credito» con **Consenti** / **Rifiuta**.
 - **Rilettura delle scansioni**: conferma «Rileggere N documenti con l'AI?» con **Rileggi**.
@@ -212,7 +219,6 @@ Le Impostazioni si aprono dal pulsante **Impostazioni** nella barra laterale, so
 - Impostazioni › Informazioni mostra la versione e «Ultimo controllo aggiornamenti riuscito». **Controlla aggiornamenti** avvia un controllo subito, con l'esito: «Controllo in corso…», «Scaricamento… N%», «Sei aggiornato.», «Pronto: si installa alla chiusura.»
 - Se il controllo non riesce: «Non sono riuscito a controllare gli aggiornamenti: verifica la connessione e riprova.» Se l'installazione non parte: «Non sono riuscito ad avviare l’aggiornamento. Riprova più tardi.»
 - Alcune versioni non hanno gli aggiornamenti automatici: «Aggiornamenti automatici non attivi in questa versione.»
-- Anche le guide interne dell'assistente sono firmate e verificate prima dell'uso.
 
 ## Scorciatoie da tastiera
 
@@ -220,8 +226,6 @@ Le Impostazioni si aprono dal pulsante **Impostazioni** nella barra laterale, so
 - **Ctrl+K**: cerca nelle chat.
 - **Esc**: ferma la risposta in corso (se non c'è una finestra aperta).
 - **Ctrl+Maiusc+C**: copia l'ultima risposta («Ultima risposta copiata.»).
-- **Invio** invia il messaggio; **Maiusc+Invio** va a capo.
-- Nelle finestre di rinomina e di modifica della domanda, Invio conferma ed Esc annulla.
 - La larghezza della barra laterale si regola anche con le frecce quando il bordo è selezionato.
 
 ## Problemi frequenti
@@ -254,4 +258,3 @@ Le Impostazioni si aprono dal pulsante **Impostazioni** nella barra laterale, so
 - «Ferma la risposta in corso prima di eliminare la chat.»: premi **Ferma**, poi elimina.
 - «Sto riassumendo la conversazione: riprova tra qualche secondo.»: attendi la fine di «Compatta ora».
 - L'assistente dice di non trovare un documento: controlla che la libreria sia collegata alla chat («Libreria: …») e che la cartella non abbia avvisi.
-- Se la guida non risponde alla tua domanda, scrivi al supporto: **supporto@zero1code.it**.

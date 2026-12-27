@@ -8,16 +8,17 @@ Pubblico in lettura. Solo i collaboratori dell'organizzazione scrivono su `main`
 ## Due tipi di voce
 
 - **Ospitate** (`skills/<nome>/`): skill scritte da noi, nel repository. Fanno eccezione le copie modificate di skill di
-  terzi che servono come predefinite (una predefinita deve essere ospitata): `zero1code-code-review` (da
-  `mattpocock/skills`, MIT) e `zero1code-security-review` (da `getsentry/skills`, Apache-2.0, con riferimenti OWASP
+  terzi: le predefinite (una predefinita deve essere ospitata) e `graphify` (da `Graphify-Labs/graphify`, Apache-2.0), che
+  così installa il suo pacchetto solo dopo il consenso dell'utente. Le predefinite sono `code-review` (da
+  `mattpocock/skills`, MIT) e `security-review` (da `getsentry/skills`, Apache-2.0, con riferimenti OWASP
   CC BY-SA 4.0). Tengono la licenza degli autori nella loro cartella e, in testa a `SKILL.md`, la sorgente, il commit
   di partenza e le modifiche. Le modifiche sono descritte come dati in `catalog.json` (`hostedCopies`: repo, `ref`,
   cartella, file esclusi, file extra dalla radice, `edits` testo→testo, `ownFiles` = file nostri) e `scripts/sync-skills.mjs` le riapplica a ogni
   aggiornamento; `node scripts/sync-skills.mjs --verify` controlla che la cartella coincida byte per byte con l'originale
   al `ref` più le modifiche e i file nostri. Non ricevono il gruppo `zero1code skill` (non sono nostre).
   - **File nostri** (`ownFiles`, `{destinazione nella copia: own/<nome>/...}`): file che aggiungiamo noi (es. le guide
-    Java, C#, Go, PHP, ABAP, Terraform e Kubernetes di `zero1code-security-review`). La sorgente sta in `own/<nome>/`,
-    mai dentro la copia: l'aggiornamento del lunedì ricrea la cartella da zero e li riscrive da lì. Si aggiungono dopo i
+    Java, C#, Go, PHP, ABAP, Terraform e Kubernetes di `security-review`). La sorgente sta in `own/<nome>/`,
+    mai dentro la copia: l'aggiornamento automatico ricrea la cartella da zero e li riscrive da lì. Si aggiungono dopo i
     file dell'autore (un file con lo stesso percorso nell'originale è un errore), non entrano nel confronto con
     l'originale (cancelli, «nessuna modifica») e `build-index.mjs` rifiuta percorsi non sicuri, sorgenti fuori da
     `own/<nome>/` o mancanti e `edits` su un file nostro (si modifica direttamente in `own/`). Ogni file nostro dichiara in
@@ -25,7 +26,7 @@ Pubblico in lettura. Solo i collaboratori dell'organizzazione scrivono su `main`
   - **Rigenerare una copia** dopo aver cambiato `edits` o un file in `own/`:
     `GITHUB_TOKEN=$(gh auth token) node scripts/sync-skills.mjs --rebuild [nome ...]` riscrive la cartella al `ref` attuale
     (`--apply` la salta se l'autore non ha nuovi commit), poi `--verify` e `node scripts/build-index.mjs`. Mai modificare
-    a mano i file di una copia: il lunedì verrebbero sovrascritti.
+    a mano i file di una copia: il prossimo aggiornamento li sovrascriverebbe.
 - **Riferimenti** (`catalog.json`): skill di terzi. **Qui non c'è nessuna copia del loro lavoro.** L'indice riporta, per ogni
   skill, il repository dell'autore, un commit fissato e l'hash di ogni file. L'app scarica da `raw.githubusercontent.com` a quel
   commit, verifica dimensione e sha256 e mette accanto alla skill i file di licenza del repository originale (`LICENSE`,
@@ -33,7 +34,7 @@ Pubblico in lettura. Solo i collaboratori dell'organizzazione scrivono su `main`
 
 ## Skill nostre (MIT, copyright zero1code)
 
-`zero1code-skill-creator` guida l'agente (e l'utente) a creare, correggere e controllare una skill (`skill_tool.py`, solo libreria standard). `zero1code-docx`, `zero1code-xlsx`, `zero1code-pptx`: Word, Excel e PowerPoint con `python-docx`, `openpyxl` e `python-pptx`; `zero1code-pdf`: PDF con `pypdf`, `pdfplumber` e `reportlab` (lettura, pagine, moduli, creazione, confronto, casi italiani come PAdES e `.p7m`), scritte
+`skill-creator` guida l'agente (e l'utente) a creare, correggere e controllare una skill (`skill_tool.py`, solo libreria standard). `docx`, `xlsx`, `pptx`: Word, Excel e PowerPoint con `python-docx`, `openpyxl` e `python-pptx`; `pdf`: PDF con `pypdf`, `pdfplumber` e `reportlab` (lettura, pagine, moduli, creazione, confronto, casi italiani come PAdES e `.p7m`), scritte
 da zero dalla documentazione pubblica delle librerie (non derivano da altre skill). Ognuna ha script di controllo
 (`describe.py --check`), aiuti per ciò che le librerie non fanno (`helpers.py`) e, dove serve, modifiche tracciate
 (`track.py`), ricalcolo delle formule (`recalc.py`), compilazione di modelli (`replace_text.py`) e anteprima
@@ -50,6 +51,7 @@ da zero dalla documentazione pubblica delle librerie (non derivano da altre skil
    description: cosa fa e quando usarla
    license: MIT
    metadata:
+     version: "1.0.0"
      category: sviluppo
      author: zero1code
      summary: "Una riga per l'utente, al massimo 200 caratteri"
@@ -63,6 +65,13 @@ da zero dalla documentazione pubblica delle librerie (non derivano da altre skil
 
 3. `node scripts/build-index.mjs` rigenera `index.json`; committalo con la skill.
 
+**Versione**: `metadata.version` (`x.y.z`) è obbligatoria per le skill scritte da noi e finisce nell'indice come `version`.
+A ogni modifica del contenuto va aumentata: PATCH per correzioni, MINOR per novità, MAJOR se cambia il modo di usarla. Il
+generatore confronta con l'indice pubblicato (`origin/main`, quindi prima `git fetch`) e si ferma se il contenuto è cambiato
+senza un numero più alto; lo stesso vale per la guida `zero1work/guida.md`, che ha la sua versione. Le copie di terzi
+(`hostedCopies`) e i riferimenti esterni seguono il commit dell'autore e non hanno `version`. zero1code decide che cosa
+scaricare dagli sha256 dei file, non dal numero.
+
 ## Aggiungere un riferimento a una skill di terzi
 
 1. Leggi la licenza del repository e della cartella: senza una licenza che permetta la redistribuzione, non entra.
@@ -73,7 +82,7 @@ da zero dalla documentazione pubblica delle librerie (non derivano da altre skil
 3. `GITHUB_TOKEN=$(gh auth token) node scripts/build-index.mjs` scarica i file ai commit indicati e rigenera `index.json`.
 4. L'aggiornamento è automatico (vedi sotto): non serve spostare `ref` a mano.
 
-Ogni lunedì il workflow `upstream` (`scripts/sync-skills.mjs`, lanciabile anche a mano da Actions o in locale con
+Ogni giorno il workflow `upstream` (`scripts/sync-skills.mjs`, lanciabile anche a mano da Actions o in locale con
 `GITHUB_TOKEN=$(gh auth token) node scripts/sync-skills.mjs [--apply]`; senza `--apply` è un dry run che non scrive nemmeno lo stato) porta `ref` a un nuovo commit dell'autore, per
 i riferimenti e per le copie ospitate, solo se **lo abbiamo visto come testa del ramo predefinito da almeno 7 giorni** e se passa
 tutti i cancelli. L'attesa si basa sulle nostre osservazioni, non sulle date dei commit (le sceglie l'autore): a ogni
@@ -86,7 +95,7 @@ candidato aveva aggiunto (es. un revert dopo una compromissione, o una riga appe
 pubblica e si aspetta la testa. Una testa non ancora abbastanza vecchia è «in attesa» nel report (non è un problema, non apre
 l'issue). `--now` simula il tempo solo nei dry run locali: è rifiutato in CI e con `--apply`. Cancelli: stesso repository (non rinominato né trasferito) e
 nuovo commit discendente da quello fissato (niente force-push o cambio di ramo su un'altra storia); nessun file di licenza
-cambiato o sparito; frontmatter di `SKILL.md` invariato salvo `description`, `argument-hint`, `metadata` e simili (licenza,
+cambiato o sparito (salvo crediti di font aggiunti a un `NOTICE`, vedi sotto); frontmatter di `SKILL.md` invariato salvo `description`, `argument-hint`, `metadata` e simili (licenza,
 `allowed-tools`, modello… bloccano); **nessuna modifica** (aggiunta, cambio, rimozione, cambio di modo) a script o file
 eseguibili (estensioni di `hasScripts`, cartelle `scripts/` a qualunque livello, modo 100755); niente link simbolici,
 sottomoduli, file binari (salvo immagini e font), caratteri Unicode invisibili o percorsi non sicuri; nessuna riga aggiunta
@@ -94,6 +103,17 @@ sospetta (istruzioni di ignorare le precedenti, scarica-ed-esegui, invio di dati
 `chmod +x`…, anche divise su due righe o scritte con caratteri equivalenti); limiti di file e dimensione; per le copie le
 `edits` ancora applicabili e nessun fine riga CR. Le righe sospette sono un allarme, non una garanzia: un testo che dice
 all'agente di fare danni senza quelle parole passa. Una sorgente con più skill si aggiorna solo se passano tutte.
+
+**Un caso che non blocca** (dal 27/12/2026): un file `NOTICE` che aggiunge solo i crediti di un font. Tutte le righe di prima
+devono esserci ancora, nello stesso ordine (possono cambiare solo l'anno di un copyright e il numero in «ships two fonts»);
+le righe nuove devono essere blocchi completi di quattro righe: nome e file del font, link GitHub, SIL Open Font License 1.1,
+copyright «The … Project Authors». Qualunque altra riga blocca, come un `NOTICE` aggiunto o tolto e ogni modifica a
+`LICENSE`. Il report e il commit elencano i `NOTICE` cambiati.
+
+**Solo versioni rilasciate**: con `"followReleases": true` una sorgente segue l'ultimo rilascio pubblicato su GitHub invece del ramo
+predefinito (stessi cancelli; i 7 giorni partono da quando abbiamo visto il rilascio, che ha una voce sua, `<repo>#releases`, in
+`upstream-state.json`). Serve quando la skill descrive un programma, come `agent-desktop`: il
+ramo può spiegare comandi non ancora installabili.
 
 **Eccezione sugli script** (decisa da Marco il 22/11/2026): la sorgente di `impeccable` ha `"allowScriptChanges": true` in
 `catalog.json`, perché cambia gli script a quasi ogni rilascio. Per lei modifica, aggiunta, rimozione di script e cambio di
@@ -123,9 +143,9 @@ Aggiungere o togliere una predefinita richiede un rilascio dell'app.
 
 - `zero1code-guida`: `guida.md` e `novita.md` sono anche la guida che l'app mostra nel pannello «Guida» (dalla copia
   inclusa nell'installer). Aggiorna `novita.md` per una versione solo quando quella versione è pubblicata.
-- `zero1code-code-review`: revisione delle modifiche da un punto fisso su due assi, regole del repository e aderenza alla
+- `code-review`: revisione delle modifiche da un punto fisso su due assi, regole del repository e aderenza alla
   specifica, con due sottoagenti (o in sequenza se non ci sono).
-- `zero1code-security-review`: revisione di sicurezza del codice, segnala solo ciò che è confermato; non lancia scanner né
+- `security-review`: revisione di sicurezza del codice, segnala solo ciò che è confermato; non lancia scanner né
   comandi di rete se l'utente non lo chiede.
 
 ## Skill predefinite di un assistente (`defaultFor`)
@@ -136,12 +156,23 @@ un valore non valido è un errore. Indica quali assistenti dell'app (es. `zero1w
 caricano di default; le skill senza il campo non cambiano. Lo schema resta 2: i client che non conoscono il campo lo ignorano.
 
 Per zero1work ci sono due campi in più, anch'essi facoltativi e copiati nell'indice: `metadata.useFor` (tipi di file per cui il
-programma carica da solo la guida: `word`, `excel`, `powerpoint`) e `metadata.label` (nome mostrato all'utente). Le skill
-`zero1work-word`, `zero1work-excel`, `zero1work-powerpoint` e `zero1work-guida` usano `defaultFor: ["zero1work"]`, sono solo
-testo e l'utente non le sceglie né le spegne. Per queste voci l'indice porta sempre `version` e `useFor` (`[]` se non sono
-la guida di un tipo di file): l'app usa la voce del catalogo al posto della copia che ha dentro solo se la sua `version` non
-è più vecchia, e un catalogo con almeno una voce zero1work con `version` è autorevole (una skill che non elenca più non si
-usa). Regole, limiti e controlli: [REGOLE-ZERO1WORK.md](REGOLE-ZERO1WORK.md).
+programma carica da solo la guida: `word`, `excel`, `powerpoint`, `pdf`) e `metadata.label` (nome mostrato all'utente).
+
+**Una skill per formato, per tutte le app**: `docx`, `xlsx`, `pptx` e `pdf` contengono `SKILL.md`, riferimenti e script comuni, più una
+sottocartella `zero1work/` (`guida.md` e riferimenti, solo testo) che zero1work usa dove non può eseguire codice. L'indice la
+dichiara in `guides.zero1work` (`path`, `description`, `version`, `useFor`, `label`). Limiti di esecuzione in
+[REGOLE-ZERO1WORK.md](REGOLE-ZERO1WORK.md). `zero1work-guida` è la guida di quell'app e usa `defaultFor: ["zero1work"]`.
+
+Per queste voci `version` e `useFor` ci sono sempre: senza `version` zero1work non usa la skill. L'app non include copie, le
+scarica da qui e segue gli sha256; ciò che il catalogo non elenca più non si usa. Regole, limiti e controlli:
+[REGOLE-ZERO1WORK.md](REGOLE-ZERO1WORK.md).
+
+## Firma del catalogo
+
+Le app accettano `index.json` solo se `index.json.sig` (Ed25519) corrisponde ai suoi byte esatti: dopo ogni modifica all'indice va
+rifirmato, e i due file vanno nello stesso commit. In locale: `ZERO1WORK_SKILLS_SIGNING_KEY=<percorso della chiave> node
+scripts/sign-index.mjs`, poi `node scripts/sign-index.mjs verify`; si passa solo il percorso, la chiave non si apre né si copia.
+L'aggiornamento automatico delle skill di terzi firma con il segreto GitHub `SKILLS_INDEX_SIGNING_KEY`: senza, non pubblica nulla.
 
 ## Controlli
 
@@ -151,6 +182,6 @@ dell'installazione; rivedi ogni script prima di aggiungere la voce.
 
 ## Formato di `index.json` (schema 2)
 
-`{ schema: 2, skills: [{ name, description, license, category, author, groups, hasScripts, default?, defaultFor?, version?, useFor?, label?, files: [{ path, size, sha256, url? }], source?, repo?, ref?, path? }] }`.
+`{ schema: 2, skills: [{ name, description, license, category, author, groups, hasScripts, default?, defaultFor?, version?, useFor?, label?, guides?, files: [{ path, size, sha256, url? }], source?, repo?, ref?, path? }] }`.
 `url` è presente per i riferimenti ed è sempre un URL `raw.githubusercontent.com` con commit completo; l'app rifiuta
 qualsiasi altro host.

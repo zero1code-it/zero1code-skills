@@ -1,6 +1,6 @@
 ---
-runtime: 0.2.2-rc.5
-aggiornata: 2026-12-02
+runtime: 0.3.0-rc.5
+aggiornata: 2026-12-27
 ---
 
 # Guida a zero1code
@@ -56,7 +56,7 @@ Le novità compaiono dopo ogni aggiornamento; questa guida è sempre aggiornata 
 
 - **Modalità** (accanto all'area di lavoro, sopra la casella): «Modalità Standard» (codice), «Guida» (domande su zero1code), «Modalità Creator» (creare plugin). Con «Mostra la vista di programmazione» (Impostazioni → Generali) compaiono anche le più tecniche.
 - **Modalità di accesso** (nella casella): «Sola lettura», «Scrittura nell'area di lavoro» o «Accesso completo»; predefinito per le nuove sessioni in Impostazioni → Generali, «Permessi».
-- A una richiesta di permesso rispondi **Rifiuta**, **Consenti una volta**, **Consenti** o **Consenti sempre**.
+- A una richiesta di permesso rispondi **Rifiuta** o **Consenti una volta**; quando la scelta si può ricordare trovi **Consenti** con la casella «Ricorda la mia scelta».
 - Una domanda dell'agente compare come scheda con le opzioni (quella «Consigliata» è evidenziata), **Salta** e **Avanti**.
 - Modalità piano: il chip «Piano» sopra la casella la segnala (un clic la disattiva). Il piano si apre nella barra laterale («Apri il piano nella barra laterale») e si **Approva**, si **Rifiuta** o si chiede di cambiarlo con **Richiedi modifiche**.
 - Con un obiettivo attivo (`/goal`) la barra «Obiettivo» permette di metterlo in pausa, riprenderlo, modificarlo o cancellarlo.
@@ -82,7 +82,7 @@ Le novità compaiono dopo ogni aggiornamento; questa guida è sempre aggiornata 
 
 - Il selettore del modello è nella casella: il menu elenca i modelli disponibili.
 - Il livello di ragionamento non è selezionabile: lo predefinisce il gateway aziendale per ogni modello.
-- «Attiva il lavoro di squadra degli agenti» (stesso menu): più agenti si coordinano con una bacheca di attività condivisa; spento di base nelle nuove sessioni, consuma più token. Spegnerlo a metà conversazione può compromettere il riutilizzo della cache e far salire i costi (l'app avvisa). Con la squadra attiva, la «Bacheca attività» mostra le «Attività condivise» con stato («In attesa», «In corso», «Completata»), responsabile e dipendenze.
+- «Attiva il lavoro di squadra degli agenti» (stesso menu): più agenti si coordinano con una bacheca di attività condivisa; spento di base nelle nuove sessioni, consuma più token. Spegnerlo a metà conversazione può compromettere il riutilizzo della cache e far salire i costi (l'app avvisa). Con la squadra attiva, «Attività condivise» le mostra con stato («In attesa», «In corso», «Completata»), responsabile e dipendenze.
 - Modelli, limiti e livelli li decide il gateway aziendale. Un modello abilitato ma non configurato del tutto non viene proposto e all'accesso compare l'elenco: segnalalo al supporto.
 
 ### Modelli automatici «auto-code» e «auto-free»
@@ -98,7 +98,7 @@ Queste due voci del selettore non sono un modello fisso: scelgono da sole quale 
 
 - Il contesto di ogni modello è limitato: l'indicatore nella casella mostra quanto è pieno; cliccandolo trovi **Compatta ora** e cosa lo riempie («Prompt di sistema», «Definizioni degli strumenti», «Messaggi»).
 - «Compatta ora» riassume la parte più vecchia e libera spazio; è disponibile quando l'agente è fermo e la casella del messaggio è vuota.
-- Parte anche da sola quando il contesto supera la soglia scelta in Impostazioni → Modelli, «Soglia di compattazione automatica» (predefinita 50%, da 40% a 80%: più bassa consuma meno credito, più alta conserva più dettagli): compaiono «Compattazione del contesto…» e «Contesto compattato», con «Vedi il riepilogo della compattazione».
+- Parte anche da sola quando il contesto supera la soglia scelta in Impostazioni → Modelli, «Soglia di compattazione automatica» (predefinita 50%, da 40% a 80%: più bassa consuma meno credito, più alta conserva più dettagli): compaiono «Compattazione del contesto…» e «Contesto compattato», con «Apri il riepilogo di compattazione nella barra laterale».
 
 ## Risparmiare crediti
 
@@ -116,7 +116,7 @@ Il credito dipende da lunghezza della conversazione, modello, ragionamento e lav
 
 ## Skill
 
-- Una skill è una procedura pronta che l'agente carica quando serve (stile aziendale, checklist, modo di lavorare); si richiama anche con **/**. Per Office e PDF il catalogo ha `zero1code-docx`, `zero1code-xlsx`, `zero1code-pptx`, `zero1code-pdf`.
+- Una skill è una procedura pronta che l'agente carica quando serve (stile aziendale, checklist, modo di lavorare); si richiama anche con **/**. Per Office e PDF il catalogo ha `docx`, `xlsx`, `pptx`, `pdf`.
 
 ### Il pannello Skill
 
@@ -135,7 +135,7 @@ Il credito dipende da lunghezza della conversazione, modello, ragionamento e lav
 ### Crea skill
 
 - **Crea skill** offre tre strade: «Scrivila tu» (modulo con nome, quando usarla e istruzioni), «Importa una cartella» (da un `SKILL.md` già pronto, anche con script e file) e «Falla scrivere all'agente».
-- «Falla scrivere all'agente» installa `zero1code-skill-creator`: descrivi in chat cosa vuoi, l'agente fa poche domande e propone anche riga di sintesi, autore e gruppi. Dopo puoi usare **Modifica** nel dettaglio.
+- «Falla scrivere all'agente» installa `skill-creator`: descrivi in chat cosa vuoi, l'agente fa poche domande e propone anche riga di sintesi, autore e gruppi. Dopo puoi usare **Modifica** nel dettaglio.
 
 ### Skill aziendali
 
@@ -145,9 +145,9 @@ Il credito dipende da lunghezza della conversazione, modello, ragionamento e lav
 
 ### Novità sulle skill e aggiornamenti
 
-- Skill nuove o aggiornate (dall'azienda, dal catalogo o da un aggiornamento dell'app): all'apertura successiva una sola finestra, «Skill nuove e aggiornate» (o «Novità», se c'è anche un aggiornamento dell'app), le elenca come «nuova» o «aggiornata», con «Apri nel pannello Skill» o, se non installata, «Vedi nel catalogo».
+- Skill nuove o aggiornate (dal catalogo o da un aggiornamento dell'app; quelle dell'azienda solo quando sono nuove): all'apertura successiva una sola finestra, «Skill nuove e aggiornate» (o «Novità», se c'è anche un aggiornamento dell'app), le elenca come «nuova» o «aggiornata», con «Apri nel pannello Skill» o, se non installata, «Vedi nel catalogo».
 - Le skill installate dal catalogo si aggiornano da sole a ogni avvio, a meno che tu non le abbia modificate: in quel caso la tua copia non viene toccata.
-- Se il catalogo ritira o rinomina una skill, l'app la sostituisce da sola; la vecchia copia modificata resta con l'avviso «sostituita».
+- Se una nostra skill cambia nome, l'app passa da sola a quella nuova. Se avevi modificato la vecchia, la tua copia resta con l'avviso «sostituita» e la nuova è installata ma spenta: attivala tu. Una skill tolta dal catalogo di norma resta sul PC, ma non si aggiorna più.
 
 ## Plugin
 
@@ -228,12 +228,12 @@ L'agente vede le finestre delle app che autorizzi e ci lavora con mouse e tastie
 ## Impostazioni
 
 - Si aprono da **Impostazioni** in fondo alla barra laterale. Tre sezioni: **Generali**, **Modelli** (i modelli li gestisce il gateway; qui scegli la «Soglia di compattazione automatica») e **Preset di agente**.
-- In Generali: «Permessi» predefiniti, «Lingua» (italiano o inglese), «Aspetto» (Chiaro, Scuro, Sistema), «Dimensione del carattere» (con «Altre impostazioni dei caratteri» anche il tipo di carattere), «Dettagli del lavoro», compressione dei dettagli e «Risposte dopo la compressione» («Tutte le risposte» o «Solo la risposta finale»), «Mostra la vista di programmazione» (traiettoria e differenze del codice), «Scorciatoie da tastiera» («Modifica le scorciatoie»), «Apri i link della chat in», «Comportamento dell'invio durante l'esecuzione», «Canale di aggiornamento» (Stabile o Sviluppo), «Prestazioni e utilizzo» («Compatto» o «Dettagliato»), «Licenze di terze parti» («Mostra»/«Nascondi» l'elenco) e «Versione attuale» (copiabile).
+- In Generali: «Permessi» predefiniti, «Lingua» (italiano o inglese), «Aspetto» (Chiaro, Scuro, Sistema), «Dimensione del carattere» (con «Altre impostazioni dei caratteri» anche il tipo di carattere), «Dettagli del lavoro», compressione dei dettagli e «Risposte dopo la compressione» («Tutte le risposte» o «Solo la risposta finale»), «Mostra la vista di programmazione» (traiettoria e differenze del codice), «Scorciatoie da tastiera» («Modifica le scorciatoie»), «Apri i link della chat in», «Comportamento dell'invio durante l'esecuzione», «Prestazioni e utilizzo» («Compatto» o «Dettagliato»), «Licenze di terze parti» («Mostra»/«Nascondi» l'elenco) e «Versione attuale» (copiabile).
 - Scorciatoie utili: Ctrl+, apre le Impostazioni, Ctrl+O aggiunge un'area di lavoro.
 
 ## Aggiornamenti
 
-- Con una versione nuova l'app la scarica e mostra **Aggiorna**, poi **Installa e riavvia**. Se il download non riesce dice il motivo (spazio su disco, permessi, file in uso).
+- Una versione nuova si scarica da sola in background. Quando è pronta compare **Installa e riavvia**; se non la installi, all'avvio successivo l'app chiede di farlo prima di continuare: **Installa e riavvia** o **Esci**. Se il download non riesce dice il motivo (spazio su disco, permessi, file in uso).
 - Per controllare a mano: menu **Applicazione → Verifica aggiornamenti…**; se hai già l'ultima versione compare «Sei aggiornato!».
 - Al primo avvio dopo l'aggiornamento compare «Novità di zero1code», con le novità di tutte le versioni uscite dall'ultima che hai usato.
 
@@ -244,7 +244,7 @@ L'agente vede le finestre delle app che autorizzi e ci lavora con mouse e tastie
 ## Problemi frequenti
 
 - **Non riesco a scrivere**: scegli un'area di lavoro, o accedi se compare «Accedi per scrivere.».
-- **L'area di lavoro non si crea o la cartella non viene accettata**: spesso è l'«Accesso controllato alle cartelle» di Sicurezza di Windows (protegge Documenti, Desktop e Immagini, anche sotto OneDrive). Scegli una cartella fuori da quelle, per esempio `C:Users<nome>progetti`, oppure chiedi all'IT di consentire zero1code in Sicurezza di Windows → Protezione da virus e minacce → Protezione ransomware → «Consenti un'app tramite Accesso controllato alle cartelle».
+- **L'area di lavoro non si crea o la cartella non viene accettata**: spesso è l'«Accesso controllato alle cartelle» di Sicurezza di Windows (protegge Documenti, Desktop e Immagini, anche sotto OneDrive). Scegli una cartella fuori da quelle, per esempio `C:\Users\<nome>\progetti`, oppure chiedi all'IT di consentire zero1code in Sicurezza di Windows → Protezione da virus e minacce → Protezione ransomware → «Consenti un'app tramite Accesso controllato alle cartelle».
 - **Non vedo un modello**: non è abilitato per il tuo account o non è configurato sul gateway; scrivi al supporto.
 - **«Questa sessione è già in uso»**: è aperta in un'altra istanza di zero1code. Chiudi le altre istanze e riprova.
 - **«Raggiunto il limite di token in uscita»**: la risposta è interrotta ma quanto scritto resta; invia «continua» per farla riprendere.

@@ -8,9 +8,15 @@
 
 ## 1.0.0
 
+- Per documenti più elaborati l'assistente può scrivere ed eseguire un piccolo programma in un ambiente isolato, senza Internet e solo su copie dei file; valgono le stesse conferme degli altri file.
+- Puoi consentire la creazione dei file nuovi in Risultati con «Consenti per questa chat», fino alla chiusura dell'app; la scheda del file ha «Anteprima», «Apri» e un menu con le altre azioni.
+- Le citazioni sono numeri, uno per documento, con un riquadro che mostra pagine e brani; il pannello a destra ha le schede «Anteprima» e «Origini».
+- Nelle librerie i file letti in parte sono distinti da quelli non letti, con «Rileggi con AI» per le scansioni.
+- Librerie aziendali date dall'amministratore, che non puoi modificare; quelle non obbligatorie si possono nascondere.
 - Puoi installare l'estensione per Word, Excel e PowerPoint direttamente dall'app, e rimuoverla dalle Impostazioni.
 - Il livello di risposta (o il modello, nei piani che lo prevedono) si sceglie nel riquadro del messaggio.
-- L'assistente usa da solo le guide interne e quelle della tua azienda: non c'è più nulla da scegliere o installare.
+- L'assistente usa da solo le guide interne e quelle della tua azienda: non c'è più nulla da scegliere o installare, e l'app le scarica e le aggiorna da sola.
+- Un documento danneggiato non ferma più la lettura degli altri file della libreria.
 - Nelle librerie puoi aggiungere file singoli e archivi di Outlook (.pst).
 - Nuovo elenco dei documenti di una libreria: filtri, ricerca, «Togli», «Rimetti» e «Sostituisci», senza toccare i tuoi file.
 - «Rileggi con AI» per le scansioni: parte solo se confermi, invia le immagini delle pagine al servizio e consuma credito. I punti [incerto] vanno controllati sull'originale.

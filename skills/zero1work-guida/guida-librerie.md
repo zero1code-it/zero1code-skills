@@ -1,6 +1,6 @@
 ---
 versione: 1.0.0
-aggiornata: 2026-12-26
+aggiornata: 2026-12-27
 ---
 
 # Guida a zero1work: librerie, documenti e posta
@@ -19,6 +19,13 @@ Una libreria è un nome più i documenti da consultare: cartelle, file singoli e
 - Nella pagina di una libreria: **Rinomina** (matita), **Usa in chat**, **Aggiorna ora**, **Elimina libreria**. Eliminare cancella solo la libreria e il suo indice, non i tuoi file.
 - Nella sezione **Cartelle**, **Aggiungi cartella** aggiunge altre cartelle e il cestino toglie una cartella dalla libreria («Togliere … dalla libreria?»). I file non vengono toccati.
 - Puoi aggiungere anche messaggi di posta salvati da Outlook (.msg, .eml): trascinali in una cartella da Outlook classico, oppure scaricali dal nuovo Outlook o da Outlook sul web.
+
+### Librerie aziendali
+
+- L'amministratore può darti librerie già pronte: sono nella sezione **Aziendali**, separate da **Le tue librerie**, con l'etichetta **Configurata dall’amministratore** (obbligatorie, con il lucchetto) o **Aziendale** (le altre).
+- Le usi con **Usa in chat** e puoi aggiornarle con **Aggiorna ora**, ma non puoi rinominarle, eliminarle né cambiarne cartelle e documenti (niente file singoli, fonti di posta, **Togli**, **Sostituisci…** o **Rileggi con AI**). Se indicate come «sola lettura», l'assistente non scrive nelle loro cartelle.
+- Quelle non obbligatorie si possono togliere dall'elenco con **Nascondi**; si ritrovano in fondo alla pagina con «Mostra librerie nascoste (N)» e **Mostra**.
+- Per una cartella di rete aziendale può comparire la richiesta **Consenti** / **Non consentire**: consenti solo se riconosci il nome del server.
 
 ### File singoli
 
@@ -72,6 +79,7 @@ Formati letti: PDF, Word (.docx, .doc), Excel (.xlsx, .xlsm, .xls), PowerPoint (
 - Le macro non si leggono e le firme non si verificano.
 - Il vecchio .ppt va salvato come .pptx.
 - I PDF scansionati si leggono con l'OCR.
+- Un file danneggiato o troppo pesante da leggere non ferma gli altri: viene saltato e compare tra i file non letti o letti in parte.
 
 ### Problemi con le cartelle e cosa fare
 
@@ -88,7 +96,32 @@ Altre situazioni:
 
 - **File disponibili solo online** (per esempio su OneDrive): in Esplora file fai tasto destro › Mantieni sempre su questo dispositivo, poi premi **Riprova**. Il numero compare come «N file disponibili solo online» e si espande per vedere l'elenco.
 - **File non supportati**: una riga discreta li conta; passandoci sopra vedi i formati letti.
-- **File non letti**: in fondo alla pagina c'è la sezione «N file non letti», con il motivo accanto a ogni file (per esempio «Protetto da password: toglila per farlo leggere», «File danneggiato: non riesco ad aprirlo», «Formato non riconosciuto», «File troppo grande», «Non accessibile (permessi)»). Dopo averli sistemati premi **Riprova**.
+- **File letti in parte e non letti**: in fondo alla pagina ci sono due elenchi distinti. «N file letti in parte» sono quelli con pagine scansionate non lette o in attesa dell'OCR: le pagine lette si usano già nelle risposte. «N file non letti» non si usano nelle risposte. Accanto a ogni file c'è il motivo (per esempio «Protetto da password: toglila per farlo leggere», «File danneggiato: non riesco ad aprirlo», «Formato non riconosciuto», «File troppo grande», «Non accessibile (permessi)»). Dopo averli sistemati premi **Riprova**; per le scansioni compare invece **Rileggi con AI**, quando è disponibile.
+
+## PDF, file e tabelle
+
+### Lavorare con i PDF
+
+Con una libreria scelta nella chat puoi chiedere all'assistente, a parole tue, di:
+
+- **unire** più PDF (al massimo 20 per volta, 200 MB in tutto) o **dividere** un PDF in più file (al massimo 5);
+- **estrarre, eliminare, ruotare o riordinare** le pagine;
+- **compilare un modulo** con campi compilabili;
+- aggiungere una **filigrana** di testo, oppure cambiare titolo, autore e parole chiave.
+
+Nasce sempre un PDF nuovo in «Risultati», dopo la tua conferma: l'originale non cambia. I PDF protetti da password non si possono usare, e il limite è di 2.000 pagine. Nel file nuovo non restano i segnalibri; i campi da compilare restano solo quando compili il modulo. Controlla sempre un modulo compilato prima di inviarlo.
+
+### Riordinare file e cartelle
+
+- Puoi chiedere di **copiare, spostare, rinominare, mettere nel Cestino** file o di **creare cartelle**, ma solo dentro le cartelle collegate a una libreria.
+- Una sola scheda, «Eseguire queste operazioni sui file?», elenca tutto quello che succederà: non parte nulla prima di **Consenti**. Al massimo 50 operazioni per volta.
+- Un file esistente non viene mai sostituito: se il nome è già usato, si aggiunge un numero. I file aperti vengono saltati e l'assistente lo dice.
+- Spostare e rinominare non funziona sulle cartelle di rete; copiare sì.
+- Per tornare indietro chiedi «Annulla le operazioni sui file»: vale per l'ultima esecuzione in quella chat e chiede di nuovo conferma. I file messi nel Cestino si ripristinano dal Cestino di Windows.
+
+### Analizzare tabelle
+
+Su un file CSV o un foglio Excel della libreria l'assistente può fare **calcoli esatti**: totali, medie, raggruppamenti, confronti per periodo, primi N. Per esempio: «Totale per cliente e per mese dal file vendite.xlsx». Se lo chiedi, il risultato diventa un nuovo file Excel o CSV.
 
 ## Documenti lunghi e riassunti
 

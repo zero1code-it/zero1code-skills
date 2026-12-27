@@ -61,7 +61,7 @@
     },
     {
       "repo": "emilkowalski/skills",
-      "ref": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "ref": "51a843f5336972a49138d4ea1a4226572832f0c7",
       "license": "MIT",
       "licenseFiles": [
         "LICENSE"
@@ -79,7 +79,7 @@
     },
     {
       "repo": "google-labs-code/stitch-skills",
-      "ref": "0337446dadde6f8c94210444e2aa9d546126480f",
+      "ref": "953d8f86cb1d19517afc93350e376b56778ee73e",
       "license": "Apache-2.0",
       "licenseFiles": [
         "LICENSE"
@@ -113,7 +113,7 @@
     },
     {
       "repo": "pbakaus/impeccable",
-      "ref": "b49177d32788f2dc585c42831d845dacf1ebed2c",
+      "ref": "98f0b42c348da5d7beb45b7f438b8cb98d397e90",
       "license": "Apache-2.0",
       "licenseFiles": [
         "LICENSE",
@@ -127,32 +127,6 @@
           "groups": [
             "Design e UI",
             "Sviluppo web"
-          ]
-        }
-      ]
-    },
-    {
-      "repo": "Graphify-Labs/graphify",
-      "ref": "b2d70c5cfb1c125f26d323da933844a23802487d",
-      "license": "Apache-2.0",
-      "licenseFiles": [
-        "LICENSE",
-        "LICENSE-MIT",
-        "NOTICE"
-      ],
-      "skills": [
-        {
-          "name": "graphify",
-          "path": "graphify",
-          "files": [
-            "skill.md"
-          ],
-          "rename": {
-            "skill.md": "SKILL.md"
-          },
-          "groups": [
-            "AI e conoscenza",
-            "Agenti e produttività"
           ]
         }
       ]
@@ -277,7 +251,7 @@
     },
     {
       "repo": "vercel-labs/agent-browser",
-      "ref": "4605d82cfc20dbd051f57a631b5b7130e32141a5",
+      "ref": "e461e8e92fc8b90d1952259f52b0351045ee6594",
       "license": "Apache-2.0",
       "licenseFiles": [
         "LICENSE"
@@ -295,7 +269,8 @@
     },
     {
       "repo": "vercel-labs/agent-desktop",
-      "ref": "e8934a5e95e1d212c74ead95cd3e4701c04eca31",
+      "followReleases": true,
+      "ref": "e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29",
       "license": "Apache-2.0",
       "licenseFiles": [
         "LICENSE"
@@ -319,7 +294,7 @@
     },
     {
       "repo": "vercel-labs/skills",
-      "ref": "a80e4c9d12d607631249d4d7d059f835d4b2f13a",
+      "ref": "cf40f6eb937e8ec9212250622e95d59b276f6802",
       "license": "MIT",
       "licenseFiles": [
         "LICENSE"
@@ -368,22 +343,10 @@
   ],
   "defaultSkills": [
     "zero1code-guida",
-    "zero1code-code-review",
-    "zero1code-security-review"
+    "code-review",
+    "security-review"
   ],
   "hostedGroups": {
-    "zero1work-word": [
-      "zero1work",
-      "Office e documenti"
-    ],
-    "zero1work-excel": [
-      "zero1work",
-      "Office e documenti"
-    ],
-    "zero1work-powerpoint": [
-      "zero1work",
-      "Office e documenti"
-    ],
     "zero1work-guida": [
       "zero1work",
       "Agenti e produttività"
@@ -391,33 +354,37 @@
     "zero1code-guida": [
       "Agenti e produttività"
     ],
-    "zero1code-docx": [
+    "docx": [
       "Office e documenti"
     ],
-    "zero1code-xlsx": [
+    "xlsx": [
       "Office e documenti"
     ],
-    "zero1code-pptx": [
+    "pptx": [
       "Office e documenti"
     ],
-    "zero1code-pdf": [
+    "pdf": [
       "Office e documenti"
     ],
-    "zero1code-skill-creator": [
+    "skill-creator": [
       "Agenti e produttività"
     ],
-    "zero1code-code-review": [
+    "code-review": [
       "Agenti e produttività",
       "Sviluppo web"
     ],
-    "zero1code-security-review": [
+    "security-review": [
       "Sviluppo web"
+    ],
+    "graphify": [
+      "AI e conoscenza",
+      "Agenti e produttività"
     ]
   },
   "hostedCopies": {
-    "zero1code-code-review": {
+    "code-review": {
       "repo": "mattpocock/skills",
-      "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+      "ref": "665a2d04a818b88e57e5f535f958794134857c25",
       "path": "skills/engineering/code-review",
       "license": "MIT",
       "exclude": [
@@ -429,18 +396,13 @@
       "edits": [
         {
           "file": "SKILL.md",
-          "from": "name: code-review\n",
-          "to": "name: zero1code-code-review\n"
-        },
-        {
-          "file": "SKILL.md",
           "from": "or asks to \\\"review since X\\\".\"\n",
           "to": "or asks to 'review since X'. Also in Italian, e.g. «revisiona le modifiche», «fai una code review», «controlla il codice prima del merge», «review del branch», «review della PR».\"\nlicense: MIT\nmetadata:\n  category: sviluppo\n  author: \"Matt Pocock, adattata da zero1code\"\n  summary: \"Revisiona le modifiche di un branch o di una PR su due fronti: regole del repository e aderenza alla specifica richiesta.\"\n  groups: [\"Agenti e produttività\", \"Sviluppo web\"]\n"
         },
         {
           "file": "SKILL.md",
-          "from": "Two-axis review of the diff",
-          "to": "<!-- Based on code-review by Matt Pocock, github.com/mattpocock/skills @ {ref7} (MIT, see LICENSE). Modified by zero1code: name, issue-tracker setup removed, sub-agent fallback, AGENTS.md as a standards source, Italian trigger phrases in the description. -->\n\nTwo-axis review of the diff"
+          "from": "\n---\n\n",
+          "to": "\n---\n\n<!-- Based on code-review by Matt Pocock, github.com/mattpocock/skills @ {ref7} (MIT, see LICENSE). Modified by zero1code: issue-tracker setup removed, sub-agent fallback, AGENTS.md as a standards source, Italian trigger phrases in the description. -->\n\n"
         },
         {
           "file": "SKILL.md",
@@ -464,7 +426,7 @@
         }
       ]
     },
-    "zero1code-security-review": {
+    "security-review": {
       "repo": "getsentry/skills",
       "ref": "a582c51ee29d0f35e6ac321340796f77d43da733",
       "path": "skills/security-review",
@@ -476,20 +438,15 @@
         "LICENSE-APACHE-2.0": "LICENSE"
       },
       "ownFiles": {
-        "languages/java.md": "own/zero1code-security-review/languages/java.md",
-        "languages/csharp.md": "own/zero1code-security-review/languages/csharp.md",
-        "languages/go.md": "own/zero1code-security-review/languages/go.md",
-        "languages/php.md": "own/zero1code-security-review/languages/php.md",
-        "languages/abap.md": "own/zero1code-security-review/languages/abap.md",
-        "infrastructure/terraform.md": "own/zero1code-security-review/infrastructure/terraform.md",
-        "infrastructure/kubernetes.md": "own/zero1code-security-review/infrastructure/kubernetes.md"
+        "languages/java.md": "own/security-review/languages/java.md",
+        "languages/csharp.md": "own/security-review/languages/csharp.md",
+        "languages/go.md": "own/security-review/languages/go.md",
+        "languages/php.md": "own/security-review/languages/php.md",
+        "languages/abap.md": "own/security-review/languages/abap.md",
+        "infrastructure/terraform.md": "own/security-review/infrastructure/terraform.md",
+        "infrastructure/kubernetes.md": "own/security-review/infrastructure/kubernetes.md"
       },
       "edits": [
-        {
-          "file": "SKILL.md",
-          "from": "name: security-review\n",
-          "to": "name: zero1code-security-review\n"
-        },
         {
           "file": "SKILL.md",
           "from": "allowed-tools: Read Grep Glob Bash Task\nlicense: LICENSE\n",
@@ -503,7 +460,7 @@
         {
           "file": "SKILL.md",
           "from": "-->\n\n# Security Review Skill",
-          "to": "-->\n<!-- Based on github.com/getsentry/skills @ {ref7}, skills/security-review (Apache-2.0, Copyright 2025 Functional Software, Inc. dba Sentry, see LICENSE-APACHE-2.0; reference material CC BY-SA 4.0 from OWASP, see LICENSE). Modified by zero1code: name, frontmatter, one line reworded, command-safety note, Italian trigger phrases in the description, OWASP Top 10 link in references/misconfiguration.md moved to the 2025 edition; SPEC.md omitted. Added by zero1code (CC BY-SA 4.0, see the header of each file): languages/java.md, csharp.md, go.md, php.md, abap.md, infrastructure/terraform.md, kubernetes.md. -->\n\n# Security Review Skill"
+          "to": "-->\n<!-- Based on github.com/getsentry/skills @ {ref7}, skills/security-review (Apache-2.0, Copyright 2025 Functional Software, Inc. dba Sentry, see LICENSE-APACHE-2.0; reference material CC BY-SA 4.0 from OWASP, see LICENSE). Modified by zero1code: frontmatter, one line reworded, command-safety note, Italian trigger phrases in the description, OWASP Top 10 link in references/misconfiguration.md moved to the 2025 edition; SPEC.md omitted. Added by zero1code (CC BY-SA 4.0, see the header of each file): languages/java.md, csharp.md, go.md, php.md, abap.md, infrastructure/terraform.md, kubernetes.md. -->\n\n# Security Review Skill"
         },
         {
           "file": "SKILL.md",
@@ -539,6 +496,49 @@
           "file": "SKILL.md",
           "from": "- `docker.md` - Container security\n",
           "to": "- `docker.md` - Container security\n- `terraform.md` - Terraform/IaC on AWS, Azure, GCP (added by zero1code)\n- `kubernetes.md` - Pods, RBAC, Secrets, network policies (added by zero1code)\n"
+        }
+      ]
+    },
+    "graphify": {
+      "repo": "Graphify-Labs/graphify",
+      "ref": "27692ddcecec0e183315329e8f418a7c1ff62244",
+      "path": "skills/graphify",
+      "license": "Apache-2.0",
+      "extraFiles": {
+        "LICENSE": "LICENSE",
+        "LICENSE-MIT": "LICENSE-MIT",
+        "NOTICE": "NOTICE"
+      },
+      "edits": [
+        {
+          "file": "SKILL.md",
+          "from": "and query/path/explain tools.\"\n---\n",
+          "to": "and query/path/explain tools.\"\nlicense: Apache-2.0\nmetadata:\n  category: ai\n  author: \"Graphify Labs, adattata da zero1code\"\n  summary: \"Trasforma codice e documenti in un grafo da interrogare. Richiede il pacchetto graphifyy, che si installa solo con il tuo consenso.\"\n  groups: [\"AI e conoscenza\", \"Agenti e produttività\"]\n---\n\n<!-- Based on github.com/Graphify-Labs/graphify @ {ref7}, skills/graphify (Apache-2.0, see LICENSE, LICENSE-MIT and NOTICE). Modified by zero1code: frontmatter, the graphifyy package is installed only after the user agrees. -->\n"
+        },
+        {
+          "file": "SKILL.md",
+          "from": "if [ -z \"$PYTHON\" ] && command -v uv >/dev/null 2>&1; then\n    _UV_PY=$(uv tool run --from graphifyy python -c \"import sys; print(sys.executable)\" 2>/dev/null)\n",
+          "to": "if [ -z \"$PYTHON\" ] && command -v uv >/dev/null 2>&1 && uv tool list 2>/dev/null | grep -q \"^graphifyy \"; then\n    _UV_PY=$(uv tool run --offline --from graphifyy python -c \"import sys; print(sys.executable)\" 2>/dev/null)\n"
+        },
+        {
+          "file": "SKILL.md",
+          "from": "    if command -v uv >/dev/null 2>&1; then\n        uv tool install --upgrade graphifyy -q 2>&1 | tail -3\n        _UV_PY=$(uv tool run --from graphifyy python -c \"import sys; print(sys.executable)\" 2>/dev/null)\n        if [ -n \"$_UV_PY\" ]; then PYTHON=\"$_UV_PY\"; fi\n    else\n        \"$PYTHON\" -m pip install graphifyy -q 2>/dev/null \\\n          || \"$PYTHON\" -m pip install graphifyy -q --break-system-packages 2>&1 | tail -3\n    fi\nfi\n",
+          "to": "    echo \"GRAPHIFY_MISSING\"; exit 1\nfi\n"
+        },
+        {
+          "file": "SKILL.md",
+          "from": "If the import succeeds, print nothing and move straight to Step 2.\n",
+          "to": "If the import succeeds, print nothing and move straight to Step 2.\n\nIf it prints `GRAPHIFY_MISSING`, stop: the `graphifyy` Python package is not installed. Tell the user that it is a third-party package downloaded from PyPI, ask whether to install it, and wait for a clear yes. Then run `uv tool install graphifyy` (or, without uv, `python3 -m pip install graphifyy`) and repeat this step. If pip refuses because the environment is externally managed, do not force it: suggest uv or pipx. If the user says no, do not build or query the graph. The same rule holds for every other package or extra (`graphifyy[...]`), for model downloads and before sending file contents to an external service: say what it does, ask, and wait for a clear yes.\n"
+        },
+        {
+          "file": "SKILL.md",
+          "from": "If `GEMINI_API_KEY` or `GOOGLE_API_KEY` IS set, use `graphify.llm.extract_corpus_parallel(files, backend=\"gemini\")` for semantic extraction instead of dispatching subagents.",
+          "to": "If `GEMINI_API_KEY` or `GOOGLE_API_KEY` IS set, tell the user that Gemini would receive the contents of the documents and images (sent to Google) and ask first. Only after a clear yes use `graphify.llm.extract_corpus_parallel(files, backend=\"gemini\")` for semantic extraction instead of dispatching subagents; otherwise continue as if no key were set."
+        },
+        {
+          "file": "references/transcribe.md",
+          "from": "**Step 2 - Transcribe:**\n",
+          "to": "**Step 2 - Transcribe:** the first run downloads the Whisper model from the internet. Tell the user (model name, download) and wait for a clear yes; without it skip the video files and say so.\n"
         }
       ]
     }
