@@ -24,21 +24,21 @@
     "semantic_hash": ""
   },
   "index.json": {
-    "mtime": 1798378382.8888338,
-    "seen": 1798378528.237332,
-    "ast_hash": "8cf67f96850ab2cf80cfe7f6fc34ebe8",
+    "mtime": 1798378573.6206522,
+    "seen": 1798379224.5772347,
+    "ast_hash": "f11517fb029584eb28fa25cf53cddf67",
     "semantic_hash": ""
   },
   "scripts/build-index.mjs": {
-    "mtime": 1798370171.681492,
-    "seen": 1798378528.2373335,
-    "ast_hash": "59daf2c28a8964ebfbb1b9143432ba70",
+    "mtime": 1798378560.5925722,
+    "seen": 1798379224.577237,
+    "ast_hash": "4ec0fb6308aed4bb40d60c2c891cc445",
     "semantic_hash": ""
   },
   "scripts/build-index.test.mjs": {
-    "mtime": 1798370171.681492,
-    "seen": 1798378528.2373347,
-    "ast_hash": "4aef5abe558d3cfe1fe039cd7b440818",
+    "mtime": 1798378567.1446388,
+    "seen": 1798379224.5772386,
+    "ast_hash": "f286a9422e368d4ead9a98785210358b",
     "semantic_hash": ""
   },
   "scripts/check-upstream.mjs": {
@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "tests/test_pptx.py": {
-    "mtime": 1798369087.6976807,
-    "seen": 1798378528.2373805,
-    "ast_hash": "ee4800641523ed78f39ab1b6be918187",
+    "mtime": 1798378555.1391068,
+    "seen": 1798379224.5772839,
+    "ast_hash": "5988a264696bd4dd917c671ebb797854",
     "semantic_hash": ""
   },
   "tests/test_skill_creator.py": {
@@ -192,39 +192,39 @@
     "semantic_hash": ""
   },
   "skills/docx/scripts/comments.py": {
-    "mtime": 1798335366.9367268,
-    "seen": 1798378528.2373474,
-    "ast_hash": "545df7b1f90fe90957e28660b9989e9e",
+    "mtime": 1798378554.3857782,
+    "seen": 1798379224.57725,
+    "ast_hash": "1c6aa5afa1750a078570aed3629fee7c",
     "semantic_hash": ""
   },
   "skills/docx/scripts/describe.py": {
-    "mtime": 1798367795.5032482,
-    "seen": 1798378528.2373488,
-    "ast_hash": "8af11fb580d011e56e36388ba5e4b9a1",
+    "mtime": 1798378554.4352796,
+    "seen": 1798379224.5772514,
+    "ast_hash": "6bd368ff9d6d07c22fd4bef8307b93f2",
     "semantic_hash": ""
   },
   "skills/docx/scripts/helpers.py": {
-    "mtime": 1798373948.3293138,
-    "seen": 1798378528.2373505,
-    "ast_hash": "7463bedcc54485dfd871be1ddc451d85",
+    "mtime": 1798378554.4877348,
+    "seen": 1798379224.5772526,
+    "ast_hash": "ba32ace42cc9b934d0cd397aa0af5a6b",
     "semantic_hash": ""
   },
   "skills/docx/scripts/render.py": {
-    "mtime": 1798373948.3293138,
-    "seen": 1798378528.2373514,
-    "ast_hash": "119a6e3a9b17534d4c9c1ef98d74e993",
+    "mtime": 1798378554.5362244,
+    "seen": 1798379224.5772536,
+    "ast_hash": "860d47164f5cd6293f0adc8f491b0578",
     "semantic_hash": ""
   },
   "skills/docx/scripts/revisions.py": {
-    "mtime": 1798370126.7127757,
-    "seen": 1798378528.2373524,
-    "ast_hash": "87771b6f7097502e4ca992eede12d262",
+    "mtime": 1798378554.5864718,
+    "seen": 1798379224.5772548,
+    "ast_hash": "06736d2a6569c98ff624da96b6d5e4c6",
     "semantic_hash": ""
   },
   "skills/docx/scripts/track.py": {
-    "mtime": 1798370126.7137735,
-    "seen": 1798378528.2373538,
-    "ast_hash": "f410a89942f7954d2c2b0b6272c2a36b",
+    "mtime": 1798378554.6415668,
+    "seen": 1798379224.577256,
+    "ast_hash": "87c87ad9d0703be70a7a2e2764e90046",
     "semantic_hash": ""
   },
   "skills/pdf/scripts/describe.py": {
@@ -252,39 +252,39 @@
     "semantic_hash": ""
   },
   "skills/pptx/scripts/describe.py": {
-    "mtime": 1798369087.655774,
-    "seen": 1798378528.237359,
-    "ast_hash": "78c2ebcba13239829c1209f2a26ed143",
+    "mtime": 1798378554.7925725,
+    "seen": 1798379224.577262,
+    "ast_hash": "da612f2b88b5c001e191d5390ea37d54",
     "semantic_hash": ""
   },
   "skills/pptx/scripts/helpers.py": {
-    "mtime": 1798369087.671858,
-    "seen": 1798378528.237361,
-    "ast_hash": "71056c0858e218e48e48c415abcb3ba9",
+    "mtime": 1798378554.8515668,
+    "seen": 1798379224.577263,
+    "ast_hash": "2db3b21fb37c11b3070afd8d923f0b4b",
     "semantic_hash": ""
   },
   "skills/pptx/scripts/pptx_slides.py": {
-    "mtime": 1798367730.3206158,
-    "seen": 1798378528.2373621,
-    "ast_hash": "b0005e9e0dd196e3a91e898eb035e0f9",
+    "mtime": 1798378554.923329,
+    "seen": 1798379224.5772643,
+    "ast_hash": "9832a09aea2e8c09034b2fb9e305f4b3",
     "semantic_hash": ""
   },
   "skills/pptx/scripts/pptx_theme.py": {
-    "mtime": 1798333024.168699,
-    "seen": 1798378528.237363,
-    "ast_hash": "8acced8a25811b6097341bf640dce74d",
+    "mtime": 1798378554.9780056,
+    "seen": 1798379224.5772657,
+    "ast_hash": "427ff190fd287b8f6e504e3436aefe7c",
     "semantic_hash": ""
   },
   "skills/pptx/scripts/render.py": {
-    "mtime": 1798369087.685313,
-    "seen": 1798378528.2373643,
-    "ast_hash": "5fe35244322abb943706abd27d8451e8",
+    "mtime": 1798378555.0286546,
+    "seen": 1798379224.577267,
+    "ast_hash": "4eb190d07253e620f203c649bfea540f",
     "semantic_hash": ""
   },
   "skills/pptx/scripts/replace_text.py": {
-    "mtime": 1798368241.622395,
-    "seen": 1798378528.2373655,
-    "ast_hash": "201021fa22248add5e538eeb7e90dc18",
+    "mtime": 1798378555.079323,
+    "seen": 1798379224.5772681,
+    "ast_hash": "0c28d20149d0d3a8747be9f8dcd03d91",
     "semantic_hash": ""
   },
   "skills/skill-creator/scripts/skill_tool.py": {
@@ -396,21 +396,21 @@
     "semantic_hash": ""
   },
   "skills/docx/SKILL.md": {
-    "mtime": 1798372485.3299975,
-    "seen": 1798378528.237401,
-    "ast_hash": "4ce4aa46ee2815d6ce49b34ec1cf9c28",
+    "mtime": 1798378554.231555,
+    "seen": 1798379224.5773046,
+    "ast_hash": "d3a928f4463c68494f633318a7a9cd37",
     "semantic_hash": ""
   },
   "skills/docx/references/design.md": {
-    "mtime": 1798333132.7814622,
-    "seen": 1798378528.2374024,
-    "ast_hash": "cb88adcecffa4026b6dace6332858dde",
+    "mtime": 1798378554.282962,
+    "seen": 1798379224.5773056,
+    "ast_hash": "ea214932d2eda4dcead963149484ca68",
     "semantic_hash": ""
   },
   "skills/docx/references/editing.md": {
-    "mtime": 1798333132.7814622,
-    "seen": 1798378528.2374034,
-    "ast_hash": "8d660c9ed01746f433eaceaaa9655159",
+    "mtime": 1798378554.3322585,
+    "seen": 1798379224.577307,
+    "ast_hash": "386a9effae2b1e5248953cabdb79712f",
     "semantic_hash": ""
   },
   "skills/docx/zero1work/guida.md": {
@@ -528,15 +528,15 @@
     "semantic_hash": ""
   },
   "skills/pptx/references/design.md": {
-    "mtime": 1798333272.1303763,
-    "seen": 1798378528.2374249,
-    "ast_hash": "663f29a5237a2893748a060f83c2059c",
+    "mtime": 1798378554.6939328,
+    "seen": 1798379224.5773318,
+    "ast_hash": "13ba1f19bd25164aba61c564d6af7c81",
     "semantic_hash": ""
   },
   "skills/pptx/references/recipes.md": {
-    "mtime": 1798369160.2495458,
-    "seen": 1798378528.2374258,
-    "ast_hash": "c979c65f246404bf04a05c093b90994f",
+    "mtime": 1798378554.745091,
+    "seen": 1798379224.5773327,
+    "ast_hash": "dc18dfc119b284c491f70cd622c6174a",
     "semantic_hash": ""
   },
   "skills/pptx/zero1work/guida.md": {

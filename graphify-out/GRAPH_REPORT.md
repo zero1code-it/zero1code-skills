@@ -1,7 +1,7 @@
 # Graph Report - zero1code-skills  (2026-12-27)
 
 ## Corpus Check
-- 127 files · ~253,021 words
+- 127 files · ~253,085 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 15 file(s) not represented in the graph (top: (none) 13, .sig 1, .0 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3034383b`
+- Built from commit: `57fdcdd6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -201,14 +201,14 @@
 ## Surprising Connections (you probably didn't know these)
 - `Aggiungere un riferimento a una skill di terzi` --references--> `hasScripts()`  [INFERRED]
   README.md → scripts/build-index.mjs
+- `2. Build a new workbook` --references--> `add_chart()`  [INFERRED]
+  skills/xlsx/SKILL.md → skills/xlsx/scripts/helpers.py
 - `4. Comments and tracked changes (outputs are new files)` --references--> `replace_text()`  [INFERRED]
   skills/docx/SKILL.md → skills/docx/scripts/helpers.py
-- `Charts` --references--> `bar_chart()`  [INFERRED]
-  skills/docx/references/design.md → skills/docx/scripts/helpers.py
-- `9. Strumenti` --references--> `add_comment()`  [INFERRED]
-  skills/docx/zero1work/guida.md → skills/xlsx/scripts/comment.py
 - `Duplicate, reorder, remove` --references--> `add_slide()`  [INFERRED]
   skills/pptx/references/recipes.md → skills/pptx/scripts/helpers.py
+- `Charts` --references--> `bar_chart()`  [INFERRED]
+  skills/docx/references/design.md → skills/docx/scripts/helpers.py
 
 ## Import Cycles
 - None detected.
@@ -789,16 +789,16 @@ Nodes (3): Designed PDFs with make_pdf.py, Front matter, Types (`--type`, or `ty
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `PdfTests` connect `PdfTests` to `run`, `sys`, `skipIf`, `.raw_form`, `.tool`, `.fill_both_ways`, `.test_no_library_starts_a_program_planted_in_the_current_folder`?**
-  _High betweenness centrality (0.028) - this node is a cross-community bridge._
+- **Why does `PptxScripts` connect `PptxScripts` to `pptx/scripts/helpers.py`?**
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
 - **Should `pptx/scripts/helpers.py` be split into smaller, more focused modules?**
   _Cohesion score 0.06462585034013606 - nodes in this community are weakly interconnected._
-- **Why does `XlsxScripts` connect `XlsxScripts` to `run`, `sys`, `.rewrite`, `skipUnless`, `.state`?**
-  _High betweenness centrality (0.021) - this node is a cross-community bridge._
+- **Why does `run()` connect `run` to `PdfTests`, `sys`, `skipIf`, `.raw_form`, `.tool`, `.fill_both_ways`?**
+  _High betweenness centrality (0.022) - this node is a cross-community bridge._
 - **Should `make_form.py` be split into smaller, more focused modules?**
   _Cohesion score 0.14166666666666666 - nodes in this community are weakly interconnected._
-- **Why does `run()` connect `run` to `PdfTests`, `sys`, `skipIf`, `.raw_form`, `.tool`, `.fill_both_ways`?**
-  _High betweenness centrality (0.017) - this node is a cross-community bridge._
+- **Why does `PdfTests` connect `PdfTests` to `run`, `sys`, `skipIf`, `.raw_form`, `.tool`, `.fill_both_ways`, `.test_no_library_starts_a_program_planted_in_the_current_folder`?**
+  _High betweenness centrality (0.015) - this node is a cross-community bridge._
 - **Should `revisions.py` be split into smaller, more focused modules?**
   _Cohesion score 0.058385093167701865 - nodes in this community are weakly interconnected._
 - **Should `pptx_slides.py` be split into smaller, more focused modules?**
