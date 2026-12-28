@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "index.json": {
-    "mtime": 1798420798.306087,
-    "seen": 1798421444.0439384,
-    "ast_hash": "aedf01db58ebe5af7ca06b0eb2a4e037",
+    "mtime": 1798422352.2503898,
+    "seen": 1798462739.9536853,
+    "ast_hash": "921512e015121f85587466946b1ab30b",
     "semantic_hash": ""
   },
   "scripts/build-index.mjs": {
@@ -132,9 +132,9 @@
     "semantic_hash": ""
   },
   "skills/zero1code-guida/SKILL.md": {
-    "mtime": 1798398209.1469872,
-    "seen": 1798398249.8816822,
-    "ast_hash": "b85352ed790ccb99153e40f79dd4c7b2",
+    "mtime": 1798422333.1077309,
+    "seen": 1798462739.953965,
+    "ast_hash": "6d0805cc3f2ddacdac88115adf553316",
     "semantic_hash": ""
   },
   "skills/zero1code-guida/guida.md": {
@@ -144,9 +144,9 @@
     "semantic_hash": ""
   },
   "skills/zero1code-guida/novita.md": {
-    "mtime": 1798398209.0036612,
-    "seen": 1798398249.8816864,
-    "ast_hash": "e1891a05672762980bf85e28473adad1",
+    "mtime": 1798422319.0937147,
+    "seen": 1798462739.9539697,
+    "ast_hash": "ee793a759f8749af04c5b7a291324652",
     "semantic_hash": ""
   },
   "scripts/sign-index.mjs": {
