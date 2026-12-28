@@ -1,5 +1,5 @@
 ---
-versione: 1.0.2
+versione: 1.1.0
 aggiornata: 2026-12-27
 ---
 

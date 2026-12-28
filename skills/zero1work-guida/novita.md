@@ -6,6 +6,17 @@
 
 # Novità di zero1work
 
+## 1.1.0
+
+- «Accedi con l'app» nel pannello di Word, Excel e PowerPoint ora funziona, e il codice da confrontare si vede subito anche su schermi piccoli.
+- L'installazione mostra quanti MB sono stati installati e non sembra più ferma a metà.
+- Quando disinstalli l'app puoi scegliere se cancellare anche chat, librerie, impostazioni e accesso; documenti e file creati restano sempre.
+- Se più persone usano lo stesso PC, ognuna vede solo le proprie chat, memorie e librerie. Ad alcuni l'app può chiedere di rifare l'accesso una volta, senza perdere dati.
+- Email inoltrate e in HTML, file .doc e file di testo con accenti si leggono per intero. Al primo avvio email, .doc, .rtf, .txt e .md già presenti nelle librerie si rileggono una volta.
+- Excel: somme e ricerche lavorano su tutto il foglio e gli importi come «1.500» sono letti correttamente; se una modifica farebbe perdere contenuti, l'app crea una nuova versione e ti avvisa.
+- Word con le revisioni attive: anche le righe aggiunte o tolte nelle tabelle sono segnate.
+- Nel pannello ogni eliminazione chiede conferma, e se nel frattempo cambi foglio o selezione la modifica si ferma.
+
 ## 1.0.2
 
 - Puoi togliere una cartella o una libreria anche mentre l'app la sta aggiornando in silenzio: prima poteva comparire «Indicizzazione in corso: riprova tra poco.».

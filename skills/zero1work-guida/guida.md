@@ -1,5 +1,5 @@
 ---
-versione: 1.0.2
+versione: 1.1.0
 aggiornata: 2026-12-27
 ---
 
@@ -218,7 +218,8 @@ Le Impostazioni si aprono dal pulsante **Impostazioni** nella barra laterale, so
 - Se una risposta o un'indicizzazione sono in corso, **Riavvia e aggiorna** chiede conferma («Riavviare adesso?»): riavviando si interrompono.
 - Impostazioni › Informazioni mostra la versione e «Ultimo controllo aggiornamenti riuscito». **Controlla aggiornamenti** avvia un controllo subito, con l'esito: «Controllo in corso…», «Scaricamento… N%», «Sei aggiornato.», «Pronto: si installa alla chiusura.»
 - Se il controllo non riesce: «Non sono riuscito a controllare gli aggiornamenti: verifica la connessione e riprova.» Se l'installazione non parte: «Non sono riuscito ad avviare l’aggiornamento. Riprova più tardi.»
-- Alcune versioni non hanno gli aggiornamenti automatici: «Aggiornamenti automatici non attivi in questa versione.»
+- Senza aggiornamenti automatici: «Aggiornamenti automatici non attivi in questa versione.»
+- Disinstallare (App installate di Windows): chiede se cancellare anche i dati; documenti e file restano.
 
 ## Scorciatoie da tastiera
 

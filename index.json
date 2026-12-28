@@ -3296,29 +3296,29 @@
       "defaultFor": [
         "zero1work"
       ],
-      "version": "1.0.2",
+      "version": "1.1.0",
       "useFor": [],
       "label": "guida di zero1work",
       "files": [
         {
           "path": "SKILL.md",
           "size": 1737,
-          "sha256": "dc2bbd04a52763b78bd1a1e4cfa0b3ff5378050bcfe4aad0020e6e1d5e1a37cf"
+          "sha256": "a0c8c410ad1fcf3439befe8d0f2417252d50e9938e5b8b58096c7a4822287455"
         },
         {
           "path": "guida-librerie.md",
           "size": 15505,
-          "sha256": "c7f6b2c178df8ee94e3a3fbfaf3d17f6da727a7652f5854b0deb1516d9cb6f58"
+          "sha256": "164dadaf21e84d8ee9eeb45e593efd1068bdf44b240e4358925c0fee3cdd6eeb"
         },
         {
           "path": "guida.md",
-          "size": 30462,
-          "sha256": "c421cc9949ab7e497c23ff3e118745d78d30a182b32e14d003acf4f22cad8f31"
+          "size": 30544,
+          "sha256": "087408ec2e21094462cb7fe11dc76cdba5c64fb5203f370a9a126b576b33d84a"
         },
         {
           "path": "novita.md",
-          "size": 4892,
-          "sha256": "470264a9ee45e55a92e254ff0c06df38e744896f846ab3a30dfb97287d75e3ea"
+          "size": 6045,
+          "sha256": "dae74a88355dbc6e8c8d4527f6da809e485dadd9f37049a6b2757fbcda149804"
         }
       ]
     }
