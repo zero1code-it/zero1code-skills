@@ -8,8 +8,7 @@ Prima di aggiungere, modificare o togliere una skill di zero1work (`zero1work-*`
 
 ## Skill
 
-Valgono le regole globali di Marco (`~/.claude/CLAUDE.md`); qui solo ciò che è specifico del progetto.
-UI → `ui-ux-pro-max`; codice → `ponytail lite`.
+Valgono le regole globali di Marco (`~/.claude/CLAUDE.md`), anche per scegliere skill e subagenti; qui solo ciò che è specifico del progetto.
 
 ## Git
 
