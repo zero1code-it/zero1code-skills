@@ -1,6 +1,10 @@
 {
   "JuliusBrussee/caveman": [
     {
+      "sha": "95227c7c981aa64e97c2398cb3d704e2612fe4b7",
+      "seen": "2026-12-28T16:33:45.568Z"
+    },
+    {
       "sha": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
       "seen": "2026-12-08T21:36:41.611Z"
     },
@@ -18,6 +22,10 @@
     }
   ],
   "anthropics/skills": [
+    {
+      "sha": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "seen": "2026-12-28T16:33:45.568Z"
+    },
     {
       "sha": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "seen": "2026-12-08T21:36:41.611Z"
@@ -43,6 +51,10 @@
   ],
   "emilkowalski/skills": [
     {
+      "sha": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+      "seen": "2026-12-28T16:33:45.568Z"
+    },
+    {
       "sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
       "seen": "2026-12-21T14:32:11.202Z"
     },
@@ -64,6 +76,10 @@
     }
   ],
   "google-labs-code/stitch-skills": [
+    {
+      "sha": "5f0a59a4b58fd4e1eac60b95447bfb8005412902",
+      "seen": "2026-12-28T16:33:45.568Z"
+    },
     {
       "sha": "10b1e077b1f59054af29a3bce87988741f4784e3",
       "seen": "2026-12-21T14:32:11.202Z"
@@ -87,6 +103,10 @@
   ],
   "mattpocock/skills": [
     {
+      "sha": "558baad362af1352fb24c7998d758ba15ed8d581",
+      "seen": "2026-12-28T16:33:45.568Z"
+    },
+    {
       "sha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
       "seen": "2026-12-21T14:32:11.202Z"
     },
@@ -109,6 +129,10 @@
   ],
   "pbakaus/impeccable": [
     {
+      "sha": "4216d6b1d942f86182a098b63badabaff4019138",
+      "seen": "2026-12-28T16:33:45.568Z"
+    },
+    {
       "sha": "cd6468b3fa292d0c1625ebf275e0221d14858b77",
       "seen": "2026-12-21T14:32:11.202Z"
     },
@@ -129,32 +153,6 @@
       "seen": "2026-11-22T01:19:50.450Z"
     }
   ],
-  "Graphify-Labs/graphify": [
-    {
-      "sha": "2229fd5871a460d383406b889fe3ba1f7108a418",
-      "seen": "2026-12-21T14:32:11.202Z"
-    },
-    {
-      "sha": "27692ddcecec0e183315329e8f418a7c1ff62244",
-      "seen": "2026-12-15T00:54:05.593Z"
-    },
-    {
-      "sha": "b2d70c5cfb1c125f26d323da933844a23802487d",
-      "seen": "2026-12-08T21:36:41.611Z"
-    },
-    {
-      "sha": "d249de367088771edfe9acbc9613583899cafc89",
-      "seen": "2026-11-30T18:39:58.886Z"
-    },
-    {
-      "sha": "5ce8fceff41d1b636f872b6206b917ec2af7ac54",
-      "seen": "2026-11-23T17:37:36.777Z"
-    },
-    {
-      "sha": "3671f31124fdb1de4ec4e485b1bcd7059726a5f3",
-      "seen": "2026-11-22T01:19:50.450Z"
-    }
-  ],
   "secondsky/sap-skills": [
     {
       "sha": "652a861d3ed422b71f01c8805f9ec03b14017cd8",
@@ -162,6 +160,10 @@
     }
   ],
   "vercel-labs/agent-browser": [
+    {
+      "sha": "e461e8e92fc8b90d1952259f52b0351045ee6594",
+      "seen": "2026-12-28T16:33:45.568Z"
+    },
     {
       "sha": "04a1760c08d130cb8d2da1073d1f9cb5a7b6503d",
       "seen": "2026-12-21T14:32:11.202Z"
@@ -187,7 +189,17 @@
       "seen": "2026-11-22T01:19:50.450Z"
     }
   ],
+  "vercel-labs/agent-desktop#releases": [
+    {
+      "sha": "e00ed7ab4b53e5dbbe2a01600783b33ca97fbd29",
+      "seen": "2026-12-28T16:33:45.568Z"
+    }
+  ],
   "vercel-labs/skills": [
+    {
+      "sha": "cf40f6eb937e8ec9212250622e95d59b276f6802",
+      "seen": "2026-12-28T16:33:45.568Z"
+    },
     {
       "sha": "fbf1a44bbc4ba991ba6efdba08580f82dbbb8c75",
       "seen": "2026-12-21T14:32:11.202Z"
@@ -211,6 +223,10 @@
   ],
   "github/awesome-copilot": [
     {
+      "sha": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+      "seen": "2026-12-28T16:33:45.568Z"
+    },
+    {
       "sha": "ff621dadd3b03a0494ee6cc1ed6a51972288839f",
       "seen": "2026-12-21T14:32:11.202Z"
     },
@@ -221,11 +237,45 @@
   ],
   "getsentry/skills": [
     {
+      "sha": "6bc9c0e69772c3511c424a063e78f396566927dd",
+      "seen": "2026-12-28T16:33:45.568Z"
+    },
+    {
       "sha": "c6bfe453920f579a497019f3b03e8adbf182c32d",
       "seen": "2026-12-15T00:54:05.593Z"
     },
     {
       "sha": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "seen": "2026-11-22T01:19:50.450Z"
+    }
+  ],
+  "Graphify-Labs/graphify": [
+    {
+      "sha": "1ecd1cd3829bd02332ef0f11e3ea66ded9602560",
+      "seen": "2026-12-28T16:33:45.568Z"
+    },
+    {
+      "sha": "2229fd5871a460d383406b889fe3ba1f7108a418",
+      "seen": "2026-12-21T14:32:11.202Z"
+    },
+    {
+      "sha": "27692ddcecec0e183315329e8f418a7c1ff62244",
+      "seen": "2026-12-15T00:54:05.593Z"
+    },
+    {
+      "sha": "b2d70c5cfb1c125f26d323da933844a23802487d",
+      "seen": "2026-12-08T21:36:41.611Z"
+    },
+    {
+      "sha": "d249de367088771edfe9acbc9613583899cafc89",
+      "seen": "2026-11-30T18:39:58.886Z"
+    },
+    {
+      "sha": "5ce8fceff41d1b636f872b6206b917ec2af7ac54",
+      "seen": "2026-11-23T17:37:36.777Z"
+    },
+    {
+      "sha": "3671f31124fdb1de4ec4e485b1bcd7059726a5f3",
       "seen": "2026-11-22T01:19:50.450Z"
     }
   ]

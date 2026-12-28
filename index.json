@@ -169,7 +169,7 @@
       "author": "google-labs-code",
       "source": "github.com/google-labs-code/stitch-skills",
       "repo": "google-labs-code/stitch-skills",
-      "ref": "953d8f86cb1d19517afc93350e376b56778ee73e",
+      "ref": "10b1e077b1f59054af29a3bce87988741f4784e3",
       "path": "plugins/stitch-utilities/skills/design-md",
       "groups": [
         "Design e UI"
@@ -180,25 +180,25 @@
           "path": "LICENSE",
           "size": 11273,
           "sha256": "b4133a55232c0996713349891dc55469d46a16ec027c033c9e4108b2149abb42",
-          "url": "https://raw.githubusercontent.com/google-labs-code/stitch-skills/953d8f86cb1d19517afc93350e376b56778ee73e/LICENSE"
+          "url": "https://raw.githubusercontent.com/google-labs-code/stitch-skills/10b1e077b1f59054af29a3bce87988741f4784e3/LICENSE"
         },
         {
           "path": "README.md",
           "size": 1273,
           "sha256": "d8f3d639cf202f82e4f916600be16d3bf22d6ffc55c228d15cb93662612dc4e9",
-          "url": "https://raw.githubusercontent.com/google-labs-code/stitch-skills/953d8f86cb1d19517afc93350e376b56778ee73e/plugins/stitch-utilities/skills/design-md/README.md"
+          "url": "https://raw.githubusercontent.com/google-labs-code/stitch-skills/10b1e077b1f59054af29a3bce87988741f4784e3/plugins/stitch-utilities/skills/design-md/README.md"
         },
         {
           "path": "SKILL.md",
-          "size": 8081,
-          "sha256": "b51268dbc5e301bd13075dd8caae68c7a99f0a4c98ed6c62c78bdca994751430",
-          "url": "https://raw.githubusercontent.com/google-labs-code/stitch-skills/953d8f86cb1d19517afc93350e376b56778ee73e/plugins/stitch-utilities/skills/design-md/SKILL.md"
+          "size": 8419,
+          "sha256": "e152f827e350308f8fe3288229b4bdb059c1fb3079aca20b3d92e0d94c589a62",
+          "url": "https://raw.githubusercontent.com/google-labs-code/stitch-skills/10b1e077b1f59054af29a3bce87988741f4784e3/plugins/stitch-utilities/skills/design-md/SKILL.md"
         },
         {
           "path": "examples/DESIGN.md",
           "size": 10844,
           "sha256": "e856ef5f910f564f3b25a20720e9c74a0691e407e5d0bd8e0abf97b2b7225a24",
-          "url": "https://raw.githubusercontent.com/google-labs-code/stitch-skills/953d8f86cb1d19517afc93350e376b56778ee73e/plugins/stitch-utilities/skills/design-md/examples/DESIGN.md"
+          "url": "https://raw.githubusercontent.com/google-labs-code/stitch-skills/10b1e077b1f59054af29a3bce87988741f4784e3/plugins/stitch-utilities/skills/design-md/examples/DESIGN.md"
         }
       ]
     },
