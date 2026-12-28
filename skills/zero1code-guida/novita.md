@@ -6,6 +6,11 @@
 
 # Novità di zero1code
 
+## 1.8.1
+
+- **Skill più sicure**: gli aggiornamenti non toccano più le skill che hai creato o modificato tu.
+- **Fix e interventi di performance**.
+
 ## 1.8.0
 
 - **Uso del computer (sperimentale)**: l'agente può lavorare al posto tuo nelle app di Windows, usando mouse e tastiera. Si attiva da Plugin → «Uso del computer»; ogni app la autorizzi tu.

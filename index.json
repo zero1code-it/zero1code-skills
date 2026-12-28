@@ -3262,12 +3262,12 @@
       ],
       "hasScripts": false,
       "default": true,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "files": [
         {
           "path": "SKILL.md",
           "size": 1415,
-          "sha256": "2cdbb17fef364c52ababa7297c2f795a8603a901d1ead26f14019098f5954a6a"
+          "sha256": "e8514a059c08913923174fd39c7921e5e8847d1b23775fe72e8f46be839f7c7b"
         },
         {
           "path": "guida.md",
@@ -3276,8 +3276,8 @@
         },
         {
           "path": "novita.md",
-          "size": 6168,
-          "sha256": "862acfb9a3ecd9f3662a76fd96f0d41959acbdd044775855c39109e9a8d217d3"
+          "size": 6319,
+          "sha256": "7bc446be5c4cca481699e2f9308366545bfa13a8baae50ec8a050beb5388ad7f"
         }
       ]
     },
