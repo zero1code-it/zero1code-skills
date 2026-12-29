@@ -1,17 +1,17 @@
 # Graph Report - zero1code-skills  (2026-12-29)
 
 ## Corpus Check
-- 127 files · ~253,497 words
+- 127 files · ~253,572 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 15 file(s) not represented in the graph (top: (none) 13, .sig 1, .0 1)
 
 ## Summary
-- 3548 nodes · 6034 edges · 174 communities (140 shown, 34 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 119 edges (avg confidence: 0.86)
+- 3548 nodes · 6038 edges · 176 communities (142 shown, 34 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 120 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9d9503c6`
+- Built from commit: `94967534`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -100,7 +100,7 @@
 - Cross-Site Request Forgery (CSRF) Prevention Reference
 - pptx_theme.py
 - element
-- pkg.py
+- comment.py
 - Injection Prevention Reference
 - sign-index.mjs
 - add_field
@@ -116,7 +116,7 @@
 - .state
 - missing_glyphs
 - add_chart
-- style
+- track.py
 - inline
 - main
 - Block
@@ -128,7 +128,7 @@
 - 2. New document
 - render
 - PDF files with pypdf, pdfplumber and reportlab (beta)
-- Presentazioni PowerPoint
+- Documenti Word
 - content_size
 - readers
 - fingerprint
@@ -136,19 +136,21 @@
 - Refused
 - upstream.yml
 - Documenti PDF
+- PowerPoint decks with python-pptx
 - refs.py
 - explained
 - Excel workbooks with openpyxl (and pandas for analysis) (beta)
 - Formule robuste
 - add_field
 - graphify reference: extra exports and benchmark
-- refs.py
+- _line_copy
 - Creating a skill
 - check
 - plan
 - Process
-- Document types
+- 2. New document
 - Scrittura professionale in italiano
+- new_document
 - PageCount
 - Revisione e controllo finale
 - layout
@@ -178,7 +180,7 @@
 - from_reader
 - _alt_texts
 - title_block
-- update_chart
+- add_footer
 - graphify reference: GitHub clone and cross-repo merge
 - graphify reference: transcribe video and audio
 - extraction-spec.md
@@ -198,34 +200,34 @@
 ## Surprising Connections (you probably didn't know these)
 - `Aggiungere un riferimento a una skill di terzi` --references--> `hasScripts()`  [INFERRED]
   README.md → scripts/build-index.mjs
-- `2. Build a new workbook` --references--> `add_chart()`  [INFERRED]
-  skills/xlsx/SKILL.md → skills/xlsx/scripts/helpers.py
 - `4. Comments and tracked changes (outputs are new files)` --references--> `replace_text()`  [INFERRED]
   skills/docx/SKILL.md → skills/docx/scripts/helpers.py
 - `Duplicate, reorder, remove` --references--> `add_slide()`  [INFERRED]
   skills/pptx/references/recipes.md → skills/pptx/scripts/helpers.py
-- `Charts` --references--> `bar_chart()`  [INFERRED]
-  skills/docx/references/design.md → skills/docx/scripts/helpers.py
+- `2. Build` --references--> `add_slide()`  [INFERRED]
+  skills/pptx/SKILL.md → skills/pptx/scripts/helpers.py
+- `9. Strumenti` --references--> `add_comment()`  [INFERRED]
+  skills/docx/zero1work/guida.md → skills/xlsx/scripts/comment.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (174 total, 34 thin omitted)
+## Communities (176 total, 34 thin omitted)
 
 ### Community 0 - "pptx/scripts/helpers.py"
 Cohesion: 0.06
 Nodes (19): add_bullets(), add_picture_fit(), add_table(), add_textbox(), _as_presentation(), _border(), _chart_props(), _column() (+11 more)
 
 ### Community 1 - "make_form.py"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (4): build(), check_keys(), contrast(), Theme
 
 ### Community 2 - "revisions.py"
-Cohesion: 0.06
-Nodes (44): _clean_fields(), context(), keep(), reject(), revised(), walk(), _clean_part(), _code_runs() (+36 more)
+Cohesion: 0.10
+Nodes (26): _blocks(), _comments(), _drop(), _is_revision(), _join(), _key(), _links(), load() (+18 more)
 
 ### Community 3 - "pptx_slides.py"
-Cohesion: 0.12
+Cohesion: 0.13
 Nodes (28): _whole(), agenda(), _area(), _box(), chart_slide(), closing(), _common(), comparison() (+20 more)
 
 ### Community 4 - "C# / .NET Security Patterns"
@@ -237,8 +239,8 @@ Cohesion: 0.04
 Nodes (48): Antiforgery (CSRF), ASP.NET Core: Razor, MVC and Pages, Blazor, C# / .NET Security Patterns, Command Execution, Common Mistakes, CORS, Cryptography and Randomness (+40 more)
 
 ### Community 6 - "docx/scripts/helpers.py"
-Cohesion: 0.07
-Nodes (15): a4(), add_hyperlink(), bar_chart(), _chart_font(), landscape(), new_document(), open_template(), page_break() (+7 more)
+Cohesion: 0.09
+Nodes (17): add_hyperlink(), _add_num(), apply_theme(), _find_style(), _font(), landscape(), _new_num(), numbered() (+9 more)
 
 ### Community 7 - "Java Security Patterns"
 Cohesion: 0.04
@@ -270,19 +272,19 @@ Nodes (44): ABAP Command Injection (Dynamic Code Generation), ABAP Security Patt
 
 ### Community 14 - "pptx/scripts/render.py"
 Cohesion: 0.08
-Nodes (19): find_program(), find_soffice(), glob_escape(), has_user_window(), is_svg(), Job, layout_deck(), _local_css() (+11 more)
+Nodes (18): find_soffice(), glob_escape(), has_user_window(), is_svg(), Job, layout_deck(), _local_css(), low_integrity() (+10 more)
 
 ### Community 15 - "Tracker"
-Cohesion: 0.07
-Nodes (9): _box(), child_text(), field_runs(), isolate(), run_text(), set_text(), split_run(), Tracker (+1 more)
+Cohesion: 0.10
+Nodes (4): _box(), field_runs(), Tracker, visible_text()
 
 ### Community 16 - "Guida a zero1code"
 Cohesion: 0.06
 Nodes (32): Accesso, account e credito, Aggiornamenti, Archiviare e ripristinare una chat, Aree di lavoro, Attività di automazione, Ciclo dell'agente, Comandi principali, Conversazioni lunghe e «Compatta ora» (+24 more)
 
 ### Community 17 - "re"
-Cohesion: 0.10
-Nodes (19): available(), check_formula(), column_number(), fail(), _job(), low_integrity(), main(), powershell() (+11 more)
+Cohesion: 0.06
+Nodes (34): available(), check_formula(), column_number(), fail(), _job(), low_integrity(), main(), powershell() (+26 more)
 
 ### Community 18 - "Security Misconfiguration Reference"
 Cohesion: 0.05
@@ -313,8 +315,8 @@ Cohesion: 0.06
 Nodes (32): Attack Vector, Build Pipeline Security, Common Typosquatting Patterns, Dependency Confusion, Detection, Detection Patterns, Generation, Grep Patterns for Detection (+24 more)
 
 ### Community 26 - "add_table"
-Cohesion: 0.13
-Nodes (20): add_table(), _borders(), callout(), _cant_split(), _cell_border(), _cell_margins(), color(), cover() (+12 more)
+Cohesion: 0.12
+Nodes (20): add_table(), _auto_widths(), _borders(), _cant_split(), _cell_border(), _cell_margins(), _el(), facts_table() (+12 more)
 
 ### Community 27 - "die"
 Cohesion: 0.20
@@ -354,10 +356,10 @@ Nodes (15): attached(), _bound(), context(), _control_filled(), _drop_breaks(), 
 
 ### Community 37 - "add_slide"
 Cohesion: 0.08
-Nodes (19): add_footer(), add_slide(), _common_transition(), duplicate_slide(), _find_layout(), _inherited_props(), move_slide(), new_deck() (+11 more)
+Nodes (21): add_slide(), _common_transition(), duplicate_slide(), _find_layout(), move_slide(), _new_slide(), _number_slides(), set_notes() (+13 more)
 
 ### Community 38 - "comments.py"
-Cohesion: 0.11
+Cohesion: 0.12
 Nodes (12): add(), _anchor(), _comment_element(), _entry(), _extended(), store(), main(), reply() (+4 more)
 
 ### Community 39 - "Kubernetes Security Patterns"
@@ -429,8 +431,8 @@ Cohesion: 0.11
 Nodes (18): Analizzare tabelle, Archivi Outlook (.pst), Creare e usare una libreria, Documenti della libreria, Documenti lunghi e riassunti, File singoli, Formati letti, Guida a zero1work: librerie, documenti e posta (+10 more)
 
 ### Community 58 - "zipfile"
-Cohesion: 0.10
-Nodes (19): _all_text(), check(), _contrast(), describe(), _fill_of(), gone_texts(), heading_level(), inventory() (+11 more)
+Cohesion: 0.13
+Nodes (18): _all_text(), check(), _contrast(), describe(), _fill_of(), gone_texts(), heading_level(), inventory() (+10 more)
 
 ### Community 60 - "zero1code-skills"
 Cohesion: 0.07
@@ -457,8 +459,8 @@ Cohesion: 0.08
 Nodes (25): For /graphify add and --watch, For /graphify query, For the commit hook and native CLAUDE.md integration, For --update and --cluster-only, /graphify, Graphify Cloud (hosted), Honesty Rules, Interpreter guard for subcommands (+17 more)
 
 ### Community 66 - "sys"
-Cohesion: 0.12
-Nodes (7): main(), find_soffice(), main(), montage(), output_folder(), to_pdf(), to_pngs()
+Cohesion: 0.10
+Nodes (10): main(), main(), find_program(), main(), find_soffice(), main(), montage(), output_folder() (+2 more)
 
 ### Community 67 - "File Security Reference"
 Cohesion: 0.08
@@ -497,8 +499,8 @@ Cohesion: 0.15
 Nodes (6): chart_values(), _digest(), _number(), package_texts(), unfilled(), _xlsx_strings()
 
 ### Community 79 - "docx/scripts/render.py"
-Cohesion: 0.06
-Nodes (31): _attr(), authors(), _chunks(), Fields, find_soffice(), form_fields(), has_visible_window(), has_word() (+23 more)
+Cohesion: 0.05
+Nodes (48): _attr(), authors(), _chunks(), _clean_fields(), context(), keep(), reject(), revised() (+40 more)
 
 ### Community 80 - "Business Logic Security Reference"
 Cohesion: 0.08
@@ -520,9 +522,9 @@ Nodes (15): apply_theme(), contrast(), _csld(), _emu(), _fill(), _footers(), _la
 Cohesion: 0.13
 Nodes (5): add_code(), run_with(), DocxThirdReview, split(), element()
 
-### Community 85 - "pkg.py"
-Cohesion: 0.06
-Nodes (39): 1. Prima di scrivere, 2. Struttura, 3. Elenchi e tabelle, 4. Tono e registro, 5. Riassumere, 6. Revisioni e modifiche tracciate, 7. Controllo finale, 8. Cosa non fare (+31 more)
+### Community 85 - "comment.py"
+Cohesion: 0.17
+Nodes (12): add_comment(), link(), read(), add_shape(), edit_comments(), fail(), free(), insert_legacy() (+4 more)
 
 ### Community 86 - "Injection Prevention Reference"
 Cohesion: 0.10
@@ -572,29 +574,29 @@ Nodes (4): missing_glyphs(), paint(), fit(), paint_text()
 Cohesion: 0.18
 Nodes (9): add_chart(), _contrast_on_white(), _distance(), _line(), _mix(), series_colors(), _text(), theme() (+1 more)
 
-### Community 105 - "style"
-Cohesion: 0.23
-Nodes (10): _add_num(), apply_theme(), _find_style(), _font(), _new_num(), numbered(), _numbering(), _restart_num() (+2 more)
+### Community 105 - "track.py"
+Cohesion: 0.19
+Nodes (5): child_text(), isolate(), run_text(), set_text(), split_run()
 
 ### Community 107 - "main"
 Cohesion: 0.17
 Nodes (9): describe(), frames_of(), main(), not_checked(), notes_text(), package_problems(), signed(), text_changes() (+1 more)
 
 ### Community 109 - "compare"
-Cohesion: 0.22
-Nodes (5): compare(), now_at(), shown(), _equal(), move_address()
+Cohesion: 0.17
+Nodes (6): show_pending(), check_new_line(), compare(), _equal(), _same(), _value()
 
 ### Community 110 - "Fogli Excel"
 Cohesion: 0.15
 Nodes (12): 10. Cosa non fare, 11. Strumenti, 1. Prima di toccare i dati, 2. Struttura dei dati, 3. Pulizia dei dati, 4. Formule robuste, 5. Formati, 6. Grafici (+4 more)
 
 ### Community 113 - "para"
-Cohesion: 0.20
-Nodes (8): _auto_widths(), bullets(), heading(), letter(), block(), para(), _text_width_mm(), title_block()
+Cohesion: 0.16
+Nodes (10): bullets(), callout(), color(), cover(), heading(), letter(), block(), para() (+2 more)
 
 ### Community 114 - "2. New document"
-Cohesion: 0.18
-Nodes (10): date_it(), euro(), num(), 0. Check the tools first, 1. Decide: new document or existing one, 2. New document, 3. Read or edit an existing document, 4. Comments and tracked changes (outputs are new files) (+2 more)
+Cohesion: 0.29
+Nodes (6): 0. Check the tools first, 1. Decide: new document or existing one, 3. Read or edit an existing document, 4. Comments and tracked changes (outputs are new files), 5. Look at it before delivering (mandatory), Word documents (.docx) with python-docx (beta)
 
 ### Community 115 - "render"
 Cohesion: 0.23
@@ -604,17 +606,17 @@ Nodes (9): draw(), one_line(), Pages, render(), cover(), first(), footer(), late
 Cohesion: 0.17
 Nodes (11): 0. Tools, 1. Always start here, 2. Read, 3. Manipulate, 4. Forms (read `references/forms.md` before filling or creating), 5. Create (read `references/design.md`), 6. Compare two versions, 7. Italian cases (`references/italia.md`) (+3 more)
 
-### Community 117 - "Presentazioni PowerPoint"
-Cohesion: 0.17
-Nodes (11): 10. Cosa non fare, 1. Prima di costruire, 2. Un messaggio per diapositiva, 3. Struttura per scopo, 4. Poco testo, 5. Note del relatore, 6. Tabelle, grafici, immagini, 7. Layout e tema (+3 more)
+### Community 117 - "Documenti Word"
+Cohesion: 0.18
+Nodes (10): 1. Prima di scrivere, 2. Struttura, 3. Elenchi e tabelle, 4. Tono e registro, 5. Riassumere, 6. Revisioni e modifiche tracciate, 7. Controllo finale, 8. Cosa non fare (+2 more)
 
 ### Community 118 - "content_size"
 Cohesion: 0.24
 Nodes (7): _anchor(), _chart_box(), _col_pt(), content_size(), fit_to_page(), page_area(), _row_pt()
 
 ### Community 119 - "readers"
-Cohesion: 0.50
-Nodes (4): _address(), readers(), add(), judge()
+Cohesion: 0.22
+Nodes (7): _address(), code_of(), readers(), add(), judge(), scan(), volatile_cells()
 
 ### Community 120 - "fingerprint"
 Cohesion: 0.18
@@ -636,13 +638,17 @@ Nodes (9): concurrency, cancel-in-progress, group, name, on, schedule, workflow_
 Cohesion: 0.20
 Nodes (9): 1. Scegli la strada giusta, 2. Leggere e riassumere, 3. Creare un PDF, 4. Pagine: unire, dividere, riordinare, 5. Moduli, 6. Limiti da dire chiaramente, 7. Strumenti, 8. Controllo finale (+1 more)
 
+### Community 126 - "PowerPoint decks with python-pptx"
+Cohesion: 0.22
+Nodes (7): new_deck(), 0. Tools, 1. Plan the story, 2. Build, 4. Look at it, fix it, then hand over (mandatory), Limits, PowerPoint decks with python-pptx
+
 ### Community 127 - "refs.py"
-Cohesion: 0.17
-Nodes (7): check_new_line(), code_of(), _filled(), first_data_line(), _same(), scan(), volatile_cells()
+Cohesion: 0.23
+Nodes (5): block_of(), _cells(), _covers(), _filled(), first_data_line()
 
 ### Community 128 - "explained"
-Cohesion: 0.16
-Nodes (9): _boxes(), _evaluate(), explained(), _line_copy(), _name_target(), _operands(), _references(), _resolve() (+1 more)
+Cohesion: 0.28
+Nodes (5): _boxes(), _evaluate(), explained(), _operands(), _references()
 
 ### Community 129 - "Excel workbooks with openpyxl (and pandas for analysis) (beta)"
 Cohesion: 0.20
@@ -656,9 +662,9 @@ Nodes (9): Casi limite, Formule robuste, Funzioni utili, Funzioni vietate (mai s
 Cohesion: 0.22
 Nodes (8): graphify reference: extra exports and benchmark, Step 6b - Wiki (only if --wiki flag), Step 7 - Neo4j export (only if --neo4j or --neo4j-push flag), Step 7a - FalkorDB export (only if --falkordb or --falkordb-push flag), Step 7b - SVG export (only if --svg flag), Step 7c - GraphML export (only if --graphml flag), Step 7d - MCP server (only if --mcp flag), Step 8 - Token reduction benchmark (only if total_words > 5000)
 
-### Community 133 - "refs.py"
-Cohesion: 0.25
-Nodes (5): block_of(), _cells(), _covers(), _part(), split_reference()
+### Community 133 - "_line_copy"
+Cohesion: 0.24
+Nodes (5): _line_copy(), _name_target(), _resolve(), split_reference(), _structured()
 
 ### Community 134 - "Creating a skill"
 Cohesion: 0.22
@@ -669,20 +675,24 @@ Cohesion: 0.24
 Nodes (7): alternate_content(), check(), _inventory(), is_picture(), overlaps(), theme_of(), walk()
 
 ### Community 136 - "plan"
-Cohesion: 0.31
-Nodes (7): planner(), move(), plan(), area(), settle(), verdict(), _text()
+Cohesion: 0.18
+Nodes (11): planner(), now_at(), shown(), move(), move_address(), _part(), plan(), area() (+3 more)
 
 ### Community 137 - "Process"
 Cohesion: 0.25
 Nodes (7): 1. Pin the fixed point, 2. Identify the spec source, 3. Identify the standards sources, 4. Spawn both sub-agents in parallel, 5. Aggregate, Process, Why two axes
 
-### Community 138 - "Document types"
-Cohesion: 0.25
-Nodes (6): Charts, Document types, Look and document types, Tables, Themes, add_header()
+### Community 138 - "2. New document"
+Cohesion: 0.12
+Nodes (13): Charts, Document types, Look and document types, Tables, Themes, add_header(), bar_chart(), _chart_font() (+5 more)
 
 ### Community 139 - "Scrittura professionale in italiano"
 Cohesion: 0.25
 Nodes (7): Documenti tipici, Forme tipiche da controllare, Frasi, Registro e tono, Scrittura professionale in italiano, Terminologia, Traduzione
+
+### Community 140 - "new_document"
+Cohesion: 0.25
+Nodes (4): a4(), new_document(), set_base_font(), set_language()
 
 ### Community 143 - "Revisione e controllo finale"
 Cohesion: 0.29
@@ -778,17 +788,17 @@ Nodes (3): Designed PDFs with make_pdf.py, Front matter, Types (`--type`, or `ty
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `run()` connect `run` to `PdfTests`, `sys`, `skipIf`, `.raw_form`, `.tool`, `.fill_both_ways`?**
-  _High betweenness centrality (0.027) - this node is a cross-community bridge._
+- **Why does `XlsxScripts` connect `XlsxScripts` to `run`, `sys`, `.rewrite`, `skipUnless`, `.state`?**
+  _High betweenness centrality (0.021) - this node is a cross-community bridge._
 - **Should `pptx/scripts/helpers.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.06462585034013606 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06285714285714286 - nodes in this community are weakly interconnected._
 - **Why does `PptxScripts` connect `PptxScripts` to `pptx/scripts/helpers.py`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
-- **Should `make_form.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.14166666666666666 - nodes in this community are weakly interconnected._
-- **Why does `PdfTests` connect `PdfTests` to `run`, `sys`, `skipIf`, `.raw_form`, `.tool`, `.fill_both_ways`, `.test_no_library_starts_a_program_planted_in_the_current_folder`?**
   _High betweenness centrality (0.016) - this node is a cross-community bridge._
 - **Should `revisions.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.058385093167701865 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.10452961672473868 - nodes in this community are weakly interconnected._
+- **Why does `add_comment()` connect `comment.py` to `re`, `Documenti Word`?**
+  _High betweenness centrality (0.012) - this node is a cross-community bridge._
 - **Should `pptx_slides.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.12329931972789115 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.1276595744680851 - nodes in this community are weakly interconnected._
+- **Should `C# / .NET Security Patterns` be split into smaller, more focused modules?**
+  _Cohesion score 0.04081632653061224 - nodes in this community are weakly interconnected._
