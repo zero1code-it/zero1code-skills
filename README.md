@@ -117,7 +117,7 @@ predefinito (stessi cancelli; i 7 giorni partono da quando abbiamo visto il rila
 `upstream-state.json`). Serve quando la skill descrive un programma, come `agent-desktop`: il
 ramo può spiegare comandi non ancora installabili.
 
-**Eccezione sugli script** (decisa da Marco il 22/11/2026): la sorgente di `impeccable` ha `"allowScriptChanges": true` in
+**Eccezione sugli script** (decisa il 22/11/2026): la sorgente di `impeccable` ha `"allowScriptChanges": true` in
 `catalog.json`, perché cambia gli script a quasi ogni rilascio. Per lei modifica, aggiunta, rimozione di script e cambio di
 modo 100755 non bloccano e il report li elenca a parte (`Script cambiati`); restano attivi attesa, licenza, discendenza,
 frontmatter, Unicode, binari, percorsi, limiti e le righe sospette, che valgono anche dentro gli script. Il campo è vietato

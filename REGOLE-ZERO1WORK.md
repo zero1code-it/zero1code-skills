@@ -11,7 +11,7 @@ indice (nome e descrizione di ogni skill) e decide se aprirla.
 - Le skill `docx`, `xlsx`, `pptx` e `pdf` sono **uniche per tutte le app**: dove zero1work può eseguire codice (`run_code`) usa
   `SKILL.md`, `references/` e `scripts/` come zero1code; dove non può (vedi «Esecuzione degli script») vale la guida nella
   sottocartella `zero1work/`.
-- **Catalogo nostro**: decide zero1code (ultima parola e firma: Marco). Si cambia con un commit in questo repository.
+- **Catalogo nostro**: decide zero1code (ultima parola e firma: il responsabile del catalogo). Si cambia con un commit in questo repository.
 - **Skill aziendali**: le gestisce l'amministratore dell'azienda dal gateway, non stanno qui. Se hanno lo stesso nome di
   una nostra, **vincono le aziendali**: ne ereditano `useFor` e `label`, il programma le carica al nostro posto, ma restano
   contenuto esterno (l'utente legge «Consulto una guida aziendale» e una scrittura chiede conferma).
@@ -105,7 +105,7 @@ Regole non controllate dal codice (le controlla chi rivede):
 3. Misura della scelta automatica con domande vere, comprese quelle per cui **non** deve aprire la skill.
 4. Revisione di un'altra persona o di un altro agente, che non ha scritto la modifica.
 5. `version` aumentata.
-6. Firma di Marco (`index.json.sig`, vedi «Firma del catalogo» nel README), nello stesso commit di `index.json`.
+6. Firma del catalogo (`index.json.sig`, vedi «Firma del catalogo» nel README), nello stesso commit di `index.json`.
 
 ## Pubblicare è un rilascio
 

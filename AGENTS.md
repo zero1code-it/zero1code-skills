@@ -8,7 +8,7 @@ Prima di aggiungere, modificare o togliere una skill di zero1work (`zero1work-*`
 
 ## Skill
 
-Valgono le regole globali di Marco (`~/.claude/CLAUDE.md`), anche per scegliere skill e subagenti; qui solo ciò che è specifico del progetto.
+Valgono le regole globali (`~/.claude/CLAUDE.md`), anche per scegliere skill e subagenti; qui solo ciò che è specifico del progetto.
 
 ## Git
 
@@ -17,4 +17,4 @@ Valgono le regole globali di Marco (`~/.claude/CLAUDE.md`), anche per scegliere 
 
 ## Firma del catalogo
 
-- Dopo OGNI modifica a index.json (anche con build-index) va rigenerata la firma: `$env:ZERO1WORK_SKILLS_SIGNING_KEY='C:\Users\Marco\.zero1work-skills-signing\skills-index-signing-private.pem'; node scripts/sign-index.mjs`, poi si committa index.json.sig insieme a index.json. Si passa solo il percorso della chiave: mai aprirla, leggerla o copiarla. Senza firma valida zero1work rifiuta il catalogo e il check CI fallisce.
+- Dopo OGNI modifica a index.json (anche con build-index) va rigenerata la firma: `$env:ZERO1WORK_SKILLS_SIGNING_KEY='C:\Users\<utente>\.zero1work-skills-signing\skills-index-signing-private.pem'; node scripts/sign-index.mjs sign`, poi si committa index.json.sig insieme a index.json. Si passa solo il percorso della chiave: mai aprirla, leggerla o copiarla. Senza firma valida zero1work rifiuta il catalogo e il check CI fallisce.
