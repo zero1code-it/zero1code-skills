@@ -6,6 +6,15 @@
 
 # Novità di zero1work
 
+## 1.2.0
+
+- Schermata di benvenuto al primo accesso, con ciò che zero1work sa fare; si rivede da Impostazioni › Informazioni.
+- Hai un dubbio? Chiedi direttamente in chat come funziona zero1work, per esempio «Come creo una libreria?».
+- Quando colleghi la casella di posta si crea da sola la libreria «Posta»: cerchi nelle email e ricevi gli avvisi senza altri passaggi.
+- Scegli ogni quanto controllare la posta: 5, 15, 30 o 60 minuti.
+- Il clic sull'avviso di Windows, o sul numero accanto a «Librerie», apre l'elenco delle nuove email.
+- La guida spiega l'installazione e la prima apertura in Word, Excel e PowerPoint, anche quando il pulsante non compare subito.
+
 ## 1.1.0
 
 - «Accedi con l'app» nel pannello di Word, Excel e PowerPoint ora funziona, e il codice da confrontare si vede subito anche su schermi piccoli.

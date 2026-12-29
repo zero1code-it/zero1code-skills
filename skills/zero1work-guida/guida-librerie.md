@@ -1,6 +1,6 @@
 ---
-versione: 1.1.0
-aggiornata: 2026-12-27
+versione: 1.2.0
+aggiornata: 2026-12-29
 ---
 
 # Guida a zero1work: librerie, documenti e posta
@@ -138,7 +138,10 @@ Su un file CSV o un foglio Excel della libreria l'assistente può fare **calcoli
 - Hai la scelta **Storico da scaricare** (30 giorni, 90 giorni predefinito, 6 mesi, 1 anno, 2 anni oppure «Altro…» da 1 a 3650 giorni).
 - La posta resta su questo PC: al servizio vanno solo i pezzi usati nella risposta. **L'assistente la legge soltanto**: non scrive, non invia e non sposta nulla. Le caselle Microsoft 365 non sono ancora supportate.
 - Sulla casella collegata trovi: **Aggiorna ora**, **Prova connessione**, **Modifica accesso**, **Impostazioni** (etichetta, storico, tetto in MB) e **Scollega** (cancella dal computer la copia locale dei messaggi, gli indici, le fonti nelle librerie e la password; i messaggi sul server non si toccano).
-- Per far cercare nella posta all'assistente: apri una libreria › **Fonti di posta** › **Aggiungi fonte di posta** e scegli la cartella della casella. Le cartelle speciali hanno il nome in italiano («Posta in arrivo», «Posta inviata», «Bozze», «Cestino», «Posta indesiderata», «Archivio»).
+- Quando colleghi la casella, zero1work crea da solo la libreria **«Posta»** con la posta in arrivo (se il nome è già usato, «Posta 2»). A scaricamento finito, sceglila nella chat e fai domande sulle email. È una libreria come le altre: puoi rinominarla, eliminarla o aggiungere altre cartelle. Se la elimini non torna da sola: si ricrea ricollegando la casella.
+- Se la casella era già collegata prima della versione 1.2.0, la libreria non si crea da sola: aggiungi la posta a mano. Finché la casella non è in nessuna libreria, le email non si scaricano, gli avvisi non arrivano e **Aggiorna ora** resta spento.
+- Per aggiungere altre cartelle, o la posta a un'altra libreria: apri una libreria › **Fonti di posta** › **Aggiungi fonte di posta** e scegli la cartella della casella. Le cartelle speciali hanno il nome in italiano («Posta in arrivo», «Posta inviata», «Bozze», «Cestino», «Posta indesiderata», «Archivio»).
 - Lo stato della casella: «Collegato», «Sincronizzazione in corso…», «Non raggiungibile», «Accesso rifiutato: controlla la password», «Da ricollegare: inserisci la password».
-- **Avvisi per la posta nuova**: nelle Impostazioni › Account di posta, l'opzione «Avvisami delle nuove email» mostra una notifica di Windows con mittente e oggetto, solo quando non stai già guardando la posta. Il clic sulla notifica apre la pagina Librerie.
-- Un **contatore** accanto a «Librerie» nella barra laterale mostra le nuove email non lette arrivate dopo l'ultima visita; si azzera quando guardi la posta (pagina Librerie o Account di posta).
+- **Controlla la posta ogni**: in Impostazioni › Account di posta scegli 5, 15 (predefinito), 30 o 60 minuti. Vale mentre zero1work è aperto; **Aggiorna ora** controlla subito.
+- **Avvisi per la posta nuova**: con «Avvisami delle nuove email» (acceso di partenza, in Impostazioni › Account di posta) una notifica di Windows mostra mittente e oggetto, solo quando non stai già guardando la posta. Il clic apre l'elenco **Nuove email**. Si controllano solo le cartelle aggiunte a una libreria e solo mentre zero1work è aperto: senza posta in nessuna libreria non arrivano avvisi.
+- Il **numero** accanto a «Librerie» conta le nuove email non lette arrivate dall'ultima volta che hai guardato la posta. Premilo per aprire **Nuove email**: mittente, oggetto e data, fino a 50. Il numero si azzera quando guardi la posta. **Chiedi alla posta**, se presente, apre una chat con la libreria della posta.

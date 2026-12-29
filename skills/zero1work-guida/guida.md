@@ -1,6 +1,6 @@
 ---
-versione: 1.1.0
-aggiornata: 2026-12-27
+versione: 1.2.0
+aggiornata: 2026-12-29
 ---
 
 # Guida a zero1work
@@ -14,7 +14,7 @@ Le tue chat sono salvate su questo computer. Questa guida è anche quella che us
 
 Supporto: **supporto@zero1code.it**
 
-Le novità di ogni versione sono nel file delle novità, nella stessa cartella di questa guida.
+Installazione, prima apertura (anche in Office) e disinstallazione sono in `guida-installazione.md`; le novità di ogni versione in `novita.md`.
 
 Librerie e cartelle, scansioni, lettura approfondita, PDF, riordino dei file, tabelle, documenti lunghi e posta sono in `guida-librerie.md`, nella stessa cartella.
 
@@ -87,7 +87,7 @@ Librerie e cartelle, scansioni, lettura approfondita, PDF, riordino dei file, ta
 
 - Il pannello si installa dall'app. Nella schermata iniziale, in alto a destra, c'è il pulsante **Installa estensione Office**: compare solo se il pannello non è già installato e sul PC c'è Word, Excel o PowerPoint.
 - In alternativa: Impostazioni › Generale, «Pannello Word, Excel e PowerPoint», con **Installa** o **Rimuovi**. Lo stato è **Installato**, **Non installato**, **Non disponibile** (questa copia non contiene il componente: aggiorna zero1work o chiedi all'amministratore) o **Non verificabile**.
-- Dopo avere installato o rimosso, **chiudi e riapri Word, Excel e PowerPoint**: zero1work si trova nella scheda Home. L'installazione vale solo per il tuo utente di Windows; se le regole dell'azienda la bloccano, l'app lo dice.
+- Dopo avere installato o rimosso, **chiudi e riapri Word, Excel e PowerPoint**. Se zero1work non è nella scheda Home, la prima volta sceglilo in **Home** › **Componenti aggiuntivi**: vedi `guida-installazione.md`.
 - «Programmi per PDF, ricalcolo e conversioni» elenca i programmi trovati: Word, Excel, PowerPoint, LibreOffice. **Controlla di nuovo** rilegge l'elenco. Se non c'è nessun programma: installa Microsoft Office o LibreOffice (gratuito) per PDF, ricalcolo e conversioni.
 
 ### Creare e modificare file dall'app
@@ -105,7 +105,7 @@ PDF (unire, dividere, compilare moduli), riordino di file e cartelle e calcoli s
 
 ### Il pannello Office in Word, Excel e PowerPoint
 
-- Si apre dalla scheda Home di Word, Excel o PowerPoint (pulsante zero1work). Funziona solo con Office desktop su Windows.
+- Si apre dalla scheda Home (pulsante zero1work), solo con Office desktop su Windows. Se il pulsante non c'è: `guida-installazione.md`.
 - Il primo accesso mostra «Benvenuto in zero1work per …». Due modi: **Accedi con l’app zero1work** (consigliato) o **Accedi con il browser**.
 - **Abbinamento con l'app**: il pannello mostra un codice e apre l'app. Nell'app compare un avviso «Consenti»/«Rifiuta»: consenti **solo** se il codice è uguale a quello mostrato nel pannello; se non l'hai chiesto tu, scegli **Rifiuta**. Devi aver fatto l'accesso nell'app. Se l'abbinamento non è disponibile: «L’accesso con l’app non è ancora disponibile: usa il browser.»
 - La casella del pannello ha due modalità: **Modifica** (può scrivere nel documento) e **Solo chat** (risponde senza toccare il documento).
@@ -162,7 +162,7 @@ PDF (unire, dividere, compilare moduli), riordino di file e cartelle e calcoli s
 - Il pulsante si chiama **Cerca sul web**, spento di default.
 - Le ricerche passano dal servizio di zero1work e vanno a motori di ricerca pubblici; **possono contenere frammenti del documento**. Anche le pagine lette passano da un servizio di zero1work, che ne vede l'indirizzo.
 - Massimo 3 ricerche per richiesta. Qui il piano può prevedere un limite giornaliero: passando sul pulsante vedi «Oggi: N di M». Se il pulsante è spento, il motivo è indicato (per esempio la ricerca web non è inclusa nel tuo piano).
-- Il blocco di codici fiscali, partite IVA, telefoni, IBAN, carte, email e numeri lunghi vale anche qui; nomi e importi non vengono bloccati.
+- **Qui il blocco dei dati dell'app non c'è**: non chiedere ricerche su nomi o dati dei clienti e, con documenti riservati, lascia la ricerca spenta.
 
 ## Guide dell'assistente
 
@@ -201,7 +201,7 @@ Le Impostazioni si aprono dal pulsante **Impostazioni** nella barra laterale, so
   - **Soglia di compattazione automatica**: a che percentuale della finestra del modello la conversazione si riassume da sola, da **40% a 80%** a passi di 5, **predefinita 50%**. Valori bassi: risposte più economiche e veloci, meno dettagli conservati. Vale dalla prossima risposta.
   - **Indicizzazione**: «Automatica (consigliata)», «Sempre leggera», «Massima velocità».
 - **Assistenza**: **Registro dettagliato (per l'assistenza)** (si spegne da solo dopo 72 ore: accendilo solo se l'assistenza lo chiede), **Apri cartella dei registri**, **Copia diagnostica** (versioni, stato dell'accesso e del motore, ultime righe del registro, senza i testi delle chat). Il registro non contiene mai testi delle chat, documenti, nomi di file o cartelle, ricerche o chiavi.
-- **Informazioni**: nome, versione e controllo degli aggiornamenti.
+- **Informazioni**: nome, versione, aggiornamenti e **Mostra il benvenuto**.
 
 ## Segnalazioni automatiche di errori
 
@@ -219,7 +219,6 @@ Le Impostazioni si aprono dal pulsante **Impostazioni** nella barra laterale, so
 - Impostazioni › Informazioni mostra la versione e «Ultimo controllo aggiornamenti riuscito». **Controlla aggiornamenti** avvia un controllo subito, con l'esito: «Controllo in corso…», «Scaricamento… N%», «Sei aggiornato.», «Pronto: si installa alla chiusura.»
 - Se il controllo non riesce: «Non sono riuscito a controllare gli aggiornamenti: verifica la connessione e riprova.» Se l'installazione non parte: «Non sono riuscito ad avviare l’aggiornamento. Riprova più tardi.»
 - Senza aggiornamenti automatici: «Aggiornamenti automatici non attivi in questa versione.»
-- Disinstallare (App installate di Windows): chiede se cancellare anche i dati; documenti e file restano.
 
 ## Scorciatoie da tastiera
 

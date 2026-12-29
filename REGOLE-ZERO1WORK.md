@@ -47,7 +47,7 @@ Gli script di `scripts/` girano in zero1work dentro un isolamento. Chi scrive o 
 - **`version` è obbligatoria**, nella forma `x.y.z`: quella della guida in `guides.zero1work`, quella della voce per le skill
   senza guida (`zero1work-guida`). Se manca, zero1work non usa la skill. Il generatore rifiuta l'indice se il contenuto cambia
   senza un numero più alto di quello pubblicato (vedi README).
-- **`zero1work-guida` ha sempre la versione dell'app**: `SKILL.md`, `guida.md` e `guida-librerie.md` riportano lo stesso
+- **`zero1work-guida` ha sempre la versione dell'app**: `SKILL.md`, `guida.md`, `guida-librerie.md` e `guida-installazione.md` riportano lo stesso
   numero, che si alza solo insieme a un rilascio dell'app (il suo script di pubblicazione si ferma se sono diversi). Una
   correzione della guida già pubblicata esce quindi con la versione successiva dell'app.
 - Una skill che non è più nel catalogo non si usa più.
