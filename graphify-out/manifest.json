@@ -114,9 +114,9 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1798417645.9647021,
-    "seen": 1798421444.0439973,
-    "ast_hash": "3891e48d7798acc231e3c57a39e2000d",
+    "mtime": 1798503153.2290988,
+    "seen": 1798503587.3686178,
+    "ast_hash": "75e30a7ab9c9067b26205cc944b3acf0",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -126,9 +126,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798398618.411225,
-    "seen": 1798400353.2799907,
-    "ast_hash": "f7155e1625dd96e07872bdfa03ba37ee",
+    "mtime": 1798503153.2828386,
+    "seen": 1798503587.3686206,
+    "ast_hash": "4f194f545a39db758d55668d7942bfeb",
     "semantic_hash": ""
   },
   "skills/zero1code-guida/SKILL.md": {
@@ -162,14 +162,14 @@
     "semantic_hash": ""
   },
   "skills/zero1work-guida/SKILL.md": {
-    "mtime": 1798420153.847495,
-    "seen": 1798421444.044095,
+    "mtime": 1798503529.6305554,
+    "seen": 1798503587.3687112,
     "ast_hash": "505dcc48e39c00ef905cd995ee61d42a",
     "semantic_hash": ""
   },
   "skills/zero1work-guida/guida.md": {
-    "mtime": 1798420795.6488519,
-    "seen": 1798421444.0440974,
+    "mtime": 1798503529.6295552,
+    "seen": 1798503587.3687134,
     "ast_hash": "e09d6b05ca143e380453a930f3bba884",
     "semantic_hash": ""
   },
@@ -186,9 +186,9 @@
     "semantic_hash": ""
   },
   "REGOLE-ZERO1WORK.md": {
-    "mtime": 1798411051.3481722,
-    "seen": 1798411240.3104417,
-    "ast_hash": "eedf9f551a8706a57ff73da07e38d951",
+    "mtime": 1798503529.6702566,
+    "seen": 1798503587.3686218,
+    "ast_hash": "4c04a8d66f0c0267cdb8e1f853dc5cd1",
     "semantic_hash": ""
   },
   "skills/docx/scripts/comments.py": {
