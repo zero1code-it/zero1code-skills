@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "index.json": {
-    "mtime": 1798505892.2277505,
-    "seen": 1798506360.8187292,
-    "ast_hash": "b3ce88b5da189ea00a0396746796fcd5",
+    "mtime": 1798590677.1745267,
+    "seen": 1798590893.2881544,
+    "ast_hash": "5892fbf4aafa8f9082acf770a5222972",
     "semantic_hash": ""
   },
   "scripts/build-index.mjs": {
