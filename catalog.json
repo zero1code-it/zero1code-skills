@@ -344,7 +344,11 @@
   "defaultSkills": [
     "zero1code-guida",
     "code-review",
-    "security-review"
+    "security-review",
+    "docx",
+    "xlsx",
+    "pptx",
+    "pdf"
   ],
   "hostedGroups": {
     "zero1work-guida": [

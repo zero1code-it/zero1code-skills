@@ -18,9 +18,9 @@
     "semantic_hash": ""
   },
   "catalog.json": {
-    "mtime": 1798503603.9946306,
-    "seen": 1798503617.5808394,
-    "ast_hash": "eaeb39e99de5ffae926a8265b24c08df",
+    "mtime": 1798590658.3133368,
+    "seen": 1798590672.2040586,
+    "ast_hash": "0117117370c76f124f78a8ced553c65a",
     "semantic_hash": ""
   },
   "index.json": {
@@ -102,9 +102,9 @@
     "semantic_hash": ""
   },
   "upstream-state.json": {
-    "mtime": 1798503604.0066302,
-    "seen": 1798503617.580897,
-    "ast_hash": "78d39cb281b166f5a9e9c1d2814d7483",
+    "mtime": 1798590657.402128,
+    "seen": 1798590672.2041132,
+    "ast_hash": "2a1d5a4cae112e3b8189d9a45d48355a",
     "semantic_hash": ""
   },
   ".github/requirements.txt": {
@@ -114,9 +114,9 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1798503604.1169028,
-    "seen": 1798503617.5808995,
-    "ast_hash": "75e30a7ab9c9067b26205cc944b3acf0",
+    "mtime": 1798582766.6588352,
+    "seen": 1798590672.2041156,
+    "ast_hash": "a64b9d370bc509163c794131abf801a8",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -126,9 +126,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798503604.1169028,
-    "seen": 1798503617.5809016,
-    "ast_hash": "4f194f545a39db758d55668d7942bfeb",
+    "mtime": 1798590658.3133368,
+    "seen": 1798590672.204118,
+    "ast_hash": "ad34699b7d50ed056982709dbc0fe710",
     "semantic_hash": ""
   },
   "skills/zero1code-guida/SKILL.md": {

@@ -149,6 +149,8 @@ Aggiungere o togliere una predefinita richiede un rilascio dell'app.
   specifica, con due sottoagenti (o in sequenza se non ci sono).
 - `security-review`: revisione di sicurezza del codice, segnala solo ciò che è confermato; non lancia scanner né
   comandi di rete se l'utente non lo chiede.
+- `docx`, `xlsx`, `pptx`, `pdf`: documenti Office e PDF. Hanno script, quindi in zero1code cambiano solo con un rilascio dell'app
+  (zero1work continua a prenderle da qui).
 
 ## Skill predefinite di un assistente (`defaultFor`)
 
